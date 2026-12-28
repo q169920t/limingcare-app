@@ -552,7 +552,7 @@
  *   #3 樂觀 UI：核准/駁回（S._apList 移除即時、徽章±，失敗還原；駁回改 App 內建 promptModal_ 取代原生 prompt）、
  *      行程取消/完成（ITIN_ALL 移桶即時、失敗還原）。建立類（關懷紀錄/新行程/送審）維持真實等待，不樂觀。
  *   搭配 Code v1.12.25（bootstrapHome 加 regions/dirTabsRaw）；#1/#2/#3 純前端、後端不需動。 */
-var FRONT_VERSION = 'v1.20.0';   /* v1.20.0：福音組精簡說明、加大字體、操作失敗改跳出訊息說明原因（gsFail_）。 */ /* v1.19.0：福音組改版——首頁只留 搜尋／聚會點名・新增慕道者・最近動態／「○○○的小羊」名單，其餘收進「更多」；點名改三欄姓名（最近常來在前、姓氏筆畫排序、可依小組長）＋多人點名不互蓋；福音組整區藍色、＋鈕在福音組內只寫福音紀錄；首頁＋一次搜尋兩邊；建戶前比對福音組同名；新增「移出區」｜v1.18.0：福音組——①首頁改三分頁〔需要關心（紅色數字：超過 30 天沒聯絡或連續 3 週沒來聚會）／最近動態（7／14／30 天，聚會點名、追蹤紀錄、分類狀態負責人變更；隱私紀錄只顯示「隱私紀錄」）／全部名單〕，小組長預設進需要關心②新增「聚會點名」頁（選日期、場合、勾選、同場可修改；勾到迷羊區的人問要不要移回追蹤）③詳情加「來聚會戳記」近 8 週、「受聖靈」紀錄、分類新增「迷羊區」（原因：長期失聯／無意願／轉往其他教派，可移回追蹤）④狀態移除「暫停」⑤統計加連續 3 週沒來、受聖靈、迷羊區、各場出席。配後端 v1.18.0 ｜ v1.17.1：代禱新增／編輯——顯示名稱＋稱謂＋（事由）合計上限 15 字元（含括號），表單即時顯示「N / 15 字」、超過變紅並擋送出（prLabelLen_／prCount_）；配後端 v1.17.1 ｜ v1.17.0：前後端分離第二階段——同一份畫面兩用：GAS 舊網址照舊用 google.script.run；GitHub Pages 新網址改 fetch 後端資料 API（apiCall_；路徑含 /test/ 接測試部署、否則正式部署），run／runSilent 改走 inGas_ 分流，逾時／慢速／登入逾時處理不變；新網址啟動改讀網址列 ?setup／?reset 並清除參數；head 加 manifest／主畫面圖示（名稱「黎明關懷」）。配後端 v1.17.0 ｜ v1.16.0：福音組追蹤紀錄可修改／補照片／刪除、隱私上鎖、角色加教牧股／宣道股。配後端 v1.16.0 ｜ v1.15.7：電腦版日期欄可打字／點月曆／按今天 ｜ v1.15.6：防重複送出——同內容傳送中忽略再按、按鈕鎖定；DUP 回覆提示並導向既有資料 ｜ v1.15.5：顯示漏洞全面修正——esc 改完整跳脫（& < > " '）、新增 jsq_（onclick 字串參數）、原本直接插入的使用者文字補跳脫（首頁／找信徒／信徒詳情／行程／紀錄／待核准／使用者／稽核／通訊錄等）；退回原因保留換行。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.4：v1.15.4：多行文字顯示修正——紀錄詳情（內容摘要／代禱／補註）、追蹤詳情（追蹤內容／處理歷程）保留換行（.ml-pre）；上述欄位與追蹤清單摘要、處理內容回填框改用 dirEsc_ 原樣顯示（修文字被當 HTML 執行）。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.3：寫紀錄防誤觸——①⊕寫紀錄／戶詳情寫紀錄／福音組新增追蹤紀錄三畫面，游標在輸入框時底部列整排收起（fg-typing）②表單有填內容時按底部任何一顆先跳自製確認框（大鈕「繼續寫紀錄」／小字「放棄內容，離開」；FORM_GUARD_／fgMark_／tabGo_／fgAsk_）③已在 ⊕寫紀錄頁再按＋不重開。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.2：福音組分類改四類——A 受洗猶豫／B 探索型／C 好奇型／D 接觸型（說明文字照使用者定義）；詳情分類選擇器改 4 顆兩欄（窄於 340px 自動單欄）；名單第二排頁籤加〔D類〕（全部/A/B/C/D/未分類 共 6 顆，改為自動換行不需橫向捲動）；D 徽章新色紫（#ECE3F5／#5B2D82）；統計 byClass 與 byLeader 加 D；卡片依後端 noContact 顯示「尚無聯絡紀錄（建檔 N 天）」（逾期時以 warn 標籤顯示、不重複）。配後端 v1.15.2（counts／byClass／byLeader 多 D、列多 noContact）。承 v1.15.1：福音組介面調整——①首頁「福音組／我介紹的慕道者」磁貼置頂（放在所有延遲載入的橫幅與卡片之前；權限未回來前以 localStorage 記住的上次身分先畫出同高磁貼，避免晚出現推動版面）②名單頁籤改兩排可同時選（AND）：第一排小組長（全部／各小組長與組長依姓名／未指派，可橫向捲動、顯示人數；福音組角色＝小組長者預設選自己，其餘預設全部；introducer 不顯示）、第二排分類（全部／A／B／C／未分類，人數依第一排選擇計算）；移除「逾期」「我負責的」chips（逾期仍以卡片 warn 色標示、排序不變）③新增追蹤紀錄「加入照片」圖示與文字在虛線框內水平垂直置中④長輩友善字級：時間軸日期 17px 粗體、內容 17px／行高 1.7、方式與記錄者 15px、每筆間距加大；新增表單標籤 17px、內容 18px、方式 chips 17px、placeholder 加深（輸入框皆 ≥16px，iOS 不自動放大）。純前端，後端無異動。承 v1.15.0：福音組模組（前端）——依《福音組模組_介面契約_v1_0》§4：①登入後靜默 getGospelAccess 存 S.gospel，「我的」與首頁依 level 顯示磁貼「福音組」（all）／「我介紹的慕道者」（introducer），none 不顯示；系統管理員「系統維護」加「福音組成員」磁貼（只設角色、看不到慕道者）②新畫面 scGospel（名單＋chips 全部/A/B/C/未分類/逾期/我負責的＋搜尋，_imeComposing_ 守衛；逾期卡 warn「N 天未聯絡」）、scGospelDetail（基本資料、A/B/C 選擇器附說明〔限 perms.canClassify〕、指派負責小組長〔listGospelTeam 下拉〕、介紹人帳號〔listGospelCandidates 搜尋〕、狀態〔已受洗兩段式確認〕、紀錄時間軸〔空日期顯示「日期不詳」排最後〕、照片縮圖點開全螢幕 getGospelPhoto 延遲載入）、scGospelEdit、scGospelNote（聯絡日期必填最晚今天；照片 canvas 長邊 1280／JPEG 0.7、單張逾 600000 字元逐步降品質／尺寸、最多 3 張可移除；有照片→自製確認框「是否已取得本人同意？」按是才 addGospelNote(consent=true)）、scGospelTeam、scGospelSummary③svgIc 加 sprout／camera／chart④詳情基本資料加「關懷組名冊」（名冊戶名（名冊成員姓名）／未連結，只顯示文字）⑤新增慕道者儲存前 findGospelRosterMatches 查同名：同名慕道者→〔回去查看該筆〕〔仍要新增〕；同名名冊→每筆〔是這位，連結後新增〕（帶 連結信徒ID）＋〔不是，直接新增〕，會籍非空白／未信／慕道加註「此人已有會籍」；查詢失敗照常新增（gsDupNext_／gsDupLink_／gsSubmitSeeker_）。配後端 v1.15.0（M_gospel.gs）。承 v1.14.11：帳號設定——①登入頁新增「忘記密碼」（淡紅）與「申請帳號」（淡綠）同大小並排移到下方，移除「忘記 PIN 請聯絡組長」提示；忘記密碼頁（scForgotPin）輸入姓名＋手機→LINE 收重設連結，?reset=<token> 開啟 scResetPin 設新密碼並直接登入；未 LINE 驗證／停用／任期無效顯示說明框②「我的 → 設定」新增 LINE 驗證磁貼（紅「未驗證」／綠「已驗證」），未驗證者點選取得驗證碼深連結（requestLineRelink，只記 LINE、不改密碼），進「我的」時靜默以 getMyLineStatus 更新狀態；startSession 接 lineBound。配後端 v1.14.6。承 v1.14.10：近期訪問行程卡片改版——比照其他分頁 .card：第一行戶名粗體（.nm）、第二行灰字日期時間（.meta），移除綠底日期長條 .itin-date；狀態標籤＋▼展開保留；卡片間距同通訊錄（.list gap）；已取消整卡淡化（.is-cancel）；卡內含按鈕→整卡不縮放、改標頭按壓回饋。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.9：v1.14.9：新增訪問行程——①選戶改比照通訊錄信徒頁籤：區域＋信仰狀態 chips、戶卡片（最久沒關懷在前）、關鍵字可併用篩選，選戶後清單收合為「已選擇探訪的戶」卡＋改選（itinPickRender_／itinPickList_／itinFilterRows_／itinSortRows_／itinHhCard_／itinPickRow_／itinUnpick_）②訪問日期／時間預設空白、顯示「選訪問日期／選訪問時間」、皆必填，未選→紅框＋捲回（先日期後時間；itinNewDateChange_／itinNewDtCheck_／itinNeed_／itinNowMin_）③日期／時間欄固定同高 .itdt（新增與編輯行程皆套用，修 iOS 空白 time input 撐高）。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.8：v1.14.8：防重複建戶——⊕寫紀錄移除上方「＋新增慕道者／初信者」大鈕，改為搜尋後才在結果下方出現小字連結「＋ 建立新慕道者／初信者資料」（wProspectLink_／wGoProspect_，搜尋字帶入姓名欄）；建檔頁標題改「新增慕道者／初信者」、提醒「這裡是為慕道者／初信者建立一個新戶號」；送出前以 searchHouseholds 查同名，有則顯示同名警告（prospectDupScreen_：大鈕幫既有戶寫紀錄／小鈕仍要建立，查詢失敗照常建立）；saveProspect_ 拆出 prospectSubmit_。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.7：v1.14.7：①PIN 畫面長輩版（✓ 改為鍵盤下方整排大「登入／確認」鈕，未滿 6 碼灰色、滿 6 碼變綠閃動；返回改頂欄左上「‹ 返回」，已輸滿 6 碼按返回需兩段式；鍵與圓點放大、加「已輸入 N / 6」、⌫ 加「刪除」、新增「全部清除」；登入時顯示手機號碼；不自動登入）②寫關懷紀錄兩入口「關懷日期」預設空白、顯示「選關懷日期」、必填、最晚今天，未選→紅框＋捲回該欄（careDateField_/careDateChange_/careDateCheck_）③紀錄詳情補註欄高度加倍。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.6：v1.14.6：代禱名單「待檢視」徽章與排序改為僅「近期∧代禱中」才成立（新增 prIsStale_，與後端 countMyStalePrayers 同條件），長期項不顯示到期日；防殘留旗標。配後端 v1.14.5。承 v1.14.5：日期區間欄位改固定高度 48px（修 iOS 未選日期時欄位被空白 date input 撐高）；未選文字「不限」改「選填」。純前端，配後端 v1.14.4。承 v1.14.4：①日期區間元件 dateRangeHtml_（全體關懷紀錄／我的關懷紀錄／已完成行程三處共用）：「開始日期／結束日期」標籤、民國年顯示、未選顯示「不限」、說明「選一段日期查詢歷史紀錄」、清除日期鈕；防呆＝互設 min/max＋drChange_ 退回反向日期＋drValid_ 查詢前把關「結束日不能早於開始日」。②寫紀錄兩入口（⊕寫紀錄 wRenderForm_／戶詳情 scWriteLog）新增「本次關懷同工」選填文字欄（預設本人；來自訪問行程則預帶參與同工），送出帶 data.關懷同工，紀錄詳情顯示。③PIN 敏感操作鎖頭改等後端回覆才解鎖：pinDone 設 S._pinGate，run() 第一支呼叫成功→解鎖動畫播完才交回、BADPIN→搖晃、其他錯→收起；登入流程不變。配後端 v1.14.4（createVisitLog 寫 關懷同工、listPendingVisitLogs 加回 參與成員）。承 v1.14.3：代禱長期區塊也帶稱謂——prCard_ 稱謂改為不分區塊皆顯示（長期也帶）、事由維持近期才帶；配後端 _buildPrayerGroups_ 長期補帶稱謂，一併修正首頁完整名單／送出預覽抽屜／公開名單試算表「長期關懷代禱」分頁／投影簡報之長期漏帶稱謂。純前端＋後端協同，公開簽章／Schema 不變，配後端 v1.14.3。承 v1.14.2：代禱「教會事工」區塊改版——原「更新代禱名單」＋「儲存事工文字」兩按鈕合併為單顆主色「送出代禱事項」（1B：先 setMinistryText 自動存事工文字→開底部預覽抽屜→按「確認寫入名單」才 syncPrayerListToSheet）；面板標題「牧養工具（…）」改「教會事工」、移除「教會事工區塊文字」欄位標籤與卡內說明、送出按鈕移至卡片外下方；抽屜標題改「送出後可更新代禱事項ppt及時時禱告團契禱告板」；移除抽屜內「事工文字尚未儲存」警告（送出前已自動存、且原文引用已刪按鈕）；新增 send（紙飛機）圖示；移除 prSaveMinistry（唯一入口已併入 prSend）。純前端，後端 syncPrayerListToSheet／setMinistryText／listPrayerBoard 簽章與 Schema 不變，配後端 v1.14.1（後端無異動）。承 v1.14.0：外來同靈開關改為「按儲存才寫入」（faithToggle_ 僅更新畫面、saveEdit 偵測變更後直寫免審，未儲存離開不寫入，移除切換即時提示）；代禱表單「顯示名稱／稱謂／事由」標籤移除掛號備註。【權限修正】外來同靈開關與「＋新增慕道者／初信者」按鈕放寬顯示條件為「僅系統管理員不可」（職務人員＋傳道 可見可用）；代禱新增「顯示名稱」placeholder 改「如：陳ＯＯ 或 林ＯＯ的母親」；事工備註字精簡。代禱牧養工具「更新代禱簡報」改為「更新代禱名單」（改呼叫 syncPrayerListToSheet，寫入公開名單試算表；預覽抽屜與提示字改「名單」），簡報通道保留於後端。首頁代禱卡新增「待確認 N」徽章（bootstrapHome.prayerStale／countMyStalePrayers）。配後端 v1.14.0。承 v1.13.6：§需求1 戶編輯加「本會同靈／外來同靈」單列開關(直接寫、切換底色轉場)＋§需求2 寫紀錄找對象加「＋新增慕道者／初信者」快速建檔並直落寫紀錄；順手：移除代禱頁小字備註、關懷紀錄「本次(重點)關懷成員」改「關懷對象」。配後端 v1.13.6 setHouseholdFaithFlag／submitCreateProspect */
+var FRONT_VERSION = 'v1.21.0';   /* v1.21.0：福音組成員寫關懷紀錄時只勾慕道者→帶著已打的內容轉去寫福音紀錄（gsDivert_）。 */ /* v1.20.0：福音組精簡說明、加大字體、操作失敗改跳出訊息說明原因（gsFail_）。 */ /* v1.19.0：福音組改版——首頁只留 搜尋／聚會點名・新增慕道者・最近動態／「○○○的小羊」名單，其餘收進「更多」；點名改三欄姓名（最近常來在前、姓氏筆畫排序、可依小組長）＋多人點名不互蓋；福音組整區藍色、＋鈕在福音組內只寫福音紀錄；首頁＋一次搜尋兩邊；建戶前比對福音組同名；新增「移出區」｜v1.18.0：福音組——①首頁改三分頁〔需要關心（紅色數字：超過 30 天沒聯絡或連續 3 週沒來聚會）／最近動態（7／14／30 天，聚會點名、追蹤紀錄、分類狀態負責人變更；隱私紀錄只顯示「隱私紀錄」）／全部名單〕，小組長預設進需要關心②新增「聚會點名」頁（選日期、場合、勾選、同場可修改；勾到迷羊區的人問要不要移回追蹤）③詳情加「來聚會戳記」近 8 週、「受聖靈」紀錄、分類新增「迷羊區」（原因：長期失聯／無意願／轉往其他教派，可移回追蹤）④狀態移除「暫停」⑤統計加連續 3 週沒來、受聖靈、迷羊區、各場出席。配後端 v1.18.0 ｜ v1.17.1：代禱新增／編輯——顯示名稱＋稱謂＋（事由）合計上限 15 字元（含括號），表單即時顯示「N / 15 字」、超過變紅並擋送出（prLabelLen_／prCount_）；配後端 v1.17.1 ｜ v1.17.0：前後端分離第二階段——同一份畫面兩用：GAS 舊網址照舊用 google.script.run；GitHub Pages 新網址改 fetch 後端資料 API（apiCall_；路徑含 /test/ 接測試部署、否則正式部署），run／runSilent 改走 inGas_ 分流，逾時／慢速／登入逾時處理不變；新網址啟動改讀網址列 ?setup／?reset 並清除參數；head 加 manifest／主畫面圖示（名稱「黎明關懷」）。配後端 v1.17.0 ｜ v1.16.0：福音組追蹤紀錄可修改／補照片／刪除、隱私上鎖、角色加教牧股／宣道股。配後端 v1.16.0 ｜ v1.15.7：電腦版日期欄可打字／點月曆／按今天 ｜ v1.15.6：防重複送出——同內容傳送中忽略再按、按鈕鎖定；DUP 回覆提示並導向既有資料 ｜ v1.15.5：顯示漏洞全面修正——esc 改完整跳脫（& < > " '）、新增 jsq_（onclick 字串參數）、原本直接插入的使用者文字補跳脫（首頁／找信徒／信徒詳情／行程／紀錄／待核准／使用者／稽核／通訊錄等）；退回原因保留換行。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.4：v1.15.4：多行文字顯示修正——紀錄詳情（內容摘要／代禱／補註）、追蹤詳情（追蹤內容／處理歷程）保留換行（.ml-pre）；上述欄位與追蹤清單摘要、處理內容回填框改用 dirEsc_ 原樣顯示（修文字被當 HTML 執行）。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.3：寫紀錄防誤觸——①⊕寫紀錄／戶詳情寫紀錄／福音組新增追蹤紀錄三畫面，游標在輸入框時底部列整排收起（fg-typing）②表單有填內容時按底部任何一顆先跳自製確認框（大鈕「繼續寫紀錄」／小字「放棄內容，離開」；FORM_GUARD_／fgMark_／tabGo_／fgAsk_）③已在 ⊕寫紀錄頁再按＋不重開。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.2：福音組分類改四類——A 受洗猶豫／B 探索型／C 好奇型／D 接觸型（說明文字照使用者定義）；詳情分類選擇器改 4 顆兩欄（窄於 340px 自動單欄）；名單第二排頁籤加〔D類〕（全部/A/B/C/D/未分類 共 6 顆，改為自動換行不需橫向捲動）；D 徽章新色紫（#ECE3F5／#5B2D82）；統計 byClass 與 byLeader 加 D；卡片依後端 noContact 顯示「尚無聯絡紀錄（建檔 N 天）」（逾期時以 warn 標籤顯示、不重複）。配後端 v1.15.2（counts／byClass／byLeader 多 D、列多 noContact）。承 v1.15.1：福音組介面調整——①首頁「福音組／我介紹的慕道者」磁貼置頂（放在所有延遲載入的橫幅與卡片之前；權限未回來前以 localStorage 記住的上次身分先畫出同高磁貼，避免晚出現推動版面）②名單頁籤改兩排可同時選（AND）：第一排小組長（全部／各小組長與組長依姓名／未指派，可橫向捲動、顯示人數；福音組角色＝小組長者預設選自己，其餘預設全部；introducer 不顯示）、第二排分類（全部／A／B／C／未分類，人數依第一排選擇計算）；移除「逾期」「我負責的」chips（逾期仍以卡片 warn 色標示、排序不變）③新增追蹤紀錄「加入照片」圖示與文字在虛線框內水平垂直置中④長輩友善字級：時間軸日期 17px 粗體、內容 17px／行高 1.7、方式與記錄者 15px、每筆間距加大；新增表單標籤 17px、內容 18px、方式 chips 17px、placeholder 加深（輸入框皆 ≥16px，iOS 不自動放大）。純前端，後端無異動。承 v1.15.0：福音組模組（前端）——依《福音組模組_介面契約_v1_0》§4：①登入後靜默 getGospelAccess 存 S.gospel，「我的」與首頁依 level 顯示磁貼「福音組」（all）／「我介紹的慕道者」（introducer），none 不顯示；系統管理員「系統維護」加「福音組成員」磁貼（只設角色、看不到慕道者）②新畫面 scGospel（名單＋chips 全部/A/B/C/未分類/逾期/我負責的＋搜尋，_imeComposing_ 守衛；逾期卡 warn「N 天未聯絡」）、scGospelDetail（基本資料、A/B/C 選擇器附說明〔限 perms.canClassify〕、指派負責小組長〔listGospelTeam 下拉〕、介紹人帳號〔listGospelCandidates 搜尋〕、狀態〔已受洗兩段式確認〕、紀錄時間軸〔空日期顯示「日期不詳」排最後〕、照片縮圖點開全螢幕 getGospelPhoto 延遲載入）、scGospelEdit、scGospelNote（聯絡日期必填最晚今天；照片 canvas 長邊 1280／JPEG 0.7、單張逾 600000 字元逐步降品質／尺寸、最多 3 張可移除；有照片→自製確認框「是否已取得本人同意？」按是才 addGospelNote(consent=true)）、scGospelTeam、scGospelSummary③svgIc 加 sprout／camera／chart④詳情基本資料加「關懷組名冊」（名冊戶名（名冊成員姓名）／未連結，只顯示文字）⑤新增慕道者儲存前 findGospelRosterMatches 查同名：同名慕道者→〔回去查看該筆〕〔仍要新增〕；同名名冊→每筆〔是這位，連結後新增〕（帶 連結信徒ID）＋〔不是，直接新增〕，會籍非空白／未信／慕道加註「此人已有會籍」；查詢失敗照常新增（gsDupNext_／gsDupLink_／gsSubmitSeeker_）。配後端 v1.15.0（M_gospel.gs）。承 v1.14.11：帳號設定——①登入頁新增「忘記密碼」（淡紅）與「申請帳號」（淡綠）同大小並排移到下方，移除「忘記 PIN 請聯絡組長」提示；忘記密碼頁（scForgotPin）輸入姓名＋手機→LINE 收重設連結，?reset=<token> 開啟 scResetPin 設新密碼並直接登入；未 LINE 驗證／停用／任期無效顯示說明框②「我的 → 設定」新增 LINE 驗證磁貼（紅「未驗證」／綠「已驗證」），未驗證者點選取得驗證碼深連結（requestLineRelink，只記 LINE、不改密碼），進「我的」時靜默以 getMyLineStatus 更新狀態；startSession 接 lineBound。配後端 v1.14.6。承 v1.14.10：近期訪問行程卡片改版——比照其他分頁 .card：第一行戶名粗體（.nm）、第二行灰字日期時間（.meta），移除綠底日期長條 .itin-date；狀態標籤＋▼展開保留；卡片間距同通訊錄（.list gap）；已取消整卡淡化（.is-cancel）；卡內含按鈕→整卡不縮放、改標頭按壓回饋。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.9：v1.14.9：新增訪問行程——①選戶改比照通訊錄信徒頁籤：區域＋信仰狀態 chips、戶卡片（最久沒關懷在前）、關鍵字可併用篩選，選戶後清單收合為「已選擇探訪的戶」卡＋改選（itinPickRender_／itinPickList_／itinFilterRows_／itinSortRows_／itinHhCard_／itinPickRow_／itinUnpick_）②訪問日期／時間預設空白、顯示「選訪問日期／選訪問時間」、皆必填，未選→紅框＋捲回（先日期後時間；itinNewDateChange_／itinNewDtCheck_／itinNeed_／itinNowMin_）③日期／時間欄固定同高 .itdt（新增與編輯行程皆套用，修 iOS 空白 time input 撐高）。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.8：v1.14.8：防重複建戶——⊕寫紀錄移除上方「＋新增慕道者／初信者」大鈕，改為搜尋後才在結果下方出現小字連結「＋ 建立新慕道者／初信者資料」（wProspectLink_／wGoProspect_，搜尋字帶入姓名欄）；建檔頁標題改「新增慕道者／初信者」、提醒「這裡是為慕道者／初信者建立一個新戶號」；送出前以 searchHouseholds 查同名，有則顯示同名警告（prospectDupScreen_：大鈕幫既有戶寫紀錄／小鈕仍要建立，查詢失敗照常建立）；saveProspect_ 拆出 prospectSubmit_。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.7：v1.14.7：①PIN 畫面長輩版（✓ 改為鍵盤下方整排大「登入／確認」鈕，未滿 6 碼灰色、滿 6 碼變綠閃動；返回改頂欄左上「‹ 返回」，已輸滿 6 碼按返回需兩段式；鍵與圓點放大、加「已輸入 N / 6」、⌫ 加「刪除」、新增「全部清除」；登入時顯示手機號碼；不自動登入）②寫關懷紀錄兩入口「關懷日期」預設空白、顯示「選關懷日期」、必填、最晚今天，未選→紅框＋捲回該欄（careDateField_/careDateChange_/careDateCheck_）③紀錄詳情補註欄高度加倍。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.6：v1.14.6：代禱名單「待檢視」徽章與排序改為僅「近期∧代禱中」才成立（新增 prIsStale_，與後端 countMyStalePrayers 同條件），長期項不顯示到期日；防殘留旗標。配後端 v1.14.5。承 v1.14.5：日期區間欄位改固定高度 48px（修 iOS 未選日期時欄位被空白 date input 撐高）；未選文字「不限」改「選填」。純前端，配後端 v1.14.4。承 v1.14.4：①日期區間元件 dateRangeHtml_（全體關懷紀錄／我的關懷紀錄／已完成行程三處共用）：「開始日期／結束日期」標籤、民國年顯示、未選顯示「不限」、說明「選一段日期查詢歷史紀錄」、清除日期鈕；防呆＝互設 min/max＋drChange_ 退回反向日期＋drValid_ 查詢前把關「結束日不能早於開始日」。②寫紀錄兩入口（⊕寫紀錄 wRenderForm_／戶詳情 scWriteLog）新增「本次關懷同工」選填文字欄（預設本人；來自訪問行程則預帶參與同工），送出帶 data.關懷同工，紀錄詳情顯示。③PIN 敏感操作鎖頭改等後端回覆才解鎖：pinDone 設 S._pinGate，run() 第一支呼叫成功→解鎖動畫播完才交回、BADPIN→搖晃、其他錯→收起；登入流程不變。配後端 v1.14.4（createVisitLog 寫 關懷同工、listPendingVisitLogs 加回 參與成員）。承 v1.14.3：代禱長期區塊也帶稱謂——prCard_ 稱謂改為不分區塊皆顯示（長期也帶）、事由維持近期才帶；配後端 _buildPrayerGroups_ 長期補帶稱謂，一併修正首頁完整名單／送出預覽抽屜／公開名單試算表「長期關懷代禱」分頁／投影簡報之長期漏帶稱謂。純前端＋後端協同，公開簽章／Schema 不變，配後端 v1.14.3。承 v1.14.2：代禱「教會事工」區塊改版——原「更新代禱名單」＋「儲存事工文字」兩按鈕合併為單顆主色「送出代禱事項」（1B：先 setMinistryText 自動存事工文字→開底部預覽抽屜→按「確認寫入名單」才 syncPrayerListToSheet）；面板標題「牧養工具（…）」改「教會事工」、移除「教會事工區塊文字」欄位標籤與卡內說明、送出按鈕移至卡片外下方；抽屜標題改「送出後可更新代禱事項ppt及時時禱告團契禱告板」；移除抽屜內「事工文字尚未儲存」警告（送出前已自動存、且原文引用已刪按鈕）；新增 send（紙飛機）圖示；移除 prSaveMinistry（唯一入口已併入 prSend）。純前端，後端 syncPrayerListToSheet／setMinistryText／listPrayerBoard 簽章與 Schema 不變，配後端 v1.14.1（後端無異動）。承 v1.14.0：外來同靈開關改為「按儲存才寫入」（faithToggle_ 僅更新畫面、saveEdit 偵測變更後直寫免審，未儲存離開不寫入，移除切換即時提示）；代禱表單「顯示名稱／稱謂／事由」標籤移除掛號備註。【權限修正】外來同靈開關與「＋新增慕道者／初信者」按鈕放寬顯示條件為「僅系統管理員不可」（職務人員＋傳道 可見可用）；代禱新增「顯示名稱」placeholder 改「如：陳ＯＯ 或 林ＯＯ的母親」；事工備註字精簡。代禱牧養工具「更新代禱簡報」改為「更新代禱名單」（改呼叫 syncPrayerListToSheet，寫入公開名單試算表；預覽抽屜與提示字改「名單」），簡報通道保留於後端。首頁代禱卡新增「待確認 N」徽章（bootstrapHome.prayerStale／countMyStalePrayers）。配後端 v1.14.0。承 v1.13.6：§需求1 戶編輯加「本會同靈／外來同靈」單列開關(直接寫、切換底色轉場)＋§需求2 寫紀錄找對象加「＋新增慕道者／初信者」快速建檔並直落寫紀錄；順手：移除代禱頁小字備註、關懷紀錄「本次(重點)關懷成員」改「關懷對象」。配後端 v1.13.6 setHouseholdFaithFlag／submitCreateProspect */
 /* v1.12.1 §3.2 情境橫幅「未關懷天數」門檻（前端常數；Schema 不變、易調） */
 var CARE_STALE_DAYS = 90;
 var S = { token:null, role:null, name:null, screen:'login', memberId:null, hhId:null, detail:null,
@@ -2117,6 +2117,7 @@ function scWriteLog(){ var _g=S._navGen;
   run('getHouseholdDetail', S.token, S.hhId).then(function(r){ if(!stillHere_(_g)) return;
     var fam = (r.ok && r.data.members)? r.data.members : [];
     var h = (r.ok && r.data.household)? r.data.household : {};
+    S._wlFam = fam;   // v1.21.0
     var chips = fam.map(function(f){ return '<button type="button" class="chip" data-id="'+f['信徒ID']+'" data-name="'+esc(f['姓名']||'')+'" onclick="this.classList.toggle(\'on\')">'+esc(f['關係'])+'・'+esc(f['姓名'])+'</button>'; }).join('')||'—';
     setBody('<h2 class="screen">寫關懷紀錄</h2>'
       +'<div class="note">對象戶：<b>'+esc((h['區域']||'')+' 第'+(h['戶號']||'')+'戶')+'</b>。以「戶」為單位；紀錄一旦建立<b>不可修改、不可刪除</b>，只能之後補註。</div>'
@@ -2141,12 +2142,13 @@ function saveLog(){
              '內容摘要':el('sum').value, '代禱事項':el('pray').value, '關懷同工':wTeamVal_('team'),   // v1.14.4 '是否需追蹤':!!trk,   // v1.13.3：反映是否填了追蹤內容（原寫死 false 為遺留）
              '來源行程ID':S.srcItinerary||'' };
   if(!data['內容摘要']){ toast('請填內容摘要'); return; }
-  doSaveLog(data, {ids:foc, names:names, back:'loglist', trk:trk});
+  gsDivert_(data, S._wlFam, trk, function(){ doSaveLog(data, {ids:foc, names:names, back:'loglist', trk:trk}); });   // v1.21.0
 }
 function doSaveLog(data, pctx){
   askPin(function send(pin){
     run('createVisitLog', S.token, data, pin).then(function(r){
       if(r&&r.code==='SAME'){ gsSameAsk_(r, function(){ data['確認重複']=true; send(pin); }, 'loglist'); return; }   // v1.19.0
+      if(r&&r.code==='TOGOSPEL'){ gsDivertAsk_((r.data&&r.data.list)||[], data, pctx&&pctx.trk, 'loglist'); return; }   // v1.21.0
       if(!isDup_(r)&&(!r||!r.ok)){ toast((r&&r.error)||'失敗'); if(r&&r.code==='BADPIN') doSaveLog(data, pctx); return; }
       S.srcItinerary=''; toast(isDup_(r)?r.error:'關懷紀錄已建立'); S.logReturn='loglist';
       // v1.13.0-track-dev：半 Optimistic 追蹤建立（不阻塞畫面；共用同一 PIN）
@@ -3032,12 +3034,13 @@ function wCollect_(){
 // 話題→摘要（前端鏡射 v1.11.0 規則，與後端 qkBuildSummary_ 同義）
 function wBriefSummary_(codes){ var map={'談信仰':'信仰','談教會':'教會','談家庭':'家庭','談生活':'生活'};
   if(!codes||!codes.length) return '聊了近況'; return '聊了'+codes.map(function(c){return map[c]||c;}).join('、')+'近況'; }
-function wSubmit(){ var d=wCollect_(); if(!d) return; wSave_(d); }
+function wSubmit(){ var d=wCollect_(); if(!d) return; gsDivert_(d, S.wFam, S._wTrk, function(){ wSave_(d); }); }   // v1.21.0：只勾慕道者→轉福音組
 function wSave_(data){
   S.logReturn='write';                 // PIN 取消時回 ⊕寫紀錄
   askPin(function send(pin){
     run('createVisitLog', S.token, data, pin).then(function(r){
       if(r&&r.code==='SAME'){ gsSameAsk_(r, function(){ data['確認重複']=true; send(pin); }, 'write'); return; }   // v1.19.0
+      if(r&&r.code==='TOGOSPEL'){ gsDivertAsk_((r.data&&r.data.list)||[], data, S._wTrk, 'write'); return; }   // v1.21.0
       if(!isDup_(r)&&(!r||!r.ok)){ toast((r&&r.error)||'失敗'); if(r&&r.code==='BADPIN') wSave_(data); return; }
       toast(isDup_(r)?r.error:'關懷紀錄已建立');
       // v1.13.0-track-dev：半 Optimistic 追蹤建立（不阻塞畫面；共用同一 PIN）
@@ -4682,6 +4685,48 @@ function gsCareAsk_(fam, go){
       +'<button type="button" class="btn ghost block" onclick="gsCareGoNow_()">寫這一戶的關懷紀錄</button>', true);
   });
 }
+// v1.21.0：福音組成員的關懷對象只勾了慕道者 → 不存到關懷組，帶著已打的內容轉去寫福音紀錄（訪問行程帶入的不攔，行程要靠它結案）
+function gsMatchSeeker_(m, rows){
+  return rows.filter(function(x){ return x['狀態']==='慕道中' && !gsIsAway_(x) && (x.linkId ? String(m['信徒ID'])===String(x.linkId)
+    : (String(m['姓名']||'').replace(/\s/g,'')===String(x['姓名']||'').replace(/\s/g,'') && m['個人信仰身分']==='慕道者')); })[0]||null;
+}
+function gsDivert_(data, fam, trk, go){
+  if(!gsIsAll_() || data['來源行程ID']){ go(); return; }
+  data['可轉福音組']=true;   // 名單讀不到時，由後端再把關一次
+  var gen=S._navGen, ids=data['重點成員']||[];
+  gsRowsReady_().then(function(rows){ if(!stillHere_(gen)) return;
+    var list=[], ok=ids.length>0;
+    ids.forEach(function(id){ var m=(fam||[]).filter(function(f){ return String(f['信徒ID'])===String(id); })[0], x=m&&gsMatchSeeker_(m, rows);
+      if(x) list.push({ id:String(x['慕道者ID']), name:x['姓名'] }); else ok=false; });
+    if(ok) gsDivertAsk_(list, data, trk, ''); else go();
+  });
+}
+// back 有值＝已在 PIN 畫面（後端擋下），關掉時要能離開
+function gsDivertAsk_(list, data, trk, back){
+  if(!list.length) return;
+  var t=[String(data['內容摘要']||'').trim()], team=String(data['關懷同工']||'').trim(), way={ '實體探訪':'訪問', '電話':'電話', 'LINE':'LINE' }[data['關懷方式']]||'其他';
+  if(String(data['代禱事項']||'').trim()) t.push('代禱：'+String(data['代禱事項']).trim());
+  if(trk&&trk.content) t.push('要追蹤：'+trk.content+(trk.due?('（'+formatDateDisplay(trk.due)+'前）'):''));
+  if(team && team!==String(S.name||'')) t.push('同工：'+team);
+  S._gsCarryQ=list.map(function(x){ return { id:x.id, name:x.name, date:data['關懷日期']||'', way:way, text:t.filter(String).join('\n') }; });
+  gsSheet_('這筆要寫在福音組','<p style="margin:0 0 14px;font-size:19px">您只選了慕道朋友 <b>'+list.map(function(x){ return gsH_(x.name); }).join('、')+'</b>。打好的內容會帶過去。</p>'
+    +(list.length>1?'<p style="margin:0 0 14px;font-size:17px">福音組是一人一筆，會先寫第一位，存好再接著寫下一位。</p>':'')
+    +(trk&&trk.content?'<p style="margin:0 0 14px;font-size:17px">「追蹤」的內容會放進紀錄，但不會通知別人。</p>':'')
+    +'<div class="gs-gos"><button type="button" class="btn primary block" id="gs_carry" onclick="gsCarryNext_()">寫 '+gsH_(list[0].name)+' 的福音紀錄</button></div>', true);
+  if(back) gsSheetLeave_(back);
+}
+function gsSheetLeave_(back){
+  var ov=document.getElementById('gsSheetOv'), x=ov&&ov.querySelector?ov.querySelector('.gs-shd button'):null, f=function(){ S._gsCarryQ=null; gsSheetClose_(); nav(back); };
+  if(ov) ov.onclick=f; if(x) x.onclick=f;
+}
+function gsCarryNext_(){ var q=S._gsCarryQ||[]; if(!q.length) return; S._gsCarry=q[0]; gsWriteTo_(gsId_(q[0].id)); }
+// 帶入的紀錄存好後：還有下一位就問要不要接著寫
+function gsCarryDone_(id){
+  var q=S._gsCarryQ; if(!q||!q.length||String(q[0].id)!==String(id)) return;
+  q.shift(); if(!q.length){ S._gsCarryQ=null; return; }
+  gsSheet_('接著寫 '+q[0].name+'？','<p style="margin:0 0 14px;font-size:19px">剛才打的內容會再帶過去，可以改。</p><button type="button" class="btn primary block" onclick="gsCarryNext_()">寫 '+gsH_(q[0].name)+' 的福音紀錄</button>'
+    +'<button type="button" class="gs-plain" onclick="S._gsCarryQ=null;gsSheetClose_()">不用了</button>');
+}
 function gsCareGoNow_(){ var f=S._gsCareGo; S._gsCareGo=null; gsSheetClose_(); if(typeof f==='function') f(); }
 // 建戶被擋：福音組已有同名慕道者。福音組成員可直接打開；確定是不同人→再按一次確認才放行
 function gsGuardAsk_(r, force){
@@ -5087,12 +5132,14 @@ function scGospelNote(){
   if(!gsDetailCan_('canNote')){ setBody('<div class="note">沒有權限新增追蹤紀錄。</div>'); return; }
   if(!S._gsNoteReqId) S._gsNoteReqId=_uuid_();
   S._gsPhotos=S._gsPhotos||[];
-  var t=todayIso_(), d0=ed?String(ed['日期']||'').slice(0,10):'';
+  var cy=(!ed && S._gsCarry && String(S._gsCarry.id)===String(S._gsId))?S._gsCarry:null; S._gsCarry=null;   // v1.21.0：從關懷紀錄帶過來的內容
+  if(cy) S._gsWay=cy.way; else S._gsCarryQ=null;   // 不是帶過來的→先前沒寫完的接續作廢
+  var t=todayIso_(), d0=ed?String(ed['日期']||'').slice(0,10):(cy?cy.date:'');
   var h='<div class="gs-note"><div class="gs-whobox"><small>福音組・慕道者'+(ed?'（修改紀錄）':'')+'</small><b>'+gsH_(s['姓名'])+'</b></div>'
     +'<div class="field" id="gsn_date_field"><label>聯絡日期（必填）</label><div class="picker-field cdate"><span class="pf-disp'+(d0?'':' empty')+'" id="gsn_date_disp">'+(d0?gsH_(formatDateDisplay(d0)):'選聯絡日期')+'</span>'
     +'<input id="gsn_date" type="date" max="'+t+'" value="'+gsH_(d0)+'" onchange="gsNoteDate_(this)"></div></div>'
     +'<div class="field" id="gsn_way_field"><label>聯絡方式（必填）</label><div class="filters" style="margin:0" id="gsn_way">'+gsWayChips_()+'</div></div>'
-    +'<div class="field" id="gsn_text_field"><label>內容（必填）</label><textarea id="gsn_text" style="min-height:150px" placeholder="寫下這次的情形">'+(ed?gsH_(ed['內容']||''):'')+'</textarea></div>'
+    +'<div class="field" id="gsn_text_field"><label>內容（必填）</label><textarea id="gsn_text" style="min-height:150px" placeholder="寫下這次的情形">'+gsH_(ed?(ed['內容']||''):(cy?cy.text:''))+'</textarea></div>'
     +'<div class="field"><label>照片（選填，最多 '+GS_PHOTO_MAX_+' 張）</label><div id="gsn_photos">'+gsPhotosHtml_()+'</div>'
     +'</div>'
     +'<label class="gs-lockline'+(S._gsPrivate?' on':'')+'" id="gsn_lock"><input type="checkbox" id="gsn_private"'+(S._gsPrivate?' checked':'')+' onchange="gsPrivate_(this.checked)">'
@@ -5101,6 +5148,7 @@ function scGospelNote(){
     +(ed&&ed.canDelete?'<div class="gs-delbox"><button type="button" class="btn warn block" id="gsn_del" onclick="gsNoteDelete_()">刪除這筆紀錄</button></div>':'')
     +'</div>';
   setBody(h);
+  if(cy) S._formDirty=true;   // 帶入的內容還沒存，離開前要提醒
   if(ed) gsLoadEditThumbs_();
 }
 // 兩段式刪除（GAS iframe 內 window.confirm 被擋）
@@ -5231,7 +5279,7 @@ function gsNoteSubmit_(data, photos, consent){
     if(isDup_(r)){ S._gsNoteReqId=null; S._gsPhotos=[]; gsInvalidate_(); toast(r.error); if(stillHere_(gen)) nav('gospelDetail'); return; }
     if(r&&r.code==='SAME'){ if(stillHere_(gen)) gsSameAsk_(r, function(){ data['確認重複']=true; gsNoteSubmit_(data, photos, consent); }, 'gospelDetail'); return; }   // v1.19.0
     if(!r||!r.ok){ gsFail_((r&&r.error)||'儲存失敗'); return; }
-    gsNoteDone_('已新增追蹤紀錄', gen);
+    gsNoteDone_('已新增追蹤紀錄', gen); if(S.screen==='gospelDetail' && S._gsId===id) gsCarryDone_(id);   // v1.21.0
   }).catch(function(e){ _b(); gsFail_(e.message); });
 }
 

@@ -469,6 +469,42 @@
   .gs-flash{animation:gsfl 1.6s ease-out 1;} @keyframes gsfl{from{background:#FFF3C9;}to{background:#fff;}}
   .gs-dayrow{margin-left:auto;display:flex;gap:6px;} .gs-dayrow .chip{font-size:14px;padding:5px 11px;}
   .gs-big2{font-size:20px;font-weight:800;}
+  /* v1.19.0：福音組整區改藍色（關懷組維持綠色）、首頁精簡、點名三欄、寫紀錄分流 */
+  .frame.gos,.gs-gos{--primary:#1F5B8A;--primary-soft:#E3EEF7;}
+  .gs-hometile .tile .ic{background:#E3EEF7;color:#1F5B8A;}
+  .gs-moved{background:#DCEFF0;color:#17616A;font-size:15px;}
+  .gs-find{position:relative;margin-bottom:12px;}
+  .gs-find input{display:block;width:100%;font:inherit;font-size:20px;font-weight:700;padding:12px 56px 12px 46px;min-height:58px;border:2.5px solid var(--primary);border-radius:14px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;}
+  .gs-find input::placeholder{color:#767E78;font-weight:500;opacity:1;}
+  .gs-find .fic{position:absolute;left:13px;top:17px;color:var(--ink-soft);line-height:0;pointer-events:none;}
+  .gs-find .fx{position:absolute;right:7px;top:7px;width:44px;height:44px;border:0;border-radius:10px;background:#EEEAE2;color:var(--ink);font-size:20px;cursor:pointer;padding:0;}
+  .gs-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;}
+  .gs-three button{font:inherit;font-size:16px;font-weight:700;line-height:1.25;min-height:76px;padding:8px 2px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;} .gs-three svg{color:var(--primary);}
+  .gs-flock{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);min-height:64px;padding:8px 14px 8px 16px;border-radius:14px;border:0;background:var(--primary-soft);cursor:pointer;margin-bottom:12px;}
+  .gs-flock b{font-size:20px;flex:1;min-width:0;line-height:1.3;} .gs-flock span{font-size:16px;font-weight:700;color:var(--primary);white-space:nowrap;}
+  .gs-careb{display:flex;align-items:center;width:100%;text-align:left;font:inherit;font-size:18px;font-weight:700;min-height:56px;padding:6px 16px;border-radius:14px;border:1.5px solid #E4B7A6;background:var(--warn-soft);color:var(--warn-ink);cursor:pointer;margin-bottom:12px;} .gs-careb i{margin-left:auto;font-style:normal;font-size:20px;}
+  .gs-now{display:flex;align-items:center;gap:8px;background:#FBEFD6;color:#6B4C0E;border-radius:12px;padding:8px 8px 8px 14px;font-size:16px;margin-bottom:12px;line-height:1.35;} .gs-now span{flex:1;} .gs-now button{font:inherit;font-size:15px;font-weight:700;min-height:44px;border-radius:10px;border:1.5px solid #C9A95C;background:#fff;color:#6B4C0E;padding:0 14px;cursor:pointer;white-space:nowrap;}
+  .appbar .gs-more{font:inherit;font-size:18px;font-weight:700;min-height:46px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:var(--primary);cursor:pointer;}
+  .gs-sheet{position:fixed;inset:0;background:rgba(20,30,26,.5);z-index:82;display:flex;align-items:flex-end;justify-content:center;}
+  .gs-sheet>div{background:#fff;width:100%;max-width:440px;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;}
+  .gs-shd{margin:0 0 12px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;line-height:1.3;} .gs-shd button{margin-left:auto;flex:none;width:46px;height:46px;border:0;border-radius:12px;background:#EEEAE2;font-size:20px;color:var(--ink);cursor:pointer;padding:0;}
+  .gs-lg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+  .gs-lg button{display:flex;align-items:center;justify-content:space-between;gap:6px;font:inherit;font-size:19px;font-weight:700;min-height:54px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;text-align:left;line-height:1.25;} .gs-lg button.on{border-color:var(--primary);background:var(--primary-soft);} .gs-lg small{font-size:15px;font-weight:500;color:var(--ink-soft);white-space:nowrap;}
+  .gs-mn{display:grid;gap:8px;margin-bottom:6px;} .gs-mn button{display:flex;align-items:center;gap:14px;text-align:left;font:inherit;min-height:60px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;} .gs-mn button.on{border-color:var(--primary);background:var(--primary-soft);}
+  .gs-mn b{display:block;font-size:19px;line-height:1.3;} .gs-mn small{display:block;font-size:15px;color:var(--ink-soft);line-height:1.35;} .gs-mn em{margin-left:auto;font-style:normal;font-size:16px;color:var(--ink-soft);white-space:nowrap;} .gs-mn svg{color:var(--primary);flex:none;}
+  .gs-sec{font-size:17px;font-weight:700;margin:16px 0 8px;}
+  .gs-ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px;}
+  .gs-ng button{position:relative;font:inherit;font-size:19px;font-weight:700;min-height:58px;padding:4px 2px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;line-height:1.2;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;} .gs-ng button.long{font-size:16px;} .gs-ng small{display:block;font-size:13px;font-weight:500;opacity:.8;}
+  .gs-ng button.on{background:var(--primary);border-color:var(--primary);color:#fff;} .gs-ng button.on:after{content:"✓";position:absolute;top:1px;right:6px;font-size:15px;}
+  .gs-day{display:flex;align-items:center;width:100%;font:inherit;text-align:left;min-height:56px;padding:6px 14px;border:0;border-radius:14px;background:var(--primary-soft);color:var(--ink);cursor:pointer;margin-bottom:12px;} .gs-day b{flex:1;font-size:18px;line-height:1.3;} .gs-day span{color:var(--primary);font-size:16px;font-weight:700;white-space:nowrap;}
+  .gs-stick{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px 0;} .gs-stick .gs-find{margin-bottom:10px;}
+  .gs-two{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:10px;} .gs-two button{font:inherit;font-size:16px;font-weight:700;min-height:46px;border:0;background:none;color:var(--ink-soft);cursor:pointer;} .gs-two button.on{background:var(--primary-soft);color:var(--primary);}
+  .gs-attbar{position:sticky;bottom:0;margin:16px -16px -30px;background:#fff;border-top:1.5px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:5;} .gs-attbar .btn{min-height:58px;} .gs-attbar .btn[disabled]{opacity:.55;} .gs-attbar .btn.warnbtn{background:var(--warn);color:#fff;}
+  .gs-bk{font-size:14px;font-weight:700;border-radius:8px;padding:3px 9px;white-space:nowrap;margin-left:auto;} .gs-bk.g{background:#E3EEF7;color:#1F5B8A;} .gs-bk.c{background:#E7EFEA;color:#2E5D4B;} .gs-bk + .go{margin-left:0 !important;}
+  .gs-whobox{border-radius:14px;padding:14px 16px;margin-bottom:16px;color:#fff;background:var(--primary);} .gs-whobox small{display:block;font-size:15px;opacity:.92;} .gs-whobox b{font-size:23px;line-height:1.3;}
+  .gs-head .gs-stray,.gs-head .gs-moved{font-size:18px;} .frame.gos:not(.has-tabbar) ~ #toast{bottom:104px;}
+  #toast{z-index:90;pointer-events:none;}   /* 蓋在底部選單之上、不擋按鈕 */
+  .gs-plain{background:none;border:0;font:inherit;font-size:16px;color:var(--ink-soft);text-decoration:underline;min-height:46px;cursor:pointer;width:100%;}
 
   /* v1.15.7：電腦版（滑鼠）日期欄改顯示原生日期框＋民國年＋「今天」；手機不套用 */
   .picker-field.desk{ height:auto !important; min-height:0 !important; display:flex; flex-direction:column; gap:6px; padding:8px 10px !important; cursor:default; }
@@ -494,7 +530,7 @@
  *   #3 樂觀 UI：核准/駁回（S._apList 移除即時、徽章±，失敗還原；駁回改 App 內建 promptModal_ 取代原生 prompt）、
  *      行程取消/完成（ITIN_ALL 移桶即時、失敗還原）。建立類（關懷紀錄/新行程/送審）維持真實等待，不樂觀。
  *   搭配 Code v1.12.25（bootstrapHome 加 regions/dirTabsRaw）；#1/#2/#3 純前端、後端不需動。 */
-var FRONT_VERSION = 'v1.18.0';   /* v1.18.0：福音組——①首頁改三分頁〔需要關心（紅色數字：超過 30 天沒聯絡或連續 3 週沒來聚會）／最近動態（7／14／30 天，聚會點名、追蹤紀錄、分類狀態負責人變更；隱私紀錄只顯示「隱私紀錄」）／全部名單〕，小組長預設進需要關心②新增「聚會點名」頁（選日期、場合、勾選、同場可修改；勾到迷羊區的人問要不要移回追蹤）③詳情加「來聚會戳記」近 8 週、「受聖靈」紀錄、分類新增「迷羊區」（原因：長期失聯／無意願／轉往其他教派，可移回追蹤）④狀態移除「暫停」⑤統計加連續 3 週沒來、受聖靈、迷羊區、各場出席。配後端 v1.18.0 ｜ v1.17.1：代禱新增／編輯——顯示名稱＋稱謂＋（事由）合計上限 15 字元（含括號），表單即時顯示「N / 15 字」、超過變紅並擋送出（prLabelLen_／prCount_）；配後端 v1.17.1 ｜ v1.17.0：前後端分離第二階段——同一份畫面兩用：GAS 舊網址照舊用 google.script.run；GitHub Pages 新網址改 fetch 後端資料 API（apiCall_；路徑含 /test/ 接測試部署、否則正式部署），run／runSilent 改走 inGas_ 分流，逾時／慢速／登入逾時處理不變；新網址啟動改讀網址列 ?setup／?reset 並清除參數；head 加 manifest／主畫面圖示（名稱「黎明關懷」）。配後端 v1.17.0 ｜ v1.16.0：福音組追蹤紀錄可修改／補照片／刪除、隱私上鎖、角色加教牧股／宣道股。配後端 v1.16.0 ｜ v1.15.7：電腦版日期欄可打字／點月曆／按今天 ｜ v1.15.6：防重複送出——同內容傳送中忽略再按、按鈕鎖定；DUP 回覆提示並導向既有資料 ｜ v1.15.5：顯示漏洞全面修正——esc 改完整跳脫（& < > " '）、新增 jsq_（onclick 字串參數）、原本直接插入的使用者文字補跳脫（首頁／找信徒／信徒詳情／行程／紀錄／待核准／使用者／稽核／通訊錄等）；退回原因保留換行。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.4：v1.15.4：多行文字顯示修正——紀錄詳情（內容摘要／代禱／補註）、追蹤詳情（追蹤內容／處理歷程）保留換行（.ml-pre）；上述欄位與追蹤清單摘要、處理內容回填框改用 dirEsc_ 原樣顯示（修文字被當 HTML 執行）。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.3：寫紀錄防誤觸——①⊕寫紀錄／戶詳情寫紀錄／福音組新增追蹤紀錄三畫面，游標在輸入框時底部列整排收起（fg-typing）②表單有填內容時按底部任何一顆先跳自製確認框（大鈕「繼續寫紀錄」／小字「放棄內容，離開」；FORM_GUARD_／fgMark_／tabGo_／fgAsk_）③已在 ⊕寫紀錄頁再按＋不重開。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.2：福音組分類改四類——A 受洗猶豫／B 探索型／C 好奇型／D 接觸型（說明文字照使用者定義）；詳情分類選擇器改 4 顆兩欄（窄於 340px 自動單欄）；名單第二排頁籤加〔D類〕（全部/A/B/C/D/未分類 共 6 顆，改為自動換行不需橫向捲動）；D 徽章新色紫（#ECE3F5／#5B2D82）；統計 byClass 與 byLeader 加 D；卡片依後端 noContact 顯示「尚無聯絡紀錄（建檔 N 天）」（逾期時以 warn 標籤顯示、不重複）。配後端 v1.15.2（counts／byClass／byLeader 多 D、列多 noContact）。承 v1.15.1：福音組介面調整——①首頁「福音組／我介紹的慕道者」磁貼置頂（放在所有延遲載入的橫幅與卡片之前；權限未回來前以 localStorage 記住的上次身分先畫出同高磁貼，避免晚出現推動版面）②名單頁籤改兩排可同時選（AND）：第一排小組長（全部／各小組長與組長依姓名／未指派，可橫向捲動、顯示人數；福音組角色＝小組長者預設選自己，其餘預設全部；introducer 不顯示）、第二排分類（全部／A／B／C／未分類，人數依第一排選擇計算）；移除「逾期」「我負責的」chips（逾期仍以卡片 warn 色標示、排序不變）③新增追蹤紀錄「加入照片」圖示與文字在虛線框內水平垂直置中④長輩友善字級：時間軸日期 17px 粗體、內容 17px／行高 1.7、方式與記錄者 15px、每筆間距加大；新增表單標籤 17px、內容 18px、方式 chips 17px、placeholder 加深（輸入框皆 ≥16px，iOS 不自動放大）。純前端，後端無異動。承 v1.15.0：福音組模組（前端）——依《福音組模組_介面契約_v1_0》§4：①登入後靜默 getGospelAccess 存 S.gospel，「我的」與首頁依 level 顯示磁貼「福音組」（all）／「我介紹的慕道者」（introducer），none 不顯示；系統管理員「系統維護」加「福音組成員」磁貼（只設角色、看不到慕道者）②新畫面 scGospel（名單＋chips 全部/A/B/C/未分類/逾期/我負責的＋搜尋，_imeComposing_ 守衛；逾期卡 warn「N 天未聯絡」）、scGospelDetail（基本資料、A/B/C 選擇器附說明〔限 perms.canClassify〕、指派負責小組長〔listGospelTeam 下拉〕、介紹人帳號〔listGospelCandidates 搜尋〕、狀態〔已受洗兩段式確認〕、紀錄時間軸〔空日期顯示「日期不詳」排最後〕、照片縮圖點開全螢幕 getGospelPhoto 延遲載入）、scGospelEdit、scGospelNote（聯絡日期必填最晚今天；照片 canvas 長邊 1280／JPEG 0.7、單張逾 600000 字元逐步降品質／尺寸、最多 3 張可移除；有照片→自製確認框「是否已取得本人同意？」按是才 addGospelNote(consent=true)）、scGospelTeam、scGospelSummary③svgIc 加 sprout／camera／chart④詳情基本資料加「關懷組名冊」（名冊戶名（名冊成員姓名）／未連結，只顯示文字）⑤新增慕道者儲存前 findGospelRosterMatches 查同名：同名慕道者→〔回去查看該筆〕〔仍要新增〕；同名名冊→每筆〔是這位，連結後新增〕（帶 連結信徒ID）＋〔不是，直接新增〕，會籍非空白／未信／慕道加註「此人已有會籍」；查詢失敗照常新增（gsDupNext_／gsDupLink_／gsSubmitSeeker_）。配後端 v1.15.0（M_gospel.gs）。承 v1.14.11：帳號設定——①登入頁新增「忘記密碼」（淡紅）與「申請帳號」（淡綠）同大小並排移到下方，移除「忘記 PIN 請聯絡組長」提示；忘記密碼頁（scForgotPin）輸入姓名＋手機→LINE 收重設連結，?reset=<token> 開啟 scResetPin 設新密碼並直接登入；未 LINE 驗證／停用／任期無效顯示說明框②「我的 → 設定」新增 LINE 驗證磁貼（紅「未驗證」／綠「已驗證」），未驗證者點選取得驗證碼深連結（requestLineRelink，只記 LINE、不改密碼），進「我的」時靜默以 getMyLineStatus 更新狀態；startSession 接 lineBound。配後端 v1.14.6。承 v1.14.10：近期訪問行程卡片改版——比照其他分頁 .card：第一行戶名粗體（.nm）、第二行灰字日期時間（.meta），移除綠底日期長條 .itin-date；狀態標籤＋▼展開保留；卡片間距同通訊錄（.list gap）；已取消整卡淡化（.is-cancel）；卡內含按鈕→整卡不縮放、改標頭按壓回饋。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.9：v1.14.9：新增訪問行程——①選戶改比照通訊錄信徒頁籤：區域＋信仰狀態 chips、戶卡片（最久沒關懷在前）、關鍵字可併用篩選，選戶後清單收合為「已選擇探訪的戶」卡＋改選（itinPickRender_／itinPickList_／itinFilterRows_／itinSortRows_／itinHhCard_／itinPickRow_／itinUnpick_）②訪問日期／時間預設空白、顯示「選訪問日期／選訪問時間」、皆必填，未選→紅框＋捲回（先日期後時間；itinNewDateChange_／itinNewDtCheck_／itinNeed_／itinNowMin_）③日期／時間欄固定同高 .itdt（新增與編輯行程皆套用，修 iOS 空白 time input 撐高）。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.8：v1.14.8：防重複建戶——⊕寫紀錄移除上方「＋新增慕道者／初信者」大鈕，改為搜尋後才在結果下方出現小字連結「＋ 建立新慕道者／初信者資料」（wProspectLink_／wGoProspect_，搜尋字帶入姓名欄）；建檔頁標題改「新增慕道者／初信者」、提醒「這裡是為慕道者／初信者建立一個新戶號」；送出前以 searchHouseholds 查同名，有則顯示同名警告（prospectDupScreen_：大鈕幫既有戶寫紀錄／小鈕仍要建立，查詢失敗照常建立）；saveProspect_ 拆出 prospectSubmit_。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.7：v1.14.7：①PIN 畫面長輩版（✓ 改為鍵盤下方整排大「登入／確認」鈕，未滿 6 碼灰色、滿 6 碼變綠閃動；返回改頂欄左上「‹ 返回」，已輸滿 6 碼按返回需兩段式；鍵與圓點放大、加「已輸入 N / 6」、⌫ 加「刪除」、新增「全部清除」；登入時顯示手機號碼；不自動登入）②寫關懷紀錄兩入口「關懷日期」預設空白、顯示「選關懷日期」、必填、最晚今天，未選→紅框＋捲回該欄（careDateField_/careDateChange_/careDateCheck_）③紀錄詳情補註欄高度加倍。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.6：v1.14.6：代禱名單「待檢視」徽章與排序改為僅「近期∧代禱中」才成立（新增 prIsStale_，與後端 countMyStalePrayers 同條件），長期項不顯示到期日；防殘留旗標。配後端 v1.14.5。承 v1.14.5：日期區間欄位改固定高度 48px（修 iOS 未選日期時欄位被空白 date input 撐高）；未選文字「不限」改「選填」。純前端，配後端 v1.14.4。承 v1.14.4：①日期區間元件 dateRangeHtml_（全體關懷紀錄／我的關懷紀錄／已完成行程三處共用）：「開始日期／結束日期」標籤、民國年顯示、未選顯示「不限」、說明「選一段日期查詢歷史紀錄」、清除日期鈕；防呆＝互設 min/max＋drChange_ 退回反向日期＋drValid_ 查詢前把關「結束日不能早於開始日」。②寫紀錄兩入口（⊕寫紀錄 wRenderForm_／戶詳情 scWriteLog）新增「本次關懷同工」選填文字欄（預設本人；來自訪問行程則預帶參與同工），送出帶 data.關懷同工，紀錄詳情顯示。③PIN 敏感操作鎖頭改等後端回覆才解鎖：pinDone 設 S._pinGate，run() 第一支呼叫成功→解鎖動畫播完才交回、BADPIN→搖晃、其他錯→收起；登入流程不變。配後端 v1.14.4（createVisitLog 寫 關懷同工、listPendingVisitLogs 加回 參與成員）。承 v1.14.3：代禱長期區塊也帶稱謂——prCard_ 稱謂改為不分區塊皆顯示（長期也帶）、事由維持近期才帶；配後端 _buildPrayerGroups_ 長期補帶稱謂，一併修正首頁完整名單／送出預覽抽屜／公開名單試算表「長期關懷代禱」分頁／投影簡報之長期漏帶稱謂。純前端＋後端協同，公開簽章／Schema 不變，配後端 v1.14.3。承 v1.14.2：代禱「教會事工」區塊改版——原「更新代禱名單」＋「儲存事工文字」兩按鈕合併為單顆主色「送出代禱事項」（1B：先 setMinistryText 自動存事工文字→開底部預覽抽屜→按「確認寫入名單」才 syncPrayerListToSheet）；面板標題「牧養工具（…）」改「教會事工」、移除「教會事工區塊文字」欄位標籤與卡內說明、送出按鈕移至卡片外下方；抽屜標題改「送出後可更新代禱事項ppt及時時禱告團契禱告板」；移除抽屜內「事工文字尚未儲存」警告（送出前已自動存、且原文引用已刪按鈕）；新增 send（紙飛機）圖示；移除 prSaveMinistry（唯一入口已併入 prSend）。純前端，後端 syncPrayerListToSheet／setMinistryText／listPrayerBoard 簽章與 Schema 不變，配後端 v1.14.1（後端無異動）。承 v1.14.0：外來同靈開關改為「按儲存才寫入」（faithToggle_ 僅更新畫面、saveEdit 偵測變更後直寫免審，未儲存離開不寫入，移除切換即時提示）；代禱表單「顯示名稱／稱謂／事由」標籤移除掛號備註。【權限修正】外來同靈開關與「＋新增慕道者／初信者」按鈕放寬顯示條件為「僅系統管理員不可」（職務人員＋傳道 可見可用）；代禱新增「顯示名稱」placeholder 改「如：陳ＯＯ 或 林ＯＯ的母親」；事工備註字精簡。代禱牧養工具「更新代禱簡報」改為「更新代禱名單」（改呼叫 syncPrayerListToSheet，寫入公開名單試算表；預覽抽屜與提示字改「名單」），簡報通道保留於後端。首頁代禱卡新增「待確認 N」徽章（bootstrapHome.prayerStale／countMyStalePrayers）。配後端 v1.14.0。承 v1.13.6：§需求1 戶編輯加「本會同靈／外來同靈」單列開關(直接寫、切換底色轉場)＋§需求2 寫紀錄找對象加「＋新增慕道者／初信者」快速建檔並直落寫紀錄；順手：移除代禱頁小字備註、關懷紀錄「本次(重點)關懷成員」改「關懷對象」。配後端 v1.13.6 setHouseholdFaithFlag／submitCreateProspect */
+var FRONT_VERSION = 'v1.19.0';   /* v1.19.0：福音組改版——首頁只留 搜尋／聚會點名・新增慕道者・最近動態／「○○○的小羊」名單，其餘收進「更多」；點名改三欄姓名（最近常來在前、姓氏筆畫排序、可依小組長）＋多人點名不互蓋；福音組整區藍色、＋鈕在福音組內只寫福音紀錄；首頁＋一次搜尋兩邊；建戶前比對福音組同名；新增「移出區」｜v1.18.0：福音組——①首頁改三分頁〔需要關心（紅色數字：超過 30 天沒聯絡或連續 3 週沒來聚會）／最近動態（7／14／30 天，聚會點名、追蹤紀錄、分類狀態負責人變更；隱私紀錄只顯示「隱私紀錄」）／全部名單〕，小組長預設進需要關心②新增「聚會點名」頁（選日期、場合、勾選、同場可修改；勾到迷羊區的人問要不要移回追蹤）③詳情加「來聚會戳記」近 8 週、「受聖靈」紀錄、分類新增「迷羊區」（原因：長期失聯／無意願／轉往其他教派，可移回追蹤）④狀態移除「暫停」⑤統計加連續 3 週沒來、受聖靈、迷羊區、各場出席。配後端 v1.18.0 ｜ v1.17.1：代禱新增／編輯——顯示名稱＋稱謂＋（事由）合計上限 15 字元（含括號），表單即時顯示「N / 15 字」、超過變紅並擋送出（prLabelLen_／prCount_）；配後端 v1.17.1 ｜ v1.17.0：前後端分離第二階段——同一份畫面兩用：GAS 舊網址照舊用 google.script.run；GitHub Pages 新網址改 fetch 後端資料 API（apiCall_；路徑含 /test/ 接測試部署、否則正式部署），run／runSilent 改走 inGas_ 分流，逾時／慢速／登入逾時處理不變；新網址啟動改讀網址列 ?setup／?reset 並清除參數；head 加 manifest／主畫面圖示（名稱「黎明關懷」）。配後端 v1.17.0 ｜ v1.16.0：福音組追蹤紀錄可修改／補照片／刪除、隱私上鎖、角色加教牧股／宣道股。配後端 v1.16.0 ｜ v1.15.7：電腦版日期欄可打字／點月曆／按今天 ｜ v1.15.6：防重複送出——同內容傳送中忽略再按、按鈕鎖定；DUP 回覆提示並導向既有資料 ｜ v1.15.5：顯示漏洞全面修正——esc 改完整跳脫（& < > " '）、新增 jsq_（onclick 字串參數）、原本直接插入的使用者文字補跳脫（首頁／找信徒／信徒詳情／行程／紀錄／待核准／使用者／稽核／通訊錄等）；退回原因保留換行。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.4：v1.15.4：多行文字顯示修正——紀錄詳情（內容摘要／代禱／補註）、追蹤詳情（追蹤內容／處理歷程）保留換行（.ml-pre）；上述欄位與追蹤清單摘要、處理內容回填框改用 dirEsc_ 原樣顯示（修文字被當 HTML 執行）。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.3：寫紀錄防誤觸——①⊕寫紀錄／戶詳情寫紀錄／福音組新增追蹤紀錄三畫面，游標在輸入框時底部列整排收起（fg-typing）②表單有填內容時按底部任何一顆先跳自製確認框（大鈕「繼續寫紀錄」／小字「放棄內容，離開」；FORM_GUARD_／fgMark_／tabGo_／fgAsk_）③已在 ⊕寫紀錄頁再按＋不重開。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.2：福音組分類改四類——A 受洗猶豫／B 探索型／C 好奇型／D 接觸型（說明文字照使用者定義）；詳情分類選擇器改 4 顆兩欄（窄於 340px 自動單欄）；名單第二排頁籤加〔D類〕（全部/A/B/C/D/未分類 共 6 顆，改為自動換行不需橫向捲動）；D 徽章新色紫（#ECE3F5／#5B2D82）；統計 byClass 與 byLeader 加 D；卡片依後端 noContact 顯示「尚無聯絡紀錄（建檔 N 天）」（逾期時以 warn 標籤顯示、不重複）。配後端 v1.15.2（counts／byClass／byLeader 多 D、列多 noContact）。承 v1.15.1：福音組介面調整——①首頁「福音組／我介紹的慕道者」磁貼置頂（放在所有延遲載入的橫幅與卡片之前；權限未回來前以 localStorage 記住的上次身分先畫出同高磁貼，避免晚出現推動版面）②名單頁籤改兩排可同時選（AND）：第一排小組長（全部／各小組長與組長依姓名／未指派，可橫向捲動、顯示人數；福音組角色＝小組長者預設選自己，其餘預設全部；introducer 不顯示）、第二排分類（全部／A／B／C／未分類，人數依第一排選擇計算）；移除「逾期」「我負責的」chips（逾期仍以卡片 warn 色標示、排序不變）③新增追蹤紀錄「加入照片」圖示與文字在虛線框內水平垂直置中④長輩友善字級：時間軸日期 17px 粗體、內容 17px／行高 1.7、方式與記錄者 15px、每筆間距加大；新增表單標籤 17px、內容 18px、方式 chips 17px、placeholder 加深（輸入框皆 ≥16px，iOS 不自動放大）。純前端，後端無異動。承 v1.15.0：福音組模組（前端）——依《福音組模組_介面契約_v1_0》§4：①登入後靜默 getGospelAccess 存 S.gospel，「我的」與首頁依 level 顯示磁貼「福音組」（all）／「我介紹的慕道者」（introducer），none 不顯示；系統管理員「系統維護」加「福音組成員」磁貼（只設角色、看不到慕道者）②新畫面 scGospel（名單＋chips 全部/A/B/C/未分類/逾期/我負責的＋搜尋，_imeComposing_ 守衛；逾期卡 warn「N 天未聯絡」）、scGospelDetail（基本資料、A/B/C 選擇器附說明〔限 perms.canClassify〕、指派負責小組長〔listGospelTeam 下拉〕、介紹人帳號〔listGospelCandidates 搜尋〕、狀態〔已受洗兩段式確認〕、紀錄時間軸〔空日期顯示「日期不詳」排最後〕、照片縮圖點開全螢幕 getGospelPhoto 延遲載入）、scGospelEdit、scGospelNote（聯絡日期必填最晚今天；照片 canvas 長邊 1280／JPEG 0.7、單張逾 600000 字元逐步降品質／尺寸、最多 3 張可移除；有照片→自製確認框「是否已取得本人同意？」按是才 addGospelNote(consent=true)）、scGospelTeam、scGospelSummary③svgIc 加 sprout／camera／chart④詳情基本資料加「關懷組名冊」（名冊戶名（名冊成員姓名）／未連結，只顯示文字）⑤新增慕道者儲存前 findGospelRosterMatches 查同名：同名慕道者→〔回去查看該筆〕〔仍要新增〕；同名名冊→每筆〔是這位，連結後新增〕（帶 連結信徒ID）＋〔不是，直接新增〕，會籍非空白／未信／慕道加註「此人已有會籍」；查詢失敗照常新增（gsDupNext_／gsDupLink_／gsSubmitSeeker_）。配後端 v1.15.0（M_gospel.gs）。承 v1.14.11：帳號設定——①登入頁新增「忘記密碼」（淡紅）與「申請帳號」（淡綠）同大小並排移到下方，移除「忘記 PIN 請聯絡組長」提示；忘記密碼頁（scForgotPin）輸入姓名＋手機→LINE 收重設連結，?reset=<token> 開啟 scResetPin 設新密碼並直接登入；未 LINE 驗證／停用／任期無效顯示說明框②「我的 → 設定」新增 LINE 驗證磁貼（紅「未驗證」／綠「已驗證」），未驗證者點選取得驗證碼深連結（requestLineRelink，只記 LINE、不改密碼），進「我的」時靜默以 getMyLineStatus 更新狀態；startSession 接 lineBound。配後端 v1.14.6。承 v1.14.10：近期訪問行程卡片改版——比照其他分頁 .card：第一行戶名粗體（.nm）、第二行灰字日期時間（.meta），移除綠底日期長條 .itin-date；狀態標籤＋▼展開保留；卡片間距同通訊錄（.list gap）；已取消整卡淡化（.is-cancel）；卡內含按鈕→整卡不縮放、改標頭按壓回饋。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.9：v1.14.9：新增訪問行程——①選戶改比照通訊錄信徒頁籤：區域＋信仰狀態 chips、戶卡片（最久沒關懷在前）、關鍵字可併用篩選，選戶後清單收合為「已選擇探訪的戶」卡＋改選（itinPickRender_／itinPickList_／itinFilterRows_／itinSortRows_／itinHhCard_／itinPickRow_／itinUnpick_）②訪問日期／時間預設空白、顯示「選訪問日期／選訪問時間」、皆必填，未選→紅框＋捲回（先日期後時間；itinNewDateChange_／itinNewDtCheck_／itinNeed_／itinNowMin_）③日期／時間欄固定同高 .itdt（新增與編輯行程皆套用，修 iOS 空白 time input 撐高）。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.8：v1.14.8：防重複建戶——⊕寫紀錄移除上方「＋新增慕道者／初信者」大鈕，改為搜尋後才在結果下方出現小字連結「＋ 建立新慕道者／初信者資料」（wProspectLink_／wGoProspect_，搜尋字帶入姓名欄）；建檔頁標題改「新增慕道者／初信者」、提醒「這裡是為慕道者／初信者建立一個新戶號」；送出前以 searchHouseholds 查同名，有則顯示同名警告（prospectDupScreen_：大鈕幫既有戶寫紀錄／小鈕仍要建立，查詢失敗照常建立）；saveProspect_ 拆出 prospectSubmit_。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.7：v1.14.7：①PIN 畫面長輩版（✓ 改為鍵盤下方整排大「登入／確認」鈕，未滿 6 碼灰色、滿 6 碼變綠閃動；返回改頂欄左上「‹ 返回」，已輸滿 6 碼按返回需兩段式；鍵與圓點放大、加「已輸入 N / 6」、⌫ 加「刪除」、新增「全部清除」；登入時顯示手機號碼；不自動登入）②寫關懷紀錄兩入口「關懷日期」預設空白、顯示「選關懷日期」、必填、最晚今天，未選→紅框＋捲回該欄（careDateField_/careDateChange_/careDateCheck_）③紀錄詳情補註欄高度加倍。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.6：v1.14.6：代禱名單「待檢視」徽章與排序改為僅「近期∧代禱中」才成立（新增 prIsStale_，與後端 countMyStalePrayers 同條件），長期項不顯示到期日；防殘留旗標。配後端 v1.14.5。承 v1.14.5：日期區間欄位改固定高度 48px（修 iOS 未選日期時欄位被空白 date input 撐高）；未選文字「不限」改「選填」。純前端，配後端 v1.14.4。承 v1.14.4：①日期區間元件 dateRangeHtml_（全體關懷紀錄／我的關懷紀錄／已完成行程三處共用）：「開始日期／結束日期」標籤、民國年顯示、未選顯示「不限」、說明「選一段日期查詢歷史紀錄」、清除日期鈕；防呆＝互設 min/max＋drChange_ 退回反向日期＋drValid_ 查詢前把關「結束日不能早於開始日」。②寫紀錄兩入口（⊕寫紀錄 wRenderForm_／戶詳情 scWriteLog）新增「本次關懷同工」選填文字欄（預設本人；來自訪問行程則預帶參與同工），送出帶 data.關懷同工，紀錄詳情顯示。③PIN 敏感操作鎖頭改等後端回覆才解鎖：pinDone 設 S._pinGate，run() 第一支呼叫成功→解鎖動畫播完才交回、BADPIN→搖晃、其他錯→收起；登入流程不變。配後端 v1.14.4（createVisitLog 寫 關懷同工、listPendingVisitLogs 加回 參與成員）。承 v1.14.3：代禱長期區塊也帶稱謂——prCard_ 稱謂改為不分區塊皆顯示（長期也帶）、事由維持近期才帶；配後端 _buildPrayerGroups_ 長期補帶稱謂，一併修正首頁完整名單／送出預覽抽屜／公開名單試算表「長期關懷代禱」分頁／投影簡報之長期漏帶稱謂。純前端＋後端協同，公開簽章／Schema 不變，配後端 v1.14.3。承 v1.14.2：代禱「教會事工」區塊改版——原「更新代禱名單」＋「儲存事工文字」兩按鈕合併為單顆主色「送出代禱事項」（1B：先 setMinistryText 自動存事工文字→開底部預覽抽屜→按「確認寫入名單」才 syncPrayerListToSheet）；面板標題「牧養工具（…）」改「教會事工」、移除「教會事工區塊文字」欄位標籤與卡內說明、送出按鈕移至卡片外下方；抽屜標題改「送出後可更新代禱事項ppt及時時禱告團契禱告板」；移除抽屜內「事工文字尚未儲存」警告（送出前已自動存、且原文引用已刪按鈕）；新增 send（紙飛機）圖示；移除 prSaveMinistry（唯一入口已併入 prSend）。純前端，後端 syncPrayerListToSheet／setMinistryText／listPrayerBoard 簽章與 Schema 不變，配後端 v1.14.1（後端無異動）。承 v1.14.0：外來同靈開關改為「按儲存才寫入」（faithToggle_ 僅更新畫面、saveEdit 偵測變更後直寫免審，未儲存離開不寫入，移除切換即時提示）；代禱表單「顯示名稱／稱謂／事由」標籤移除掛號備註。【權限修正】外來同靈開關與「＋新增慕道者／初信者」按鈕放寬顯示條件為「僅系統管理員不可」（職務人員＋傳道 可見可用）；代禱新增「顯示名稱」placeholder 改「如：陳ＯＯ 或 林ＯＯ的母親」；事工備註字精簡。代禱牧養工具「更新代禱簡報」改為「更新代禱名單」（改呼叫 syncPrayerListToSheet，寫入公開名單試算表；預覽抽屜與提示字改「名單」），簡報通道保留於後端。首頁代禱卡新增「待確認 N」徽章（bootstrapHome.prayerStale／countMyStalePrayers）。配後端 v1.14.0。承 v1.13.6：§需求1 戶編輯加「本會同靈／外來同靈」單列開關(直接寫、切換底色轉場)＋§需求2 寫紀錄找對象加「＋新增慕道者／初信者」快速建檔並直落寫紀錄；順手：移除代禱頁小字備註、關懷紀錄「本次(重點)關懷成員」改「關懷對象」。配後端 v1.13.6 setHouseholdFaithFlag／submitCreateProspect */
 /* v1.12.1 §3.2 情境橫幅「未關懷天數」門檻（前端常數；Schema 不變、易調） */
 var CARE_STALE_DAYS = 90;
 var S = { token:null, role:null, name:null, screen:'login', memberId:null, hhId:null, detail:null,
@@ -969,21 +1005,21 @@ function startSession(r){
   S.token=r.data.token; S.role=r.data.role; S.name=r.data.name; S.canViewAll=!!r.data.canViewAll;
   S.lineBound=!!r.data.lineBound;   /* v1.14.11 */
   S.mustChangePin=!!(r.data.mustChangePin); S.pendingPhone='';
-  S.gospel=null; S._gsLists={}; S._gsList=null; S._gsTeam=null; S._gsPhotoCache={}; gsAccessFetch_();   /* v1.15.0 福音組權限（靜默） */
+  S.gospel=null; S._gsLists={}; S._gsList=null; S._gsTeam=null; S._gsDetail=null; S._gsA=null; S._gsLeader=null; S._gsPhotoCache={}; gsAccessFetch_();   /* v1.15.0 福音組權限（靜默） */
   if(S.mustChangePin){ toast('請立即設定您的 PIN'); nav('changepin'); }
   else { nav('home'); }
 }
 function relogin(){ S.token=null; S.role=null; S.name=null; S.mustChangePin=false; S.lineBound=false; S.gospel=null; S._gsLists={}; S._gsList=null; S._gsTeam=null; S._gsDetail=null; S._gsPhotoCache={}; scLogin(); }
 
 /* ===== 導覽 ===== */
-function nav(screen, arg){ S.screen=screen; S._navGen=(S._navGen||0)+1; S._formDirty=false; fgTyping_(false);   /* v1.15.3：換頁即清除「有未送出內容」旗標與打字狀態 */   /* v1.13.5：世代 +1，使前一頁在途的非同步 callback 失效，避免快速往返時內容蓋錯頁 */
-  var map={home:scHome,search:scSearch,detail:scDetail,itinerary:scItinerary,writelog:scWriteLog,loglist:scLogList,approvals:scApprovals,terms:scTerms,termnew:scTermNew,termbuild:scTermBuild,users:scUsers,audit:scAudit,mine:scMineHub,mylogs:scMine,myvisits:scMyVisits,editmember:scEditMember,addmember:scAddMember,newitin:scNewItin,activation:scActivation,forgotpin:scForgotPin,changepin:scChangePin,directory:scDirectory,dirAdmin:scDirAdmin,dirEdit:scDirEntryEdit,write:scWrite,maint:scMaint,prayer:scPrayer,prayerEdit:scPrayerEdit,prayerboard:scPrayerBoard,itinnew:scItinCreate,hhnew:scHouseholdCreate,pendinglogs:scPendingLogs,alllogs:scAllLogs,minehh:scMineHousehold,allhh:scAllHousehold,rosterchanges:scRosterChanges,trackList:scTrackList,trackDetail:scTrackDetail,prospect:scNewProspect,gospel:scGospel,gospelDetail:scGospelDetail,gospelEdit:scGospelEdit,gospelNote:scGospelNote,gospelTeam:scGospelTeam,gospelSummary:scGospelSummary,gospelAtt:scGospelAtt};
+function nav(screen, arg){ gsSheetClose_(); S.screen=screen; S._navGen=(S._navGen||0)+1; S._formDirty=false; fgTyping_(false);   /* v1.15.3：換頁即清除「有未送出內容」旗標與打字狀態 */   /* v1.13.5：世代 +1，使前一頁在途的非同步 callback 失效，避免快速往返時內容蓋錯頁 */
+  var map={home:scHome,search:scSearch,detail:scDetail,itinerary:scItinerary,writelog:scWriteLog,loglist:scLogList,approvals:scApprovals,terms:scTerms,termnew:scTermNew,termbuild:scTermBuild,users:scUsers,audit:scAudit,mine:scMineHub,mylogs:scMine,myvisits:scMyVisits,editmember:scEditMember,addmember:scAddMember,newitin:scNewItin,activation:scActivation,forgotpin:scForgotPin,changepin:scChangePin,directory:scDirectory,dirAdmin:scDirAdmin,dirEdit:scDirEntryEdit,write:scWrite,maint:scMaint,prayer:scPrayer,prayerEdit:scPrayerEdit,prayerboard:scPrayerBoard,itinnew:scItinCreate,hhnew:scHouseholdCreate,pendinglogs:scPendingLogs,alllogs:scAllLogs,minehh:scMineHousehold,allhh:scAllHousehold,rosterchanges:scRosterChanges,trackList:scTrackList,trackDetail:scTrackDetail,prospect:scNewProspect,gospel:scGospel,gospelDetail:scGospelDetail,gospelEdit:scGospelEdit,gospelNote:scGospelNote,gospelTeam:scGospelTeam,gospelSummary:scGospelSummary,gospelAtt:scGospelAtt,gospelCare:scGospelCare,gospelFeed:scGospelFeed,gospelWrite:scGospelWrite};
   (map[screen]||scHome)(arg);
   renderTabbar_();
 }
 /* ===== v1.12.1 底部固定 tab bar（加法；每顆＝呼叫既有 nav()）===== */
 // 驗證流程（登入／申請／PIN／改PIN）不顯示底部列；其餘 app 畫面顯示。
-var TABBAR_HIDDEN_ = { login:1, activation:1, forgotpin:1, changepin:1, pin:1 };
+var TABBAR_HIDDEN_ = { login:1, activation:1, forgotpin:1, changepin:1, pin:1, gospelAtt:1 };   // v1.19.0：點名頁收起底部列，避免誤按
 // 依角色回傳 tab 清單；系統管理員 3 顆（無 ⊕寫紀錄／代禱），其餘 5 顆
 function tabsForRole_(role){
   if(role==='系統管理員') return [ {k:'home',ic:'home',lab:'首頁'},{k:'directory',ic:'directory',lab:'通訊錄'},{k:'mine',ic:'user',lab:'我的'} ];
@@ -997,7 +1033,7 @@ function activeTab_(){
   if(s==='directory'||s==='dirAdmin'||s==='dirEdit'||s==='hhnew') return 'directory';
   if(s==='write') return 'write';
   if(s==='prayer'||s==='prayerEdit') return 'prayer';
-  if(['mine','mylogs','minehh','alllogs','allhh','myvisits','approvals','terms','termnew','termbuild','users','audit','maint','changepin','gospel','gospelDetail','gospelEdit','gospelNote','gospelTeam','gospelSummary','gospelAtt'].indexOf(s)>=0) return 'mine';
+  if(['mine','mylogs','minehh','alllogs','allhh','myvisits','approvals','terms','termnew','termbuild','users','audit','maint','changepin','gospel','gospelDetail','gospelEdit','gospelNote','gospelTeam','gospelSummary','gospelAtt','gospelCare','gospelFeed','gospelWrite'].indexOf(s)>=0) return 'mine';
   return '';
 }
 function tabIc_(n){
@@ -1010,6 +1046,7 @@ function tabIc_(n){
 }
 function renderTabbar_(){
   var frame=el('frame'), box=el('tabbar'); if(!frame||!box) return;
+  var gos=gsInArea_(); frame.classList.toggle('gos', gos);   // v1.19.0：福音組整區藍色
   var show = !!S.token && !TABBAR_HIDDEN_[S.screen];
   frame.classList.toggle('has-tabbar', show);
   if(!show){ box.innerHTML=''; return; }
@@ -1017,7 +1054,7 @@ function renderTabbar_(){
   box.innerHTML = tabsForRole_(S.role).map(function(t){
     if(t.center){
       return '<button class="tab center '+(cur===t.k?'on':'')+'" onclick="tabGo_(\''+t.k+'\')">'
-        +'<span class="plus">'+tabIc_(t.ic)+'</span><span class="clab">'+t.lab+'</span></button>';
+        +'<span class="plus">'+tabIc_(t.ic)+'</span><span class="clab">'+(gos?'寫福音紀錄':t.lab)+'</span></button>';
     }
     // v1.12.5→v1.12.13：「我的」tab 紅點＝待核准＋訪問新指派＋全體新紀錄 總和
     var badge = (t.k==='mine') ? '<span class="tabbadge" id="tabBadgeMine">'+((S._mineBadgeTotal||0)>0?S._mineBadgeTotal:'')+'</span>' : '';
@@ -1052,6 +1089,7 @@ function fgMark_(ev){
 })();
 // 底部列按鈕入口（取代直接 nav）
 function tabGo_(k){
+  if(k==='write' && gsInArea_()){ gsPlus_(); return; }                // v1.19.0：人在福音組→只會寫到福音組
   if(k==='write' && S.screen==='write') return;                       // ③ 已在寫紀錄頁，＋不重開
   if(S._formDirty && FORM_GUARD_[S.screen]){ fgAsk_(k); return; }     // ② 有內容先確認
   nav(k);
@@ -2084,8 +2122,9 @@ function saveLog(){
   doSaveLog(data, {ids:foc, names:names, back:'loglist', trk:trk});
 }
 function doSaveLog(data, pctx){
-  askPin(function(pin){
+  askPin(function send(pin){
     run('createVisitLog', S.token, data, pin).then(function(r){
+      if(r&&r.code==='SAME'){ gsSameAsk_(r, function(){ data['確認重複']=true; send(pin); }, 'loglist'); return; }   // v1.19.0
       if(!isDup_(r)&&(!r||!r.ok)){ toast((r&&r.error)||'失敗'); if(r&&r.code==='BADPIN') doSaveLog(data, pctx); return; }
       S.srcItinerary=''; toast(isDup_(r)?r.error:'關懷紀錄已建立'); S.logReturn='loglist';
       // v1.13.0-track-dev：半 Optimistic 追蹤建立（不阻塞畫面；共用同一 PIN）
@@ -2149,7 +2188,7 @@ function scLogList(){ var _g=S._navGen;
     setBody('<h2 class="screen">關懷紀錄</h2><p class="sub">點一筆需驗 PIN 才看內容</p><div class="list">'
       +(rows.length? rows.map(function(l){ return '<div class="card" onclick="openLog(\''+l['日誌ID']+'\',\'loglist\')"><div style="flex:1"><div class="nm" style="font-size:17px">'+l['關懷日期']+'・'+esc(l['關懷方式'])+'</div><div class="meta">紀錄者：'+esc(l['建立者姓名']||'—')+'</div></div><span class="go">›</span></div>'; }).join('') : '<div class="note">目前沒有您可讀取的紀錄。</div>')
       +'</div>'+(r.data.hidden>0?'<div class="note" style="margin-top:12px">另有 '+r.data.hidden+' 筆為其他同工所寫，依規則您無法讀取。</div>':'')
-      +'<button class="btn primary block" style="margin-top:16px" onclick="nav(\'writelog\')">＋ 新增關懷紀錄</button>');
+      +'<button class="btn primary block" style="margin-top:16px" onclick="gsCareAsk_(((S.detail||{}).family)||[], function(){ nav(\'writelog\'); })">＋ 新增關懷紀錄</button>');
   }).catch(function(e){ if(!stillHere_(_g)) return; setBody('<div class="note">'+esc(e.message)+'</div>'); });
 }
 // 每次點開紀錄都驗 PIN；from 記住返回頁（mine/loglist/track）
@@ -2804,11 +2843,14 @@ function refreshTrackList_(){ run('listTrackItems', S.token, {}).then(function(r
 
 /* ===== v1.12.1 ⊕寫紀錄（搜尋直記＋常關懷戶＋簡要／詳細雙模式；同一寫入路徑 createVisitLog）===== */
 function scWrite(arg){ var _g=S._navGen;
-  bar('寫關懷紀錄','');
+  var both=gsIsAll_();   // v1.19.0：福音組成員→一次搜尋信徒與慕道者，點誰就寫到對的地方
+  bar(both?'寫紀錄':'寫關懷紀錄','');
+  if(!S.gospel) gsAccessFetch_();
   S.wSel=null;   // v1.12.18：簡要／詳細雙模式整併為單一表單，移除 S.wmode
-  setBody('<h2 class="screen">寫關懷紀錄</h2><p class="sub">搜尋信徒直接記錄，或從常關懷的戶挑一個</p>'
-    +'<div class="searchbar"><input id="wkw" placeholder="搜尋信徒姓名…" oninput="wSearch(this.value)"></div>'
+  setBody((both?'<h2 class="screen">要寫誰的紀錄？</h2>':'<h2 class="screen">寫關懷紀錄</h2><p class="sub">搜尋信徒直接記錄，或從常關懷的戶挑一個</p>')
+    +'<div class="searchbar"><input id="wkw" placeholder="'+(both?'輸入姓名（信徒、慕道者都可以）':'搜尋信徒姓名…')+'" oninput="wSearch(this.value)"></div>'
     +'<div id="wres"></div>'
+    +(both?'<div id="wgos" class="gs-gos"></div>':'')
     // v1.14.8：移除此處大按鈕（常被誤認為「寫新紀錄」而重複建戶）→ 改為搜尋後才在結果下方出現小字連結（wProspectLink_）
     +'<div class="sub" style="margin:2px 0 6px">常關懷的戶</div>'
     +'<div class="qhh" id="wrecent"><span class="cempty">載入中…</span></div>'
@@ -2820,6 +2862,7 @@ function scWrite(arg){ var _g=S._navGen;
       : '<span class="cempty">目前沒有最近關懷紀錄，改用上方搜尋。</span>';
   }).catch(function(){ if(!stillHere_(_g)) return; var b=el('wrecent'); if(b) b.innerHTML='<span class="cempty">讀取失敗</span>'; });
   // v1.12.2 §5.D：帶戶ID進入（來自詳情頁或待寫橫幅）→ 直接預選該戶，跳過搜尋
+  if(both && !arg) gsWriteMine_('wgos');
   if(arg){ wPick(arg); }
   else { S.wSrcItin=''; }   // 一般進入（非帶戶）清掉來源行程
 }
@@ -2827,14 +2870,18 @@ var _wSearchT=null;
 function wSearch(v){ if(_imeComposing_) return; clearTimeout(_wSearchT); _wSearchT=setTimeout(function(){ wDoSearch_(v); }, 300); }
 function wDoSearch_(v){ var _g=S._navGen;
   var box=el('wres'); if(!box) return; v=(v||'').trim();
+  var gb=el('wgos'); if(gb) gb.style.display=v?'none':'';   // v1.19.0
   if(!v){ box.innerHTML=''; return; }
-  run('searchHouseholds', S.token, { keyword:v }).then(function(r){ if(!stillHere_(_g)) return;
+  var gos=gsIsAll_() ? gsRowsReady_() : Promise.resolve([]);
+  Promise.all([run('searchHouseholds', S.token, { keyword:v }), gos]).then(function(a){ if(!stillHere_(_g)) return;
+    var r=a[0], kwNow=el('wkw'); if(kwNow && String(kwNow.value||'').trim()!==v) return;   // v1.19.0：已改打別的字→這次結果作廢
     if(!box) return;
-    var rows=(r&&r.ok&&r.data.list)||[];
-    box.innerHTML = rows.length? '<div class="list" style="margin-bottom:12px">'+rows.map(function(h){
-      return '<div class="card" onclick="wPick(\''+h['戶ID']+'\')"><div style="flex:1"><div class="nm">'+esc(h['戶長姓名'])+'一家</div><div class="meta">'+esc(h['區域']||'')+'・'+h['人數']+'人</div></div><span class="go">›</span></div>';
+    var rows=(r&&r.ok&&r.data.list)||[], both=gsIsAll_(), sk=both?gsByName_(a[1], v):[];
+    box.innerHTML = (rows.length||sk.length)? (both?'<p class="gs-cap">點名字就能寫，系統會自動寫到正確的地方。</p>':'')+'<div class="list" style="margin-bottom:12px">'+sk.map(gsPickCardHtml_).join('')+rows.map(function(h){
+      return '<div class="card" onclick="wPick(\''+h['戶ID']+'\')"><div style="flex:1"><div class="nm">'+esc(h['戶長姓名'])+'一家</div><div class="meta">'+esc(h['區域']||'')+'・'+h['人數']+'人</div></div>'+(both?'<span class="gs-bk c">關懷組</span>':'')+'<span class="go">›</span></div>';
     }).join('')+'</div>' : '<div class="note" style="margin-bottom:12px">找不到「'+esc(v)+'」，換個關鍵字試試。</div>';
-    box.innerHTML += wProspectLink_(v, rows.length>0);   // v1.14.8：搜尋後才出現建檔入口
+    if(both && !sk.length) box.innerHTML += gsNearHtml_(a[1], v, 'gsWriteTo_');   // v1.19.0
+    box.innerHTML += both ? gsWriteNewHtml_(v, rows.length+sk.length>0, 'write') : wProspectLink_(v, rows.length>0);   // v1.14.8：搜尋後才出現建檔入口
   }).catch(function(e){ if(!stillHere_(_g)) return; if(box) box.innerHTML='<div class="note">'+esc(e.message)+'</div>'; });
 }
 /* v1.14.8 建檔入口：僅在搜尋後出現於結果下方（小字連結），並把搜尋字帶入姓名欄；系統管理員不顯示（同 v1.14.0 權限） */
@@ -2856,13 +2903,16 @@ function wPick(hhId){ var _g=S._navGen;
     var headName=head?head['姓名']:'';
     var loc='（'+(h['區域']||'')+' 第'+(h['戶號']||'')+'戶）';
     S.hhName = headName ? (headName+'一家 '+loc) : ((h['區域']||'')+' 第'+(h['戶號']||'')+'戶');  // v1.12.4 R1
-    S.wFam=fam; wRenderPanel_();
-    var p=el('wpanel'); if(p) p.scrollIntoView({ behavior:'smooth', block:'center' });
+    S.wFam=fam;
+    gsCareAsk_(fam, function(){ if(!stillHere_(_g)||S.wSel!==hhId) return;   // v1.19.0：戶裡有福音組慕道者→先問要寫哪一種
+      wRenderPanel_();
+      var p=el('wpanel'); if(p) p.scrollIntoView({ behavior:'smooth', block:'center' });
+    });
   }).catch(function(e){ if(!stillHere_(_g)) return; var p=el('wpanel'); if(p) p.innerHTML='<div class="note">'+esc(e.message)+'</div>'; });
 }
 function wRenderPanel_(){
   var p=el('wpanel'); if(!p) return;
-  p.innerHTML='<div class="panel"><h3>'+esc(S.hhName||'')+'</h3>'
+  p.innerHTML='<div class="gs-whobox"><small>關懷組・信徒家庭</small><b>'+esc(S.hhName||'')+'</b></div><div class="panel">'
     +'<div id="wform"></div></div>';
   wRenderForm_();
 }
@@ -2963,8 +3013,9 @@ function wBriefSummary_(codes){ var map={'談信仰':'信仰','談教會':'教�
 function wSubmit(){ var d=wCollect_(); if(!d) return; wSave_(d); }
 function wSave_(data){
   S.logReturn='write';                 // PIN 取消時回 ⊕寫紀錄
-  askPin(function(pin){
+  askPin(function send(pin){
     run('createVisitLog', S.token, data, pin).then(function(r){
+      if(r&&r.code==='SAME'){ gsSameAsk_(r, function(){ data['確認重複']=true; send(pin); }, 'write'); return; }   // v1.19.0
       if(!isDup_(r)&&(!r||!r.ok)){ toast((r&&r.error)||'失敗'); if(r&&r.code==='BADPIN') wSave_(data); return; }
       toast(isDup_(r)?r.error:'關懷紀錄已建立');
       // v1.13.0-track-dev：半 Optimistic 追蹤建立（不阻塞畫面；共用同一 PIN）
@@ -3359,7 +3410,7 @@ function scHouseholdCreate(){
   if(S.regions&&S.regions.length){ render(S.regions); }
   else { run('listRegions', S.token).then(function(r){ S.regions=(r&&r.ok)?r.data||[]:[]; render(S.regions); }).catch(function(e){ toast(e.message); }); }
 }
-function saveHouseholdCreate_(){
+function saveHouseholdCreate_(sure){
   if(S._hhCreating) return;   // v1.12.23（1c）：送出中→擋連點（前端第一道；後端冪等鍵為第二道）
   var head={ '姓名':el('f_姓名').value, '性別':(el('f_性別')&&el('f_性別').value)||'', '年次':el('f_年次').value,
              '手機':el('f_手機').value, '會籍':el('f_會籍').value, '區域':(el('f_區域')&&el('f_區域').value)||'',
@@ -3368,10 +3419,12 @@ function saveHouseholdCreate_(){
   head['個人信仰身分']=(head['會籍']&&head['會籍'].trim())?'有會籍':(((el('f_個人信仰身分')&&el('f_個人信仰身分').value))||'未信(親屬)');
   if(!head['姓名']){ toast('請填戶長姓名'); return; }
   if(!head['區域']){ toast('請選區域'); return; }
+  if(sure===true) head['確認非同人']=true;   // v1.19.0
   if(!S._hhCreateReqId) S._hhCreateReqId=_uuid_();   // v1.12.23（1c）：本張表單的冪等鍵；同一表單重試沿用同鍵
   S._hhCreating=true;
   run('submitCreateHousehold', S.token, head, S._hhCreateReqId).then(function(r){
     S._hhCreating=false;
+    if(r&&r.code==='GOSPEL'){ gsGuardAsk_(r, function(){ saveHouseholdCreate_(true); }); return; }   // v1.19.0：福音組已有同名慕道者
     if(!r||!r.ok){ toast((r&&r.error)||'失敗'); return; }   // 失敗保留同鍵→同表單重試冪等
     S._hhCreateReqId=null;                                  // 成功→清鍵，下次建戶另起新鍵
     if(r.data.mode==='queued'){ toast('已送出，待組長核准'); nav('directory'); }
@@ -3440,6 +3493,7 @@ function prospectSubmit_(head){
   S._prospecting=true;
   run('submitCreateProspect', S.token, head, S._prospectReqId).then(function(r){
     S._prospecting=false;
+    if(r&&r.code==='GOSPEL'){ gsGuardAsk_(r, function(){ head['確認非同人']=true; prospectSubmit_(head); }); return; }   // v1.19.0：福音組已有同名慕道者
     if(!r||!r.ok){ toast((r&&r.error)||'失敗'); return; }   // 失敗保留同鍵→重試冪等
     S._prospectReqId=null;
     toast('新對象已建立');
@@ -4258,6 +4312,7 @@ function gsAccessFetch_(){
     S.gospel=(r&&r.ok&&r.data)?r.data:{ level:'none', gRole:'', isGospelLeader:false };
     gsLvHintSave_(S.gospel.level);
     gsEntryPaint_();
+    if(S.screen==='write' && gsIsAll_() && !S.wSel && !(el('wkw')&&el('wkw').value)) nav('write');   // v1.19.0：權限晚到→補成兩邊都能搜尋
   }).catch(function(){ S._gsAccessBusy=false; });   // 失敗保持 null，下次進首頁／我的再補抓
 }
 /* v1.15.1：記住上次的福音組身分（只存 all/introducer/none 一個字，不含個資），下次登入在權限回來前先畫出同樣高度的磁貼 */
@@ -4277,7 +4332,7 @@ function gsEntryPaint_(){
   var m=el('gsEntryMine'); if(m) m.innerHTML=gsEntryGroupHtml_();
   var h=el('homeGospel'); if(h) h.innerHTML=gsEntryHomeHtml_();
 }
-function gsOpen_(){ if(!S.gospel){ toast('載入中，請稍候再按一次'); gsAccessFetch_(); return; } S._gsReturn=(S.screen==='home')?'home':'mine'; S._gsLeader=null; S._gsCls='全部'; S._gsKw=''; S._gsTab=(S.gospel.gRole==='小組長')?'care':'feed'; S._gsFeedMore=false; S._gsFeedMine=false; nav('gospel'); }
+function gsOpen_(){ if(!S.gospel){ toast('載入中，請稍候再按一次'); gsAccessFetch_(); return; } S._gsReturn=(S.screen==='home')?'home':'mine'; S._gsLeader=null; S._gsCls='全部'; S._gsKw=''; S._gsFrom=''; S._gsFeedMore=false; S._gsFeedMine=false; nav('gospel'); }
 function gsOpenTeam_(){ S._gsTeamReturn='mine'; nav('gospelTeam'); }
 
 /* ---------- 共用：自製確認框（GAS iframe 擋 window.confirm）＋覆蓋層 ---------- */
@@ -4297,7 +4352,7 @@ function gsConfirm_(o, onYes){
 function gsConfirmClose_(yes){ var cb=S._gsConfirmCb; S._gsConfirmCb=null; gsOverlayClose_('gsConfirmOv'); if(yes && typeof cb==='function') cb(); }
 
 /* ---------- 共用顯示件 ---------- */
-function gsClsBadge_(c){ if(c==='迷羊') return '<span class="gs-cls gs-stray">迷羊</span>'; return gsIsCls_(c) ? '<span class="gs-cls gs-'+c+'">'+c+'</span>' : '<span class="gs-cls gs-none">?</span>'; }
+function gsClsBadge_(c){ if(c==='迷羊') return '<span class="gs-cls gs-stray">迷羊</span>'; if(c==='移出') return '<span class="gs-cls gs-moved">移出</span>'; return gsIsCls_(c) ? '<span class="gs-cls gs-'+c+'">'+c+'</span>' : '<span class="gs-cls gs-none">?</span>'; }
 function gsStatusChip_(st){ if(!st) return ''; var c=st==='已受洗'?'s-done':(st==='暫停'?'s-wait':'s-doing'); return '<span class="statuschip '+c+'">'+gsH_(st)+'</span>'; }
 function gsOverdueText_(x){ if(!x||!x.overdue) return ''; return (x.daysSince===null||x.daysSince===undefined||x.daysSince==='') ? '尚未聯絡' : (x.daysSince+' 天未聯絡'); }
 function gsDateText_(v){ return v ? formatDateDisplay(String(v).slice(0,10)) : '日期不詳'; }
@@ -4310,7 +4365,7 @@ function gsSortNotes_(notes){
 /* ===== 名單 scGospel ===== */
 /* v1.15.1：頁籤改兩排可同時選（AND）——第一排「小組長」（全部／各小組長／未指派，introducer 不顯示）、第二排「分類」（全部／A／B／C／未分類）；
  *   拿掉原「逾期」「我負責的」（逾期仍在卡片上標「N 天未聯絡」、排序不變）。名單一次抓全部、手機端篩選。 */
-var GS_CLS_TABS_ = ['全部','A','B','C','D','未分類','迷羊'];
+var GS_CLS_TABS_ = ['全部','A','B','C','D','未分類','迷羊','移出'];
 var GS_LEADER_NONE_ = '__none';
 function scGospel(){ var _g=S._navGen;
   var lv=gsLevel_();
@@ -4319,29 +4374,28 @@ function scGospel(){ var _g=S._navGen;
   if(GS_CLS_TABS_.indexOf(S._gsCls)<0) S._gsCls='全部';
   if(lv!=='all') S._gsLeader='全部';
   if(typeof S._gsKw!=='string') S._gsKw='';
-  if(lv==='all' && ['care','feed','list'].indexOf(S._gsTab)<0) S._gsTab=(S.gospel&&S.gospel.gRole==='小組長')?'care':'feed';
-  if(lv!=='all') S._gsTab='list';
+  if(lv==='all'){ var ab=el('appbar'); if(ab) ab.innerHTML=ab.innerHTML.replace(/<div class="who">[\s\S]*?<\/div>$/, '<button type="button" class="gs-more" onclick="gsMore_()">更多</button>'); }
   gsListFrame_();
   gsListPaint_();
   gsListFetch_(_g, false);
-  if(lv==='all'){ gsLeadersFetch_(_g); if(S._gsTab==='feed') gsFeedFetch_(_g); }
+  if(lv==='all') gsLeadersFetch_(_g);
 }
+/* v1.19.0：福音組首頁＝搜尋＋三個常用鈕＋「○○○的小羊」名單；介紹人維持原本的單純名單 */
 function gsListFrame_(){
-  var all=gsIsAll_();
-  var h=screenHead_(all?'福音組':'我介紹的慕道者', refreshBtn_('gsListRefresh()'));
-  if(all){
-    h+='<div class="gs-acts"><button class="btn primary" onclick="gsAttOpen_()">'+svgInline_('check',18)+'聚會點名</button><button class="btn primary" id="gs_new_btn" onclick="gsNew_()">＋ 新增慕道者</button></div>';
-    h+='<div class="gs-tools"><button class="btn ghost" onclick="nav(\'gospelSummary\')">'+svgInline_('chart',18)+'統計</button>'
-      +'<button class="btn ghost" onclick="S._gsTeamReturn=\'gospel\';nav(\'gospelTeam\')">'+svgInline_('users',18)+'組員</button></div>';
-    h+='<div class="gs-tabs3" id="gs_tabs3"></div><div id="gs_tabarea"></div>';
+  var h;
+  if(gsIsAll_()){
+    h=gsFindHtml_('gs_q','找慕道者，輸入姓名',S._gsKw,'gsOnKw_','gsKwClear_')
+      +'<div class="gs-three"><button type="button" onclick="gsAttOpen_()">'+svgIc('check',28)+'聚會點名</button>'
+      +'<button type="button" id="gs_new_btn" onclick="gsNew_()"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>新增慕道者</button>'
+      +'<button type="button" onclick="nav(\'gospelFeed\')">'+svgIc('clock',28)+'最近動態</button></div>'
+      +'<div id="gs_list"><div class="cempty">載入中…</div></div>';
   } else {
-    h+='<p class="sub">只顯示由您介紹的慕道者</p>';
+    h=screenHead_('我介紹的慕道者', refreshBtn_('gsListRefresh()'))+'<p class="sub">只顯示由您介紹的慕道者</p>';
     h+='<div class="searchbar"><input id="gs_q" type="search" placeholder="搜尋姓名、介紹人、小組長" value="'+gsH_(S._gsKw)+'" oninput="gsOnKw_(this.value)"></div>';
     h+='<div class="gs-tabhd">分類</div><div class="gs-tabrow" id="gs_tabs_cls"></div>';
     h+='<p class="gs-cap" id="gs_cap"></p><div id="gs_list"><div class="cempty">載入中…</div></div>';
   }
   setBody(h);
-  if(all) gsTabAreaBuild_();
 }
 function gsListFetch_(gen, spin){
   var first=!gsCache_('all');
@@ -4366,15 +4420,16 @@ function gsLeadersFetch_(gen){
 function gsLeaderDefault_(){
   if(S._gsLeader) return;
   var g=S.gospel||{}, pick='全部';
-  if(g.gRole==='小組長'){
+  if(g.gRole==='小組長' && g.userId) pick=String(g.userId);   // v1.19.0：後端已回本人ID，不必等組員名單
+  else if(g.gRole==='小組長'){
     var me=(S._gsTeam||[]).filter(function(u){ return g.userId ? String(u['使用者ID'])===String(g.userId) : (u['福音組角色']==='小組長' && String(u['姓名'])===String(S.name||'')); });
     if(me.length===1) pick=String(me[0]['使用者ID']);   // 同名有兩位以上→無法確定是誰，退回全部
   }
   S._gsLeader=pick;
 }
-function gsListRefresh(){ S._gsTeam=null; S._gsFeedC=null; gsListFetch_(S._navGen, true); if(gsIsAll_()){ gsLeadersFetch_(S._navGen); if(S._gsTab==='feed') gsFeedFetch_(S._navGen); } }
+function gsListRefresh(){ gsSheetClose_(); S._gsTeam=null; S._gsFeedC=null; gsListFetch_(S._navGen, true); if(gsIsAll_()) gsLeadersFetch_(S._navGen); }
 var _gsKwT=null;
-function gsOnKw_(v){ if(_imeComposing_) return; S._gsKw=String(v||''); clearTimeout(_gsKwT); _gsKwT=setTimeout(gsListPaint_, 250); }
+function gsOnKw_(v){ gsFindX_('gs_q', v); if(_imeComposing_) return; S._gsKw=String(v||''); clearTimeout(_gsKwT); _gsKwT=setTimeout(gsListPaint_, 250); }
 function gsSetLeader_(id){ S._gsLeader=String(id||'全部'); gsListPaint_(); }
 function gsSetCls_(c){ S._gsCls=c; gsListPaint_(); }
 // 純函式：單筆是否符合 小組長／分類／關鍵字
@@ -4384,8 +4439,8 @@ function gsMatchLeader_(x, leader){
   return String(x['負責小組長ID']||'')===String(leader);
 }
 function gsMatchCls_(x, c){
-  if(!c || c==='全部') return !gsIsStray_(x);   /* v1.18.0：選「全部」不含迷羊區 */
-  if(c==='未分類') return !gsIsCls_(x['分類']) && !gsIsStray_(x);
+  if(!c || c==='全部') return !gsIsAway_(x);   /* v1.18.0：選「全部」不含迷羊區；v1.19.0：也不含移出區 */
+  if(c==='未分類') return !gsIsCls_(x['分類']) && !gsIsAway_(x);
   return x['分類']===c;
 }
 function gsMatchKw_(x, kw){ kw=String(kw||'').trim(); if(!kw) return true; return [x['姓名'],x['介紹人'],x['負責小組長姓名']].join(' ').indexOf(kw)>=0; }
@@ -4401,57 +4456,239 @@ function gsLeaderList_(rows){
   return out;
 }
 function gsTabBtn_(on, onclick, lab, n){ return '<button type="button" class="chip'+(on?' on':'')+'" onclick="'+onclick+'">'+lab+' <span class="gs-tabn">'+n+'</span></button>'; }
-function gsLeaderTabsHtml_(rows, noKw){
-  var base=rows.filter(function(x){ return (noKw||gsMatchKw_(x, S._gsKw)) && !gsIsStray_(x); }), L=S._gsLeader||'全部';
-  var cnt=function(id){ return base.filter(function(x){ return gsMatchLeader_(x,id); }).length; };
-  var h=gsTabBtn_(L==='全部', "gsSetLeader_('全部')", '全部', base.length);
-  gsLeaderList_(rows).forEach(function(u){ h+=gsTabBtn_(L===u.id, "gsSetLeader_('"+gsId_(u.id)+"')", gsH_(u.name), cnt(u.id)); });
-  h+=gsTabBtn_(L===GS_LEADER_NONE_, "gsSetLeader_('"+GS_LEADER_NONE_+"')", '未指派', cnt(GS_LEADER_NONE_));
-  return h;
-}
 function gsClsTabsHtml_(rows){
   var L=gsIsAll_()?(S._gsLeader||'全部'):'全部';
   var base=rows.filter(function(x){ return gsMatchKw_(x, S._gsKw) && gsMatchLeader_(x, L); });   // 人數依第一排目前選擇計算
   return GS_CLS_TABS_.map(function(c){
-    var lab=gsIsCls_(c)?(c+'類'):(c==='迷羊'?'迷羊區':c);
+    var lab=gsIsCls_(c)?(c+'類'):(c==='迷羊'?'迷羊區':(c==='移出'?'移出區':c));
     return gsTabBtn_(S._gsCls===c, "gsSetCls_('"+c+"')", lab, base.filter(function(x){ return gsMatchCls_(x,c); }).length);
   }).join('');
 }
 function gsListPaint_(){
+  if(S.screen==='gospelFeed'){ gsFeedPaint_(); return; }
+  if(S.screen==='gospelCare'){ gsCarePaint_(); return; }
   var d=gsCache_('all'), rows=(d&&d.rows)||[], all=gsIsAll_();
-  if(all && !S._gsLeader && S._gsTeam) gsLeaderDefault_();
-  var tab=all?S._gsTab:'list';
-  var t3=el('gs_tabs3'); if(t3 && all) t3.innerHTML=gsTabs3Html_();
-  var lt=el('gs_tabs_leader'); if(lt && all) lt.innerHTML=gsLeaderTabsHtml_(tab==='care'?rows.filter(function(x){ return x.care; }):rows, tab==='care');
+  if(all && !S._gsLeader) gsLeaderDefault_();
+  var lb=el('gs_list');
+  if(all){ if(lb) lb.innerHTML=d?gsHomeHtml_(rows):'<div class="cempty">載入中…</div>'; return; }
   var ct=el('gs_tabs_cls'); if(ct) ct.innerHTML=gsClsTabsHtml_(rows);
-  var cap=el('gs_cap'); if(cap) cap.textContent=(S._gsCls===GS_STRAY_)?'迷羊區：長期失聯、無意願，或已轉往其他教派的朋友。資料都保留，但不會出現在「需要關心」和點名名單。':('超過 '+GS_OVERDUE_DAYS_+' 天沒聯絡的排在最前面');
-  var lb=el('gs_list'); if(!lb) return;
-  if(tab==='feed'){ gsFeedPaint_(); return; }
+  var cap=el('gs_cap'); if(cap) cap.textContent=gsAwayCap_(S._gsCls)||('超過 '+GS_OVERDUE_DAYS_+' 天沒聯絡的排在最前面');
+  if(!lb) return;
   if(!d){ lb.innerHTML='<div class="cempty">載入中…</div>'; return; }
-  if(tab==='care'){
-    var care=gsCareRows_(rows);
-    lb.innerHTML=care.length?('<div class="list">'+care.map(gsCareCardHtml_).join('')+'</div>'):'<div style="text-align:center;padding:30px 10px;color:var(--ink-soft);line-height:1.8">太好了，目前每位朋友都有照顧到。</div>';
-    return;
+  var list=gsFilterRows_(rows, '全部', S._gsCls, S._gsKw);
+  lb.innerHTML=list.length?('<div class="list">'+list.map(gsCardHtml_).join('')+'</div>'):('<div class="empty">'+(rows.length?'沒有符合條件的慕道者。':'目前沒有您介紹的慕道者。')+'</div>');
+}
+function gsAwayCap_(c){
+  if(c===GS_STRAY_) return '迷羊區：長期失聯、無意願，或已轉往其他教派的朋友。資料都保留，但不會出現在「需要關心」和點名名單。';
+  if(c===GS_MOVED_) return '移出區：改到本會其他教會聚會的朋友。資料都保留，但不會出現在「需要關心」和點名名單。';
+  return '';
+}
+/* ---------- v1.19.0 福音組首頁 ---------- */
+function gsMeId_(){ return String((S.gospel&&S.gospel.userId)||''); }
+function gsLeaderName_(id, rows){
+  var nm=''; gsLeaderList_(rows).forEach(function(u){ if(u.id===String(id)) nm=u.name; });
+  return nm || (String(id)===gsMeId_()?String(S.name||''):'') || '小組長';
+}
+function gsFlockName_(L, rows){ return L==='全部'?'全部的小羊':(L===GS_LEADER_NONE_?'還沒指派的小羊':gsLeaderName_(L,rows)+'的小羊'); }
+// 搜尋：不受小組長、分類影響，一律找全部（含迷羊區、移出區）；姓名符合的排最前面
+function gsByName_(rows, kw){ kw=String(kw||'').trim(); return kw?(rows||[]).filter(function(x){ return String(x['姓名']||'').indexOf(kw)>=0; }):[]; }
+function gsHomeHtml_(rows){
+  var kw=String(S._gsKw||'').trim(), L=S._gsLeader||'全部', c=S._gsCls||'全部';
+  if(kw){
+    var a=gsByName_(rows, kw), b=rows.filter(function(x){ return a.indexOf(x)<0 && gsMatchKw_(x, kw); }), f=a.concat(b);
+    if(f.length) return '<p class="gs-cap">從<b>全部名單</b>找到 '+f.length+' 位</p><div class="list">'+f.map(gsCardHtml_).join('')+'</div>';
+    return '<div class="empty" style="padding:18px 4px">福音組裡沒有「'+gsH_(kw)+'」</div>'+gsNearHtml_(rows, kw, 'gsGoDetail_')+'<button type="button" class="btn primary block" onclick="gsNewKw_(\'gospel\')">＋ 新增慕道者「'+gsH_(kw)+'」</button>';
   }
-  var list=gsFilterRows_(rows, all?(S._gsLeader||'全部'):'全部', S._gsCls, S._gsKw);
-  if(!list.length){
-    lb.innerHTML='<div class="empty">'+(rows.length?'沒有符合條件的慕道者。':(all?'目前還沒有慕道者資料。<br>按上方「＋ 新增慕道者」建立。':'目前沒有您介紹的慕道者。'))+'</div>';
-    return;
-  }
-  lb.innerHTML='<div class="list">'+list.map(gsCardHtml_).join('')+'</div>';
+  var list=gsFilterRows_(rows, L, c, ''), care=gsCareRows_(rows).length;
+  var h='<button type="button" class="gs-flock" onclick="gsPickLeader_()"><b>'+gsH_(gsFlockName_(L,rows))+'（'+list.length+' 位）</b><span>其他小羊群 ▾</span></button>';
+  if(c!=='全部') h+='<div class="gs-now"><span>只看：<b>'+gsH_(gsClsText_(c))+'</b></span><button type="button" onclick="gsSetCls_(\'全部\')">取消</button></div>'+(gsAwayCap_(c)?('<p class="gs-cap">'+gsAwayCap_(c)+'</p>'):'');
+  else if(care) h+='<button type="button" class="gs-careb" onclick="nav(\'gospelCare\')">有 '+care+' 位需要關心<i>›</i></button>';
+  if(!list.length) return h+'<div class="empty" style="padding:18px 4px">'+(rows.length?'這裡目前沒有人。':'目前還沒有慕道者資料。<br>按上方「新增慕道者」建立。')+'</div>';
+  return h+'<div class="list">'+list.map(gsCardHtml_).join('')+'</div>';
+}
+function gsKwClear_(){ S._gsKw=''; var i=el('gs_q'); if(i){ i.value=''; if(i.focus) i.focus(); } gsFindX_('gs_q',''); gsListPaint_(); }
+/* 共用：大搜尋框（右側 ✕ 清除） */
+function gsFindHtml_(id, ph, val, onin, onclr){
+  return '<div class="gs-find"><span class="fic">'+svgIc('search',24)+'</span><input id="'+id+'" type="text" autocomplete="off" enterkeyhint="search" aria-label="'+ph+'" placeholder="'+ph+'" value="'+gsH_(val)+'" oninput="'+onin+'(this.value)">'
+    +'<button type="button" class="fx" id="'+id+'_x" aria-label="清除" style="display:'+(val?'block':'none')+'" onclick="'+onclr+'()">✕</button></div>';
+}
+function gsFindX_(id, v){ var x=el(id+'_x'); if(x) x.style.display=v?'block':'none'; }
+/* 共用：底部滑出的選單 */
+function gsSheet_(title, inner, care){
+  gsOverlayOpen_('gsSheetOv','<div onclick="event.stopPropagation()"><div class="gs-shd">'+gsH_(title)+'<button type="button" aria-label="關閉" onclick="gsSheetClose_()">✕</button></div>'+inner+'</div>', 'gs-sheet'+(care?'':' gs-gos'));
+  var ov=document.getElementById('gsSheetOv'); if(ov) ov.onclick=gsSheetClose_;
+}
+function gsSheetClose_(){ gsOverlayClose_('gsSheetOv'); }
+function gsPickLeader_(){
+  var rows=((gsCache_('all')||{}).rows)||[], L=S._gsLeader||'全部', me=gsMeId_(), base=rows.filter(function(x){ return !gsIsAway_(x); }), role={};
+  (S._gsTeam||[]).forEach(function(u){ role[String(u['使用者ID'])]=u['福音組角色']; });
+  var cnt=function(id){ return base.filter(function(x){ return gsMatchLeader_(x,id); }).length; };
+  var b=function(id, lab){ return '<button type="button" class="'+(L===id?'on':'')+'" onclick="gsSheetClose_();gsSetLeader_(\''+(id==='全部'?id:gsId_(id))+'\')">'+gsH_(lab)+'<small>'+cnt(id)+' 位</small></button>'; };
+  var all=gsLeaderList_(rows).filter(function(u){ return role[u.id]==='小組長' || cnt(u.id)>0; });   // 組長、兩股沒有負責的人就不列
+  var mine=all.some(function(u){ return u.id===me; });
+  gsSheet_('要看誰的小羊？','<div class="gs-lg">'+(mine?b(me,'我的小羊'):'')+b('全部','全部')+(cnt(GS_LEADER_NONE_)?b(GS_LEADER_NONE_,'還沒指派'):'')+'</div>'
+    +'<div class="gs-sec">小組長</div><div class="gs-lg">'+all.filter(function(u){ return u.id!==me; }).sort(function(a,c){ return gsStroke_(a.name,c.name); }).map(function(u){ return b(u.id,u.name); }).join('')+'</div>');
+}
+function gsMore_(){
+  var o=function(fn, ic, b, s){ return '<button type="button" onclick="gsSheetClose_();'+fn+'">'+svgIc(ic,28)+'<span><b>'+b+'</b><small>'+s+'</small></span></button>'; };
+  gsSheet_('更多功能','<div class="gs-mn">'+o('gsPickCls_()','list','依分類看','A、B、C、D、未分類、迷羊區、移出區')+o('nav(\'gospelSummary\')','chart','統計','人數與聚會出席')
+    +o('S._gsTeamReturn=\'gospel\';nav(\'gospelTeam\')','users','組員','福音組成員名單')+o('gsListRefresh()','clock','重新整理','抓最新的資料')+'</div>');
+}
+function gsPickCls_(){
+  var rows=((gsCache_('all')||{}).rows)||[], L=S._gsLeader||'全部';
+  gsSheet_('依分類看：'+gsFlockName_(L,rows),'<div class="gs-mn">'+GS_CLS_TABS_.slice(1).map(function(c){
+    return '<button type="button" class="'+(S._gsCls===c?'on':'')+'" onclick="gsSheetClose_();S._gsKw=\'\';S._gsCls=\''+c+'\';nav(\'gospel\')">'+gsClsBadge_(c==='未分類'?'':c)+'<span><b>'+(gsIsCls_(c)?GS_CLASS_INFO_[c].t:gsClsText_(c==='未分類'?'':c))+'</b></span><em>'+gsFilterRows_(rows,L,c,'').length+' 位</em></button>';
+  }).join('')+'</div>');
+}
+function gsStroke_(a, b){ return String(a||'').localeCompare(String(b||''), 'zh-Hant-u-co-stroke'); }   // 姓氏筆畫
+
+/* ---------- v1.19.0 需要關心／最近動態（各自一頁，返回就回名單） ---------- */
+function scGospelCare(){ var _g=S._navGen;
+  bar('需要關心', "nav('gospel')");
+  if(!gsIsAll_()){ setBody('<div class="note">沒有權限。</div>'); return; }
+  if(!S._gsLeader) gsLeaderDefault_();
+  setBody('<div id="gs_list"><div class="cempty">載入中…</div></div>');
+  gsListPaint_(); gsListFetch_(_g, false);
+}
+function gsCarePaint_(){
+  var lb=el('gs_list'), d=gsCache_('all'); if(!lb||!d) return;
+  var rows=d.rows||[], care=gsCareRows_(rows);
+  lb.innerHTML='<h2 class="screen">'+gsH_(gsFlockName_(S._gsLeader||'全部',rows))+'</h2><p class="gs-cap">超過 '+GS_OVERDUE_DAYS_+' 天沒聯絡，或連續 3 週沒來聚會的朋友。</p>'
+    +(care.length?('<div class="list">'+care.map(gsCareCardHtml_).join('')+'</div>'):'<div class="empty">太好了，目前每位朋友都有照顧到。</div>');
+}
+function scGospelFeed(){ var _g=S._navGen;
+  bar('最近動態', "nav('gospel')");
+  if(!gsIsAll_()){ setBody('<div class="note">沒有權限。</div>'); return; }
+  setBody('<div id="gs_list"><div class="cempty">載入中…</div></div>');
+  gsFeedPaint_(); gsFeedFetch_(_g);
+  if(!gsCache_('all')) gsListFetch_(_g, false);   // 「只看我負責的」需要名單
+}
+
+/* ---------- v1.19.0 寫紀錄：從源頭分清楚福音組／關懷組 ---------- */
+var GS_AREA_ = { gospel:1, gospelCare:1, gospelFeed:1, gospelWrite:1, gospelDetail:1, gospelEdit:1, gospelNote:1, gospelTeam:1, gospelSummary:1, gospelAtt:1 };
+function gsInArea_(){ return gsIsAll_() && GS_AREA_[S.screen]===1; }
+// 福音組內的中央＋鈕：在某位慕道者頁→直接寫他的；其他頁→選慕道者。永遠不會跑到關懷組
+function gsPlus_(){
+  if(S.screen==='gospelNote' || S.screen==='gospelWrite') return;
+  if(S.screen==='gospelDetail' && gsSeeker_()['慕道者ID']===S._gsId && gsDetailCan_('canNote')){ gsGoNote_(); return; }
+  nav('gospelWrite');
+}
+// 名單就緒（有快取直接用；失敗回空陣列，不擋人）
+function gsRowsReady_(){
+  var d=gsCache_('all'); if(d) return Promise.resolve(d.rows||[]);
+  var tok=S.token;
+  return runSilent('listGospelSeekers', S.token, {}).then(function(r){
+    if(!r||!r.ok||tok!==S.token) return [];
+    S._gsLists=S._gsLists||{}; S._gsLists.all=r.data||{ rows:[], counts:{} }; S._gsList=S._gsLists.all; return S._gsList.rows||[];
+  }).catch(function(){ return []; });
+}
+function gsPickCardHtml_(x){
+  return '<div class="card" onclick="gsWriteTo_(\''+gsId_(x['慕道者ID'])+'\')">'+gsClsBadge_(x['分類'])+'<div style="flex:1;min-width:0"><div class="nm">'+gsH_(x['姓名'])+'</div><div class="meta">'+(x['負責小組長姓名']?('負責：'+gsH_(x['負責小組長姓名'])):'尚未指派小組長')+'</div></div><span class="gs-bk g">福音組</span><span class="go">›</span></div>';
+}
+function gsNameBtnHtml_(x, onclick, on, sub){
+  var n=String(x['姓名']||'');
+  return '<button type="button" class="'+(on?'on':'')+(n.length>4?' long':'')+'"'+(on===undefined?'':(' aria-pressed="'+(on?'true':'false')+'"'))+' onclick="'+onclick+'(\''+gsId_(x['慕道者ID'])+'\')">'+gsH_(n)+(sub?('<small>'+gsH_(sub)+'</small>'):'')+'</button>';
+}
+// 「我的小羊」快速鈕（沒有負責的人→列出需要關心的前 9 位）
+function gsWriteMine_(boxId){ var gen=S._navGen, b0=el(boxId); if(b0) b0.innerHTML='<div class="cempty">載入中…</div>';
+  gsRowsReady_().then(function(rows){ if(!stillHere_(gen)) return; var b=el(boxId); if(!b) return;
+    var act=rows.filter(function(x){ return x['狀態']==='慕道中' && !gsIsAway_(x); }), me=gsMeId_();
+    var mine=act.filter(function(x){ return me && String(x['負責小組長ID']||'')===me; }), lab='我的小羊';
+    if(!mine.length){ mine=act.filter(function(x){ return x.care; }).slice(0,9); lab='需要關心的慕道朋友'; }
+    mine.sort(function(a,c){ return gsStroke_(a['姓名'],c['姓名']); });
+    b.innerHTML=mine.length?('<div class="gs-sec">'+lab+'</div><div class="gs-ng">'+mine.map(function(x){ return gsNameBtnHtml_(x,'gsWriteTo_'); }).join('')+'</div>'):'';
+  });
+}
+function gsWriteNewHtml_(kw, hasHits, back){
+  S._gsNewKw=kw;
+  return hasHits?('<button type="button" class="gs-plain" onclick="gsNew_(S._gsNewKw,\''+back+'\')">都不是？新增慕道者（福音組）</button>')
+    :('<div class="gs-gos"><button type="button" class="btn primary block" onclick="gsNew_(S._gsNewKw,\''+back+'\')">＋ 新增慕道者「'+gsH_(kw)+'」</button><p class="gs-hint">會建在福音組名單，不會建立新戶。</p></div>');
+}
+function scGospelWrite(){
+  bar('福音組｜寫紀錄', "nav('gospel')");
+  if(!gsIsAll_()){ setBody('<div class="note">沒有權限。</div>'); return; }
+  setBody('<h2 class="screen">要寫誰的紀錄？</h2>'+gsFindHtml_('gsw_q','輸入慕道者姓名','','gsWKw_','gsWClear_')+'<div id="gsw_res"></div><div id="gsw_mine"></div>'
+    +'<button type="button" class="gs-plain" onclick="nav(\'write\')">要寫的是信徒家庭？到關懷組寫紀錄</button>');
+  gsWriteMine_('gsw_mine');
+}
+var _gsWT=null;
+function gsWKw_(v){ gsFindX_('gsw_q', v); if(_imeComposing_) return; clearTimeout(_gsWT); _gsWT=setTimeout(function(){ gsWFind_(v); }, 200); }
+function gsWClear_(){ var i=el('gsw_q'); if(i){ i.value=''; if(i.focus) i.focus(); } gsFindX_('gsw_q',''); gsWFind_(''); }
+function gsWFind_(v){ var gen=S._navGen; v=String(v||'').trim();
+  var m=el('gsw_mine'); if(m) m.style.display=v?'none':'';
+  var b=el('gsw_res'); if(!b) return; if(!v){ b.innerHTML=''; return; }
+  gsRowsReady_().then(function(rows){ if(!stillHere_(gen)) return; var i=el('gsw_q'); if(i && String(i.value||'').trim()!==v) return;
+    var f=gsByName_(rows, v);
+    b.innerHTML=(f.length?('<div class="list" style="margin-bottom:12px">'+f.map(gsPickCardHtml_).join('')+'</div>'):('<div class="empty" style="padding:18px 4px">福音組裡沒有「'+gsH_(v)+'」</div>'+gsNearHtml_(rows, v, 'gsWriteTo_')))+gsWriteNewHtml_(v, f.length>0, 'gospelWrite');
+  });
+}
+// 選了某位慕道者 → 讀取他的資料與權限 → 直接開福音組的新增紀錄
+function gsWriteTo_(id){ var gen=S._navGen;
+  gsSheetClose_();
+  run('getGospelSeeker', S.token, id).then(function(r){ if(!stillHere_(gen)) return;
+    if(!r||!r.ok){ toast((r&&r.error)||'讀取失敗'); return; }
+    S._gsId=id; S._gsDetail=r.data||{}; S._gsFrom='gospel';
+    if(!S._gsReturn) S._gsReturn='home';
+    if(gsDetailCan_('canNote')) gsGoNote_(); else nav('gospelDetail');
+  }).catch(function(e){ if(stillHere_(gen)) toast(e.message); });
+}
+// 要寫某一戶的關懷紀錄前：戶裡有「慕道中」的福音組慕道者 → 先問要寫哪一種（訪問行程帶入的不問）
+function gsCareAsk_(fam, go){
+  if(!gsIsAll_() || S.wSrcItin || S._wPreselectAll){ go(); return; }
+  var gen=S._navGen;
+  gsRowsReady_().then(function(rows){ if(!stillHere_(gen)) return;
+    var hit=rows.filter(function(x){ return x['狀態']==='慕道中' && !gsIsAway_(x) && (fam||[]).some(function(m){
+      return x.linkId ? String(m['信徒ID'])===String(x.linkId) : (String(m['姓名']||'').replace(/\s/g,'')===String(x['姓名']||'').replace(/\s/g,'') && m['個人信仰身分']==='慕道者'); }); });
+    if(!hit.length){ go(); return; }
+    S._gsCareGo=go;
+    gsSheet_('要寫哪一種紀錄？','<p style="margin:0 0 14px;font-size:17px">這一戶的 <b>'+hit.map(function(x){ return gsH_(x['姓名']); }).join('、')+'</b> 是福音組的慕道朋友。</p>'
+      +hit.map(function(x){ return '<div class="gs-gos"><button type="button" class="btn primary block" style="margin-bottom:10px" onclick="gsWriteTo_(\''+gsId_(x['慕道者ID'])+'\')">寫 '+gsH_(x['姓名'])+' 的福音紀錄</button></div>'; }).join('')
+      +'<button type="button" class="btn ghost block" onclick="gsCareGoNow_()">寫這一戶的關懷紀錄</button>', true);
+  });
+}
+function gsCareGoNow_(){ var f=S._gsCareGo; S._gsCareGo=null; gsSheetClose_(); if(typeof f==='function') f(); }
+// 建戶被擋：福音組已有同名慕道者。福音組成員可直接打開；確定是不同人→再按一次確認才放行
+function gsGuardAsk_(r, force){
+  var ids=((r&&r.data&&r.data.ids)||[]); S._gsForce=force; S._gsForceArm=false;
+  gsSheet_(r&&r.near?'福音組有名字很像的人':'福音組已經有同名的人','<div class="dupwarn">'+gsH_(r.error||'')+'</div>'
+    +(gsIsAll_()&&ids.length===1?('<div class="gs-gos"><button type="button" class="btn primary block" style="margin-bottom:10px" onclick="gsSheetClose_();S._gsReturn=\'home\';S._gsFrom=\'gospel\';gsGoDetail_(\''+gsId_(ids[0])+'\')">是同一人，打開他的資料</button></div>')
+      :'<button type="button" class="btn primary block" style="margin-bottom:10px" onclick="gsSheetClose_();nav(\'home\')">是同一人，不建立</button>')
+    +'<button type="button" class="gs-plain" id="gs_force" onclick="gsForce_()">不是同一人</button>', true);
+}
+// 同一段內容已經寫過 → 預設不重複寫；真的要再寫一次才放行
+function gsSameAsk_(r, again, back){
+  S._gsAgain=again;
+  gsSheet_('這段已經寫過了','<div class="dupwarn">'+gsH_(r.error||'')+'</div>'
+    +'<button type="button" class="btn primary block" style="margin-bottom:10px" onclick="S._gsAgain=null;gsSheetClose_();S._formDirty=false;nav(\''+back+'\')">不用再寫，離開</button>'
+    +'<button type="button" class="gs-plain" onclick="gsAgain_()">這是另外一次聯絡，還是要寫</button>', !gsInArea_());
+  var ov=document.getElementById('gsSheetOv'), x=ov&&ov.querySelector?ov.querySelector('.gs-shd button'):null;
+  if(back!=='gospelDetail' && ov){ var leave=function(){ S._gsAgain=null; gsSheetClose_(); nav(back); }; ov.onclick=leave; if(x) x.onclick=leave; }   // 關懷紀錄已在 PIN 畫面，按 ✕ 也要能離開
+}
+function gsAgain_(){ var f=S._gsAgain; S._gsAgain=null; gsSheetClose_(); if(typeof f==='function') f(); }
+/* 名字只差一個字（同後端 gsNearName_）：找不到人時問「您是不是要找」 */
+function gsNear_(rows, kw){
+  kw=String(kw||'').replace(/\s/g,''); if(kw.length<3) return [];
+  return (rows||[]).filter(function(x){ var n=String(x['姓名']||'').replace(/\s/g,''), d=0, i; if(n.length!==kw.length||n.charAt(0)!==kw.charAt(0)) return false;
+    for(i=1;i<n.length;i++) if(n.charAt(i)!==kw.charAt(i)) d++; return d===1; });
+}
+function gsNearHtml_(rows, kw, fn){ var a=gsNear_(rows, kw); return a.length?('<div class="gs-sec">您是不是要找：</div><div class="gs-ng gs-gos">'+a.map(function(x){ return gsNameBtnHtml_(x, fn, undefined, x['負責小組長姓名']||''); }).join('')+'</div>'):''; }
+function gsForce_(){
+  if(!S._gsForceArm){ S._gsForceArm=true; var b=el('gs_force'); if(b){ b.textContent='再按一次，確定是不同人，建立新資料'; b.style.color='var(--warn)'; b.style.fontWeight='700'; } return; }
+  var f=S._gsForce; S._gsForce=null; S._gsForceArm=false; gsSheetClose_(); if(typeof f==='function') f();
 }
 // v1.15.2：後端 noContact（最後聯絡日空）→「尚無聯絡紀錄（建檔 N 天）」；舊後端沒給 noContact 時以最後聯絡日空白判斷
 function gsNoContact_(x){ return x.noContact===true || (x.noContact===undefined && !x['最後聯絡日']); }
 function gsNoContactText_(x){ var n=x.daysSince; return '尚無聯絡紀錄'+((n===null||n===undefined||n==='')?'':('（建檔 '+n+' 天）')); }
 function gsCardHtml_(x){
-  var stray=gsIsStray_(x), nc=gsNoContact_(x);
+  var stray=gsIsAway_(x), nc=gsNoContact_(x);
   var od=nc ? (x.overdue?gsNoContactText_(x):'') : gsOverdueText_(x);   // 逾期且未聯絡：warn 標籤直接顯示建檔天數
   var meta=[x['性別'], x['年次']?(x['年次']+' 年次'):''].filter(Boolean).join('・');
   var lead=x['負責小組長姓名']?('負責：'+gsH_(x['負責小組長姓名'])):'<span class="gs-unassigned">尚未指派小組長</span>';
   var last=nc ? (x.overdue?'':gsNoContactText_(x)) : ('最後聯絡 '+formatDateDisplay(String(x['最後聯絡日']).slice(0,10)));   // 逾期者已在 warn 標籤顯示，不重複
   var st=(x['狀態']&&x['狀態']!=='慕道中')?gsStatusChip_(x['狀態']):'';
   var att=x.att||{}, mid='';
-  if(stray) mid='<div class="meta">'+(x.strayReason?gsH_(x.strayReason):'<span class="gs-unassigned">原因還沒選</span>')+(x.strayDate?('・'+gsMd_(x.strayDate)+' 移入'):'')+'</div>';
+  if(gsIsMoved_(x)) mid='<div class="meta">到 '+gsH_(x.movedTo||'其他教會')+' 聚會'+(x.movedDate?('・'+gsMd_(x.movedDate)+' 移出'):'')+'</div>';
+  else if(stray) mid='<div class="meta">'+(x.strayReason?gsH_(x.strayReason):'<span class="gs-unassigned">原因還沒選</span>')+(x.strayDate?('・'+gsMd_(x.strayDate)+' 移入'):'')+'</div>';
   else mid=(last?'<div class="meta">'+gsH_(last)+'</div>':'')+(att.m?('<div class="meta" style="margin-top:3px">來聚會 <b style="color:var(--ink)">'+att.y+'/'+att.m+'</b> 週'+gsMiniHtml_(att)+'</div>'):'');
   return '<div class="card gs-card'+(x.overdue?' gs-over':'')+(stray?' gs-straycard':'')+'" onclick="gsGoDetail_(\''+gsId_(x['慕道者ID'])+'\')">'+gsClsBadge_(x['分類'])
     +'<div class="cbody"><div class="nm">'+gsH_(x['姓名'])+(meta?' <span class="gs-meta-in">'+gsH_(meta)+'</span>':'')+'</div>'
@@ -4461,9 +4698,9 @@ function gsCardHtml_(x){
 }
 
 /* ===== 詳情 scGospelDetail ===== */
-function gsGoDetail_(id){ S._gsId=id; if(!(S._gsDetail&&S._gsDetail.seeker&&S._gsDetail.seeker['慕道者ID']===id)) S._gsDetail=null; nav('gospelDetail'); }
+function gsGoDetail_(id){ S._gsFrom=(S.screen==='gospelCare'||S.screen==='gospelFeed')?S.screen:'gospel'; S._gsStrayForm=null; S._gsMovedForm=null; S._gsHsForm=null; S._gsId=id; if(!(S._gsDetail&&S._gsDetail.seeker&&S._gsDetail.seeker['慕道者ID']===id)) S._gsDetail=null; nav('gospelDetail'); }
 function scGospelDetail(){ var _g=S._navGen;
-  bar('慕道者', "nav('gospel')");
+  bar('福音組｜慕道者', "nav('"+(S._gsFrom||'gospel')+"')");
   if(!S._gsId){ setBody('<div class="note">請從慕道者名單進入。</div>'); return; }
   if(S._gsDetail && S._gsDetail.seeker && S._gsDetail.seeker['慕道者ID']===S._gsId) gsDetailPaint_();
   else setBody('<div class="cempty">載入中…</div>');
@@ -4481,10 +4718,11 @@ function gsDetailPaint_(){
   var h='<div class="gs-head">'+gsClsBadge_(s['分類'])+'<div style="flex:1;min-width:0"><div class="gs-name">'+gsH_(s['姓名'])+'</div>'
     +'<div class="meta">'+gsH_([s['性別'], s['年次']?(s['年次']+' 年次'):''].filter(Boolean).join('・'))+'</div></div>'
     +'<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+gsStatusChip_(s['狀態'])+gsHsChip_(s)+'</div></div>';
-  var att=d.attendance||null, isStray=gsIsStray_(s);
+  var att=d.attendance||null, isStray=gsIsStray_(s), isMoved=gsIsMoved_(s);
   var base=s['最後聯絡日']?String(s['最後聯絡日']).slice(0,10):(s['建立時間']?String(s['建立時間']).slice(0,10):'');
   var ds=/^\d{4}-\d{2}-\d{2}$/.test(base)?daysBetween_(base, todayIso_()):null;
   if(isStray) h+=gsStrayBannerHtml_(s,p);
+  else if(isMoved) h+=gsMovedBannerHtml_(s,p);
   else {
     if((s['狀態']||'慕道中')==='慕道中' && ds!==null && ds>=GS_OVERDUE_DAYS_) h+='<div class="banner">'+(s['最後聯絡日']?(ds+' 天未聯絡'):'建檔後還沒有聯絡紀錄')+'，記得關心一下。</div>';
     if((s['狀態']||'慕道中')==='慕道中' && att && att.absent3) h+='<div class="banner">連續 3 週沒來聚會（上次來 '+gsMd_(att.absent3)+'），記得關心一下。</div>';
@@ -4505,7 +4743,7 @@ function gsDetailPaint_(){
     +'</div>';
 
   // 分類
-  h+='<div class="panel"><h3>分類</h3>'+gsClassPickerHtml_(s['分類'], !!p.canClassify)+gsStrayFormHtml_()+'</div>';
+  h+='<div class="panel"><h3>分類</h3>'+gsClassPickerHtml_(s['分類'], !!p.canClassify, s['移出教會'])+gsStrayFormHtml_()+gsMovedFormHtml_()+'</div>';
 
   // 負責小組長
   h+='<div class="panel"><h3>負責小組長</h3><div class="gs-big">'+(s['負責小組長姓名']?gsH_(s['負責小組長姓名']):'<span class="gs-unassigned">尚未指派</span>')+'</div>';
@@ -4528,22 +4766,24 @@ function gsDetailPaint_(){
   h+='<div class="panel"><h3>狀態</h3><div class="filters" style="margin:0">'+GS_STATUS_.map(function(st){
       var on=(s['狀態']||'慕道中')===st;
       return '<button type="button" class="chip'+(on?' on':'')+'" '+(p.canStatus?('onclick="gsSetStatus_(\''+st+'\')"'):'disabled')+'>'+st+'</button>';
-    }).join('')+'</div>'+(p.canStatus?'':'<div class="gs-hint">只有負責人、傳道、組長、教牧股、宣道股可以改狀態。</div>')+'<div class="gs-hint">不再有「暫停」，長期失聯或不想再聯絡的朋友請放到上面「分類」的迷羊區。</div></div>';
+    }).join('')+'</div>'+(p.canStatus?'':'<div class="gs-hint">只有負責人、傳道、組長、教牧股、宣道股可以改狀態。</div>')+'<div class="gs-hint">不再有「暫停」，長期失聯或不想再聯絡的朋友請放到上面「分類」的迷羊區；改到其他教會聚會的放移出區。</div></div>';
 
   // 時間軸
   h+='<div class="panel"><h3>追蹤紀錄</h3>'+(notes.length?('<div class="tl gs-tl">'+notes.map(gsNoteNodeHtml_).join('')+'</div>'):'<div class="gs-hint" style="margin:0">還沒有追蹤紀錄。</div>')+'</div>';
   setBody(h);
   if(p.canAssign) gsLoadTeamSelect_(s['負責小組長ID'], s['負責小組長姓名']);
 }
-function gsClassPickerHtml_(cur, can){
+function gsClassPickerHtml_(cur, can, church){
   var h='<div class="gs-clsopts">'+GS_CLASSES_.map(function(c){
     var on=cur===c, info=GS_CLASS_INFO_[c];
     return '<button type="button" class="gs-clsopt'+(on?' on':'')+'" '+(can?('onclick="gsSetClass_(\''+c+'\')"'):'disabled')+'>'+gsClsBadge_(c)
       +'<span class="gs-clstx"><b>'+c+' '+info.t+'</b><small>'+info.d+'</small></span>'+(on?'<span class="gs-tick">✓</span>':'')+'</button>';
   }).join('')
   +'<button type="button" class="gs-clsopt gs-straybtn'+(cur===GS_STRAY_?' on':'')+'" '+(can?'onclick="gsStrayOpen_()"':'disabled')+'>'+gsClsBadge_(GS_STRAY_)
-  +'<span class="gs-clstx"><b>迷羊區</b><small>長期失聯、無意願，或已轉往其他教派。保留資料，不再提醒追蹤。</small></span>'+(cur===GS_STRAY_?'<span class="gs-tick" style="position:static;margin-left:auto">✓</span>':'')+'</button></div>';
-  if(!gsIsCls_(cur) && cur!==GS_STRAY_) h+='<div class="gs-hint">目前：尚未分類</div>';
+  +'<span class="gs-clstx"><b>迷羊區</b><small>長期失聯、無意願，或已轉往其他教派。保留資料，不再提醒追蹤。</small></span>'+(cur===GS_STRAY_?'<span class="gs-tick" style="position:static;margin-left:auto">✓</span>':'')+'</button>'
+  +'<button type="button" class="gs-clsopt gs-straybtn'+(cur===GS_MOVED_?' on':'')+'" '+(can?'onclick="gsMovedOpen_()"':'disabled')+'>'+gsClsBadge_(GS_MOVED_)
+  +'<span class="gs-clstx"><b>移出區</b><small>'+(cur===GS_MOVED_&&church?('現在到「'+gsH_(church)+'」聚會。'):'改到本會（真耶穌教會）其他教會聚會。')+'保留資料，不再提醒追蹤。</small></span>'+(cur===GS_MOVED_?'<span class="gs-tick" style="position:static;margin-left:auto">✓</span>':'')+'</button></div>';
+  if(!gsIsCls_(cur) && cur!==GS_STRAY_ && cur!==GS_MOVED_) h+='<div class="gs-hint">目前：尚未分類</div>';
   if(can && gsIsCls_(cur)) h+='<button type="button" class="gs-linkbtn" onclick="gsSetClass_(\'\')">改回「尚未分類」</button>';
   if(!can) h+='<div class="gs-hint">只有負責的小組長或福音組組長可以設定分類。</div>';
   return h;
@@ -4575,8 +4815,8 @@ function gsSetClass_(c){
   var id=S._gsId, gen=S._navGen;
   run('setGospelClass', S.token, id, c).then(function(r){
     if(!r||!r.ok){ toast((r&&r.error)||'設定失敗'); return; }
-    var wasStray=gsIsStray_(gsSeeker_());
-    gsInvalidate_(); S._gsStrayForm=null; toast(wasStray?'已移回追蹤，分類 '+(c||'尚未分類'):(c?('已設為 '+c+' 類'):'已改回尚未分類'));
+    var wasStray=gsIsAway_(gsSeeker_());
+    gsInvalidate_(); S._gsStrayForm=null; S._gsMovedForm=null; toast(wasStray?'已移回追蹤，分類 '+(c||'尚未分類'):(c?('已設為 '+c+' 類'):'已改回尚未分類'));
     if(!stillHere_(gen)||S._gsId!==id) return;
     gsSeeker_()['分類']=c; gsDetailPaint_();
     if(wasStray) gsDetailFetch_(gen);
@@ -4589,14 +4829,14 @@ function gsSetStatus_(st){
     var id=S._gsId, gen=S._navGen;
     run('setGospelStatus', S.token, id, st).then(function(r){
       if(!r||!r.ok){ toast((r&&r.error)||'設定失敗'); return; }
-      gsInvalidate_(); toast(st==='已受洗'?'已改為已受洗，並通知關懷組':'狀態已改為「'+st+'」');
+      gsInvalidate_(); toast(st==='已受洗'?(gsIsMoved_(gsSeeker_())?'已改為已受洗':'已改為已受洗，並通知關懷組'):'狀態已改為「'+st+'」');
       if(!stillHere_(gen)||S._gsId!==id) return;
       var wasStray=gsIsStray_(gsSeeker_());
       gsSeeker_()['狀態']=st; gsDetailPaint_();
       if(wasStray) gsDetailFetch_(gen);   // v1.18.0：已受洗者自動離開迷羊區
     }).catch(function(e){ toast(e.message); });
   };
-  if(st==='已受洗') gsConfirm_({ title:'確定改為「已受洗」？', msg:'系統會用 LINE 通知關懷組組長，安排接手關懷。', yes:'是，已受洗', no:'取消' }, go);
+  if(st==='已受洗') gsConfirm_({ title:'確定改為「已受洗」？', msg:gsIsMoved_(s)?'他在移出區，已到其他教會聚會，所以不會通知關懷組接手。':'系統會用 LINE 通知關懷組組長，安排接手關懷。', yes:'是，已受洗', no:'取消' }, go);
   else go();
 }
 function gsLoadTeamSelect_(cur, curName){ var gen=S._navGen;
@@ -4686,11 +4926,12 @@ function gsPhotoShow_(url){ var b=el('gs_pv_box'); if(b) b.innerHTML='<img src="
 function gsPhotoClose_(){ S._gsPvSeq=(S._gsPvSeq||0)+1; gsOverlayClose_('gsPhotoView'); }
 
 /* ===== 新增／修改 scGospelEdit ===== */
-function gsNew_(){ if(!gsIsAll_()) return; S._gsEditId=null; S._gsReqId=null; S._gsSex=null; nav('gospelEdit'); }
+function gsNewKw_(back){ gsNew_(String(S._gsKw||'').trim(), back); }
+function gsNew_(name, back){ if(!gsIsAll_()) return; S._gsNewName=String(name||''); S._gsNewBack=back||'gospel'; if(S._gsNewBack==='write'&&!S._gsReturn) S._gsReturn='home'; S._gsEditId=null; S._gsReqId=null; S._gsSex=null; nav('gospelEdit'); }
 function gsGoEdit_(){ if(!gsDetailCan_('canEdit')) return; S._gsEditId=S._gsId; S._gsReqId=null; S._gsSex=null; nav('gospelEdit'); }
 function scGospelEdit(){
   var isNew=!S._gsEditId, s=isNew?{}:gsSeeker_();
-  bar(isNew?'新增慕道者':'修改基本資料', isNew?"nav('gospel')":"nav('gospelDetail')");
+  bar(isNew?'福音組｜新增慕道者':'修改基本資料', isNew?("nav('"+(S._gsNewBack||'gospel')+"')"):"nav('gospelDetail')");
   if(!gsIsAll_() || (!isNew && !gsDetailCan_('canEdit'))){ setBody('<div class="note">沒有權限。</div>'); return; }
   if(!isNew && s['慕道者ID']!==S._gsEditId){ setBody('<div class="note">請從慕道者詳情進入。</div>'); return; }
   if(!S._gsReqId) S._gsReqId=_uuid_();
@@ -4699,7 +4940,7 @@ function scGospelEdit(){
   S._gsDupPending=null;
   var h='<div id="gse_form"><h2 class="screen">'+(isNew?'新增慕道者':'修改基本資料')+'</h2>'
     +(isNew?'<p class="sub">只有姓名必填，其他知道多少填多少。</p>':'')
-    +f('gse_name','姓名（必填）',s['姓名'])
+    +f('gse_name','姓名（必填）',isNew?(S._gsNewName||''):s['姓名'])
     +'<div class="field"><label>性別</label><div class="filters" style="margin:0" id="gse_sex">'+gsSexChips_()+'</div></div>'
     +f('gse_year','年次（民國）',s['年次'],' inputmode="numeric" placeholder="例：45"')
     +f('gse_phone','電話',s['電話'],' type="tel" inputmode="tel"')
@@ -4722,7 +4963,7 @@ function gsSaveSeeker_(btn){
   var gen=S._navGen, _b=pressBusy_(btn);
   run('findGospelRosterMatches', S.token, data['姓名']).then(function(r){ _b(); if(!stillHere_(gen)) return;
     var d=(r&&r.ok&&r.data)||{};
-    S._gsDupPending={ data:data, seekers:d.seekers||[], roster:d.roster||[] };
+    S._gsDupPending={ data:data, seekers:(d.seekers&&d.seekers.length)?d.seekers:(d.near||[]), near:!(d.seekers&&d.seekers.length)&&!!(d.near&&d.near.length), roster:d.roster||[] };
     gsDupNext_('seekers');
   }).catch(function(){ _b(); if(!stillHere_(gen)) return; S._gsDupPending={ data:data, seekers:[], roster:[] }; gsDupNext_('seekers'); });
 }
@@ -4737,10 +4978,10 @@ function gsDupShow_(html){ var f=el('gse_form'), d=el('gse_dup'); if(f) f.style.
 function gsDupHide_(){ var f=el('gse_form'), d=el('gse_dup'); if(d){ d.innerHTML=''; d.style.display='none'; } if(f) f.style.display='block'; }
 function gsDupBack_(){ S._gsDupPending=null; gsDupHide_(); }
 function gsDupSeekersHtml_(P){
-  return '<div class="dupwarn"><b class="t">福音組已有同名慕道者</b>「'+gsH_(P.data['姓名'])+'」可能已經建檔了。是同一人的話，請回去查看那一筆，不要重複建立。</div>'
+  return (P.near?('<div class="dupwarn"><b class="t">您是不是要找這位？</b>您輸入的是「'+gsH_(P.data['姓名'])+'」，福音組已經有名字很像的人。'):'<div class="dupwarn"><b class="t">福音組已有同名慕道者</b>「'+gsH_(P.data['姓名'])+'」可能已經建檔了。是同一人的話，請回去查看那一筆，不要重複建立。')+'</div>'
     +'<div class="list" style="margin-bottom:14px">'+P.seekers.map(function(x){ var id=gsId_(x['慕道者ID']);
       return '<div class="gs-mem"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:19px">'+gsH_(x['姓名'])+'</b>'+gsStatusChip_(x['狀態'])+'<span style="margin-left:auto;font-size:13px;color:var(--ink-soft)">'+gsH_(x['慕道者ID'])+'</span></div>'
-        +'<button class="btn primary block" style="margin-top:10px" onclick="gsDupView_(\''+id+'\')">回去查看該筆</button></div>';
+        +'<button class="btn primary block" style="margin-top:10px" onclick="gsDupView_(\''+id+'\')">'+(S._gsNewBack==='gospelAtt'?'是他，幫他打勾':(S._gsNewBack==='gospel'?'是同一人，打開他的資料':'是同一人，寫他的紀錄'))+'</button></div>';
     }).join('')+'</div>'
     +'<button class="btn ghost block" id="gs_dup_force" onclick="gsDupNext_(\'roster\')">不是同一人，仍要新增</button>'
     +'<button type="button" class="gs-linkbtn" style="display:block;margin:8px auto 0" onclick="gsDupBack_()">‹ 回到表單修改</button>';
@@ -4758,7 +4999,10 @@ function gsDupRosterHtml_(P){
     +'<button class="btn ghost block" id="gs_dup_nolink" onclick="gsDupNext_(\'done\')">不是，直接新增</button>'
     +'<button type="button" class="gs-linkbtn" style="display:block;margin:8px auto 0" onclick="gsDupBack_()">‹ 回到表單修改</button>';
 }
-function gsDupView_(id){ S._gsDupPending=null; S._gsReqId=null; gsGoDetail_(id); }
+function gsDupView_(id){ S._gsDupPending=null; S._gsReqId=null;
+  if(S._gsNewBack==='gospelAtt'){ gsAttCheckBack_(id, '已勾選'); return; }
+  if(S._gsNewBack==='write'||S._gsNewBack==='gospelWrite'){ gsWriteTo_(id); return; }
+  gsGoDetail_(id); }
 function gsDupLink_(i){
   var P=S._gsDupPending, x=P&&P.roster[i]; if(!x) return;
   var data={}; Object.keys(P.data).forEach(function(k){ data[k]=P.data[k]; });
@@ -4771,7 +5015,11 @@ function gsSubmitSeeker_(data, btn){
     if(!r||!r.ok){ toast((r&&r.error)||'儲存失敗'); return; }
     S._gsReqId=null; S._gsDupPending=null; gsInvalidate_(); toast(editId?'已儲存':(data['連結信徒ID']?'已新增，並連結關懷組名冊':'已新增慕道者'));
     if(!stillHere_(gen)) return;
-    S._gsId=(r.data&&r.data['慕道者ID'])||editId; S._gsDetail=null; nav('gospelDetail');
+    var nid=(r.data&&r.data['慕道者ID'])||editId;
+    if(!editId && S._gsNewBack==='gospelAtt'){ gsAttCheckBack_(nid, '已新增並勾選 '+data['姓名']); return; }   // v1.19.0：點名途中新增→回點名頁並打勾
+    if(!editId && (S._gsNewBack==='write'||S._gsNewBack==='gospelWrite')){ gsWriteTo_(nid); return; }            // 寫紀錄途中新增→直接寫他的紀錄
+    if(!editId) S._gsFrom='gospel';
+    S._gsId=nid; S._gsDetail=null; nav('gospelDetail');
   }).catch(function(e){ _b(); toast(e.message); });
 }
 /* ===== 新增追蹤紀錄 scGospelNote ===== */
@@ -4799,14 +5047,14 @@ function gsLoadEditThumbs_(){
 function gsPrivate_(on){ S._gsPrivate=!!on; var b=el('gsn_lock'); if(b) b.classList.toggle('on', !!on); S._formDirty=true; }
 function scGospelNote(){
   var ed=S._gsEditNote||null;
-  bar(ed?'修改追蹤紀錄':'新增追蹤紀錄', "nav('gospelDetail')");
+  bar(ed?'福音組｜修改紀錄':'福音組｜寫紀錄', "nav('gospelDetail')");
   var s=gsSeeker_();
   if(!S._gsId || s['慕道者ID']!==S._gsId){ setBody('<div class="note">請從慕道者詳情進入。</div>'); return; }
   if(!gsDetailCan_('canNote')){ setBody('<div class="note">沒有權限新增追蹤紀錄。</div>'); return; }
   if(!S._gsNoteReqId) S._gsNoteReqId=_uuid_();
   S._gsPhotos=S._gsPhotos||[];
   var t=todayIso_(), d0=ed?String(ed['日期']||'').slice(0,10):'';
-  var h='<div class="gs-note"><h2 class="screen">'+(ed?'修改追蹤紀錄':'新增追蹤紀錄')+'</h2><p class="sub">對象：'+gsH_(s['姓名'])+'</p>'
+  var h='<div class="gs-note"><div class="gs-whobox"><small>福音組・慕道者'+(ed?'（修改紀錄）':'')+'</small><b>'+gsH_(s['姓名'])+'</b></div>'
     +'<div class="field" id="gsn_date_field"><label>聯絡日期（必填）</label><div class="picker-field cdate"><span class="pf-disp'+(d0?'':' empty')+'" id="gsn_date_disp">'+(d0?gsH_(formatDateDisplay(d0)):'選聯絡日期')+'</span>'
     +'<input id="gsn_date" type="date" max="'+t+'" value="'+gsH_(d0)+'" onchange="gsNoteDate_(this)"></div></div>'
     +'<div class="field" id="gsn_way_field"><label>聯絡方式（必填）</label><div class="filters" style="margin:0" id="gsn_way">'+gsWayChips_()+'</div></div>'
@@ -4947,6 +5195,7 @@ function gsNoteSubmit_(data, photos, consent){
   }
   run('addGospelNote', S.token, id, data, photos, consent===true, S._gsNoteReqId).then(function(r){ _b();
     if(isDup_(r)){ S._gsNoteReqId=null; S._gsPhotos=[]; gsInvalidate_(); toast(r.error); if(stillHere_(gen)) nav('gospelDetail'); return; }
+    if(r&&r.code==='SAME'){ if(stillHere_(gen)) gsSameAsk_(r, function(){ data['確認重複']=true; gsNoteSubmit_(data, photos, consent); }, 'gospelDetail'); return; }   // v1.19.0
     if(!r||!r.ok){ toast((r&&r.error)||'儲存失敗'); return; }
     gsNoteDone_('已新增追蹤紀錄', gen);
   }).catch(function(e){ _b(); toast(e.message); });
@@ -5025,7 +5274,7 @@ function gsSummaryHtml_(d){
     +'<div class="grouphd">分類</div><div class="gs-stats">'
     +GS_CLASSES_.map(function(c){ return stat(c+' '+GS_CLASS_INFO_[c].t, bc[c], gsClsBadge_(c)); }).join('')+stat('尚未分類', bc['未分類'], gsClsBadge_(''))+'</div>'
     +'<div class="grouphd">狀態</div><div class="gs-stats">'+GS_STATUS_.map(function(st){ return stat(st, bs[st]); }).join('')+'</div>'
-    +'<div class="grouphd">屬靈進度與迷羊區</div><div class="gs-stats">'+stat('已受聖靈', d.spirit)+stat('迷羊區', bc['迷羊'], gsClsBadge_(GS_STRAY_))+'</div>';
+    +'<div class="grouphd">屬靈進度、迷羊區、移出區</div><div class="gs-stats">'+stat('已受聖靈', d.spirit)+stat('迷羊區', bc['迷羊'], gsClsBadge_(GS_STRAY_))+stat('移出區', bc['移出'], gsClsBadge_(GS_MOVED_))+'</div>';
   var ps=d.perSession||[], mx=1, sum=0;
   ps.forEach(function(x){ if(x.n>mx) mx=x.n; sum+=x.n; });
   h+='<div class="grouphd">聚會出席（最近 '+ps.length+' 次點名）</div>';
@@ -5047,6 +5296,7 @@ function gsSummaryHtml_(d){
  * ============================================================ */
 var GS_OCC_ = ['安息日聚會','福音茶會','其他活動'];
 var GS_STRAY_ = '迷羊';
+var GS_MOVED_ = '移出';   /* v1.19.0：改到本會其他教會聚會 */
 var GS_STRAY_REASONS_ = ['長期失聯','無意願','轉往其他教派'];
 var GS_WD_ = '日一二三四五六';
 function gsMd_(ymd){ ymd=String(ymd||''); return ymd.length>=10 ? ((+ymd.slice(5,7))+'/'+(+ymd.slice(8,10))) : ''; }
@@ -5054,44 +5304,16 @@ function gsMdW_(ymd){ ymd=String(ymd||'').slice(0,10); if(ymd.length<10) return 
 function gsIso_(d){ var m=d.getMonth()+1, dd=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd; }
 function gsLastSat_(){ var d=new Date(todayIso_()+'T00:00:00'); d.setDate(d.getDate()-((d.getDay()+1)%7)); return gsIso_(d); }
 function gsOccName_(o,t){ return o==='其他活動' ? (t||'其他活動') : (o||''); }
-function gsClsText_(c){ return gsIsCls_(c) ? (c+' '+GS_CLASS_INFO_[c].t) : (c===GS_STRAY_?'迷羊區':'未分類'); }
+function gsClsText_(c){ return gsIsCls_(c) ? (c+' '+GS_CLASS_INFO_[c].t) : (c===GS_STRAY_?'迷羊區':(c===GS_MOVED_?'移出區':'未分類')); }
 function gsIsStray_(x){ return !!x && x['分類']===GS_STRAY_; }
+function gsIsMoved_(x){ return !!x && x['分類']===GS_MOVED_; }
+function gsIsAway_(x){ return gsIsStray_(x)||gsIsMoved_(x); }   /* 兩區都不提醒、不點名、不計入小羊人數 */
 function gsAgoText_(ymd){ var n=daysBetween_(String(ymd).slice(0,10), todayIso_()); return n===null?'':(n<=0?'今天':(n+' 天前')); }
 function gsMiniHtml_(att){
   if(!att||!att.sq) return '';
   return '<span class="gs-mini">'+att.sq.map(function(v){ return '<i class="'+(v===2?'y':(v===0?'na':''))+'"></i>'; }).join('')+'</span>';
 }
 function gsHsChip_(x){ var on=(x.spirit===true)||String(x['受聖靈']||'')==='是'; return on?'<span class="statuschip s-sp">已受聖靈</span>':''; }
-
-/* ---------- 分頁 ---------- */
-function gsTabs3Html_(){
-  var d=gsCache_('all'), rows=(d&&d.rows)||[], L=S._gsLeader||'全部';
-  var n=rows.filter(function(x){ return x.care && gsMatchLeader_(x,L); }).length;
-  return [['care','需要關心'],['feed','最近動態'],['list','全部名單']].map(function(t){
-    return '<button type="button" class="'+(S._gsTab===t[0]?'on':'')+'" onclick="gsSetTab_(\''+t[0]+'\')">'+t[1]+(t[0]==='care'&&n?'<span class="gs-bd">'+n+'</span>':'')+'</button>';
-  }).join('');
-}
-function gsSetTab_(t){
-  S._gsTab=t; S._gsFeedMore=false;
-  gsTabAreaBuild_(); gsListPaint_();
-  if(t==='feed') gsFeedFetch_(S._navGen);
-}
-function gsTabAreaBuild_(){
-  var a=el('gs_tabarea'); if(!a) return;
-  var t=S._gsTab, h='';
-  if(t==='care'){
-    h='<p class="gs-cap">這裡列出<b>超過 '+GS_OVERDUE_DAYS_+' 天沒聯絡</b>，或<b>連續 3 週沒來聚會</b>的慕道朋友，需要有人關心一下。</p>'
-      +'<div class="gs-tabhd">小組長</div><div class="gs-tabrow" id="gs_tabs_leader"></div><div id="gs_list"><div class="cempty">載入中…</div></div>';
-  } else if(t==='feed'){
-    h='<div id="gs_list"><div class="cempty">載入中…</div></div>';
-  } else {
-    h='<div class="searchbar"><input id="gs_q" type="search" placeholder="搜尋姓名、介紹人、小組長" value="'+gsH_(S._gsKw)+'" oninput="gsOnKw_(this.value)"></div>'
-      +'<div class="gs-tabhd">小組長</div><div class="gs-tabrow" id="gs_tabs_leader"></div>'
-      +'<div class="gs-tabhd">分類</div><div class="gs-tabrow" id="gs_tabs_cls"></div>'
-      +'<p class="gs-cap" id="gs_cap"></p><div id="gs_list"><div class="cempty">載入中…</div></div>';
-  }
-  a.innerHTML=h;
-}
 
 /* ---------- 需要關心 ---------- */
 function gsCareRows_(rows){
@@ -5122,8 +5344,8 @@ function gsFeedFetch_(gen){
   runSilent('listGospelFeed', S.token, days).then(function(r){ if(!stillHere_(gen)) return;
     if(!r||!r.ok){ S._gsFeedErr=(r&&r.error)||'讀取失敗'; }
     else { S._gsFeedErr=''; S._gsFeedC[days]=(r.data&&r.data.items)||[]; }
-    if(S._gsTab==='feed') gsListPaint_();
-  }).catch(function(e){ if(!stillHere_(gen)) return; S._gsFeedErr=e.message; if(S._gsTab==='feed') gsListPaint_(); });
+    if(S.screen==='gospelFeed') gsFeedPaint_();
+  }).catch(function(e){ if(!stillHere_(gen)) return; S._gsFeedErr=e.message; if(S.screen==='gospelFeed') gsFeedPaint_(); });
 }
 function gsSetDays_(n){ S._gsDays=n; S._gsFeedMore=false; gsListPaint_(); if(!(S._gsFeedC&&S._gsFeedC[n])) gsFeedFetch_(S._navGen); }
 function gsFeedMine_(){ S._gsFeedMine=!S._gsFeedMine; S._gsFeedMore=false; gsListPaint_(); }
@@ -5136,6 +5358,7 @@ function gsFeedText_(it){
     case 'status': return '狀態：'+(f||'慕道中')+' → '+t;
     case 'assign': return t?('指派給 '+t):'取消指派小組長';
     case 'stray': return '移入迷羊區'+(t?('（'+t+'）'):'');
+    case 'moved': return '移到移出區'+(t?('（到 '+t+' 聚會）'):'');
     case 'restore': return '移回追蹤（分類：'+gsClsText_(t)+'）';
     case 'spirit': return /^已受聖靈/.test(t) ? ('已受聖靈'+(String(t).replace('已受聖靈','').trim()?('（'+gsMd_(String(t).replace('已受聖靈','').trim())+'）'):'（日期不詳）')) : '改為尚未受聖靈';
   }
@@ -5158,7 +5381,7 @@ function gsFeedNodeHtml_(it, i){
     body='<div class="tt"><b>'+gsH_(it.name)+'</b>　'+gsH_(gsFeedText_(it))+'</div>';
   }
   if(it['private'] && it.k==='note') body='<div class="tt"><b>'+gsH_(it.name)+'</b></div>'+body;
-  return '<div class="tlnode'+(it.k==='cls'||it.k==='status'||it.k==='assign'||it.k==='stray'||it.k==='restore'?' chg':'')+' click" onclick="gsGoDetail_(\''+gsId_(it.sid)+'\')"><span class="dot"></span>'
+  return '<div class="tlnode'+(it.k==='cls'||it.k==='status'||it.k==='assign'||it.k==='stray'||it.k==='moved'||it.k==='restore'?' chg':'')+' click" onclick="gsGoDetail_(\''+gsId_(it.sid)+'\')"><span class="dot"></span>'
     +'<div class="th"><span class="tw">'+gsH_(dl)+'</span>'+tag+'<span style="margin-left:auto">'+gsH_(it.by||'')+'</span></div>'+body+'</div>';
 }
 function gsFeedOpenAtt_(i){
@@ -5191,15 +5414,15 @@ function gsFeedPaint_(){
 
 /* ---------- 聚會點名 scGospelAtt ---------- */
 function gsAttNewState_(date,occ,title){
-  return { date:date||gsLastSat_(), occ:occ||'安息日聚會', title:title||'', checked:{}, kw:'', showOther:false, confirmEmpty:false, editing:false, loaded:false, busy:false };
+  return { date:date||gsLastSat_(), occ:occ||'安息日聚會', title:title||'', checked:{}, base:[], kw:'', by:'name', showOther:false, confirmEmpty:false, editing:false, loaded:false, busy:false };
 }
 function gsAttOpen_(date,occ,title){
   if(!gsIsAll_()){ toast('沒有權限'); return; }
-  S._gsA=gsAttNewState_(date,occ,title);
+  S._gsA=gsAttNewState_(date,occ,title); S._gsAttBack=(S.screen==='gospelFeed')?'gospelFeed':'gospel';
   nav('gospelAtt');
 }
 function scGospelAtt(){ var _g=S._navGen;
-  bar('聚會點名', "nav('gospel')");
+  bar('聚會點名', 'gsAttBack_()');
   if(!gsIsAll_()){ setBody('<div class="note">沒有權限。</div>'); return; }
   if(!S._gsA) S._gsA=gsAttNewState_();
   gsAttFrame_();
@@ -5207,106 +5430,154 @@ function scGospelAtt(){ var _g=S._navGen;
   else runSilent('listGospelSeekers', S.token, {}).then(function(r){ if(!stillHere_(_g)) return;
     if(r&&r.ok){ S._gsLists=S._gsLists||{}; S._gsLists.all=r.data||{ rows:[], counts:{} }; S._gsList=S._gsLists.all; gsAttPaintList_(); }
     else { var b=el('gsa_list'); if(b) b.innerHTML='<div class="note">'+gsH_((r&&r.error)||'讀取失敗')+'</div>'; }
-  }).catch(function(e){ var b=el('gsa_list'); if(b) b.innerHTML='<div class="note">'+gsH_(e.message)+'</div>'; });
-  gsAttLoad_(_g);
+  }).catch(function(e){ if(!stillHere_(_g)) return; var b=el('gsa_list'); if(b) b.innerHTML='<div class="note">'+gsH_(e.message)+'</div>'; });
+  if(!S._gsA.loaded) gsAttLoad_(_g);   // v1.19.0：點名途中新增慕道者再回來→保留已勾的，不重讀
 }
+function gsAttDayText_(A){ return gsMdW_(A.date)+gsOccName_(A.occ,A.title); }
 function gsAttFrame_(){
-  var A=S._gsA, t=todayIso_(), last=gsLastSat_(), sats=[0,1,2].map(function(i){ var d=new Date(last+'T00:00:00'); d.setDate(d.getDate()-7*i); return gsIso_(d); });
-  var h='<h2 class="screen">聚會點名</h2><p class="sub">勾選這次有來的慕道朋友，按「儲存」</p>'
-    +'<div class="field" style="margin-top:0"><label>聚會日期</label><div class="picker-field cdate"><span class="pf-disp" id="gsa_date_disp">'+gsH_(formatDateDisplay(A.date))+'</span>'
-    +'<input id="gsa_date" type="date" max="'+t+'" value="'+gsH_(A.date)+'" onchange="gsAttDate_(this)"></div>'
-    +'<div class="filters" style="margin:8px 0 0">'+sats.map(function(d,i){ return '<button type="button" class="chip'+(A.date===d?' on':'')+'" style="font-size:16px" onclick="gsAttSet_(\'date\',\''+d+'\')">'+(i===0?'最近安息日':(i===1?'上個安息日':'再上個'))+' '+gsMd_(d)+'</button>'; }).join('')+'</div></div>'
-    +'<div class="field"><label>場合</label><div class="filters" style="margin:0">'+GS_OCC_.map(function(o){ return '<button type="button" class="chip'+(A.occ===o?' on':'')+'" style="font-size:17px;min-height:46px;padding:8px 16px" onclick="gsAttSet_(\'occ\',\''+o+'\')">'+o+'</button>'; }).join('')+'</div></div>'
-    +(A.occ==='其他活動'?'<div class="field"><label>活動名稱</label><input id="gsa_title" type="text" maxlength="30" style="width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px" placeholder="例如：靈恩會、聖誕晚會" value="'+gsH_(A.title)+'" onchange="gsAttSet_(\'title\',this.value.trim())"></div>':'')
-    +'<div id="gsa_note"></div>'
-    +'<div class="searchbar" style="margin-top:12px"><input id="gsa_q" type="search" placeholder="搜尋姓名" value="'+gsH_(A.kw)+'" oninput="gsAttKw_(this.value)"></div>'
-    +'<div id="gsa_list"><div class="cempty">載入中…</div></div><div class="gs-savebar" id="gsa_save"></div>';
-  setBody(h);
-  gsAttPaintSave_();
+  var A=S._gsA;
+  setBody('<button type="button" class="gs-day" onclick="gsAttDay_()"><b>'+gsH_(gsAttDayText_(A))+'</b><span>更改</span></button><div id="gsa_note">'+gsAttNoteHtml_()+'</div>'
+    +'<div class="gs-stick">'+gsFindHtml_('gsa_q','輸入姓或名字找人',A.kw,'gsAttKw_','gsAttKwClear_')+'<div class="gs-two" id="gsa_by"></div></div>'
+    +'<div id="gsa_list"><div class="cempty">載入中…</div></div><div class="gs-attbar" id="gsa_save"></div>');
+  gsAttPaintBy_(); gsAttPaintSave_();
 }
+function gsAttNoteHtml_(){ return S._gsA&&S._gsA.editing?'<div class="note">這場聚會已經點過名，下面是目前的結果，可以直接增減。</div>':''; }
+function gsAttPaintBy_(){ var b=el('gsa_by'); if(b) b.innerHTML=[['name','依姓氏筆畫'],['lead','依小組長']].map(function(x){ return '<button type="button" class="'+(S._gsA.by===x[0]?'on':'')+'" onclick="gsAttBy_(\''+x[0]+'\')">'+x[1]+'</button>'; }).join(''); }
+function gsAttBy_(k){ S._gsA.by=k; gsAttPaintBy_(); gsAttPaintList_(); }
+/* 哪一次聚會：在選單裡選好、按「確定」才套用，只讀一次 */
+function gsAttDay_(){ var A=S._gsA; if(!A||A.busy) return; S._gsAD={ date:A.date, occ:A.occ, title:A.title }; gsAttDayPaint_(); }
+function gsAttDayPaint_(){
+  var D=S._gsAD, last=gsLastSat_(), sats=[0,1,2].map(function(i){ var d=new Date(last+'T00:00:00'); d.setDate(d.getDate()-7*i); return gsIso_(d); }), other=sats.indexOf(D.date)<0;
+  gsSheet_('哪一次聚會？','<div class="gs-mn">'+sats.map(function(d,i){ return '<button type="button" class="'+(D.date===d?'on':'')+'" onclick="gsAttDaySet_(\'date\',\''+d+'\')"><span><b>'+gsH_(gsMdW_(d))+'</b></span><em>'+['最近的安息日','上個安息日','再上個安息日'][i]+'</em></button>'; }).join('')+'</div>'
+    +'<div class="field" style="margin:10px 0 0"><label>其他日期</label><div class="picker-field cdate"><span class="pf-disp'+(other?'':' empty')+'">'+(other?gsH_(formatDateDisplay(D.date)):'選日期')+'</span><input id="gsa_date" type="date" max="'+todayIso_()+'" value="'+(other?gsH_(D.date):'')+'" onchange="gsAttDate_(this)"></div></div>'
+    +'<div class="gs-sec">場合</div><div class="gs-mn">'+GS_OCC_.map(function(o){ return '<button type="button" class="'+(D.occ===o?'on':'')+'" onclick="gsAttDaySet_(\'occ\',\''+o+'\')"><b>'+o+'</b></button>'; }).join('')+'</div>'
+    +(D.occ==='其他活動'?'<div class="field" style="margin:10px 0 0"><label>活動名稱</label><input id="gsa_title" type="text" maxlength="30" placeholder="例如：靈恩會、聖誕晚會" value="'+gsH_(D.title)+'" oninput="S._gsAD.title=this.value"></div>':'')
+    +'<button type="button" class="btn primary block" style="margin-top:14px" onclick="gsAttDayOk_()">確定</button>');
+}
+function gsAttDaySet_(k,v){ if(!S._gsAD) return; S._gsAD[k]=v; gsAttDayPaint_(); }
 function gsAttDate_(inp){
   var v=inp.value; if(!v) return;
-  if(v>todayIso_()){ toast('日期不能晚於今天'); inp.value=S._gsA.date; return; }
-  gsAttSet_('date', v);
+  if(v>todayIso_()){ toast('日期不能晚於今天'); inp.value=''; return; }
+  gsAttDaySet_('date', v);
 }
-function gsAttSet_(k,v){
-  var A=S._gsA; A[k]=v; A.confirmEmpty=false; A.loaded=false; A.checked={}; A.editing=false;
+function gsAttDayOk_(){
+  var D=S._gsAD, A=S._gsA; if(!D||!A) return;
+  D.title=D.occ==='其他活動'?String(D.title||'').trim():'';
+  if(D.occ==='其他活動' && !D.title){ toast('請填活動名稱'); var e=el('gsa_title'); if(e&&e.focus) e.focus(); return; }
+  gsSheetClose_(); S._gsAD=null;
+  if(D.date===A.date && D.occ===A.occ && D.title===A.title) return;
+  // 還沒存過的新點名：先勾人才改日期→勾的保留；若原本是在改舊的點名→換場就重新開始
+  if(A.editing) A.checked={};
+  A.date=D.date; A.occ=D.occ; A.title=D.title; A.base=[]; A.confirmEmpty=false; A.loaded=false; A.editing=false;
   gsAttFrame_(); if(gsCache_('all')) gsAttPaintList_();
   gsAttLoad_(S._navGen);
 }
 function gsAttLoad_(gen){
   var A=S._gsA, key=A.date+'|'+A.occ+'|'+A.title;
-  if(A.occ==='其他活動' && !A.title){ A.loaded=true; gsAttPaintSave_(); return; }
+  var same=function(){ return stillHere_(gen) && S._gsA && (S._gsA.date+'|'+S._gsA.occ+'|'+S._gsA.title)===key; };
   runSilent('getGospelSession', S.token, A.date, A.occ, A.title).then(function(r){
-    if(!stillHere_(gen)||!S._gsA||(S._gsA.date+'|'+S._gsA.occ+'|'+S._gsA.title)!==key) return;
+    if(!same()) return;
     var a=S._gsA;
-    if(r&&r.ok&&r.data&&r.data.exists){ a.checked={}; (r.data.ids||[]).forEach(function(id){ a.checked[id]=true; }); a.editing=true; }
+    if(!r||!r.ok) toast((r&&r.error)||'讀取上次點名失敗');
+    else if(r.data&&r.data.exists){ a.base=(r.data.ids||[]).slice(); a.base.forEach(function(id){ a.checked[id]=true; }); a.editing=true; }
     a.loaded=true;
-    var n=el('gsa_note'); if(n) n.innerHTML=a.editing?'<div class="note">這一天這個場合已經點過名，下面是上次儲存的結果，可以直接修改。</div>':'';
+    var n=el('gsa_note'); if(n) n.innerHTML=gsAttNoteHtml_();
     gsAttPaintList_(); gsAttPaintSave_();
-  }).catch(function(e){ if(!stillHere_(gen)) return; S._gsA.loaded=true; toast('讀取上次點名失敗：'+e.message); gsAttPaintSave_(); });
+  }).catch(function(e){ if(!same()) return; S._gsA.loaded=true; toast('讀取上次點名失敗：'+e.message); gsAttPaintSave_(); });
 }
-function gsAttKw_(v){ if(_imeComposing_) return; S._gsA.kw=String(v||''); gsAttPaintList_(); }
-function gsAttToggle_(id){ var A=S._gsA; if(A.busy) return; A.checked[id]=!A.checked[id]; A.confirmEmpty=false; gsAttPaintList_(); gsAttPaintSave_(); }
-function gsAttRowHtml_(x){
-  var on=!!S._gsA.checked[x['慕道者ID']], att=x.att||{};
-  var meta=gsIsStray_(x)?'迷羊區':((x['負責小組長姓名']||'未指派')+(att.m?('・近 8 週來 '+att.y+'/'+att.m+' 週'):''));
-  if(x['狀態']==='已受洗') meta='已受洗';
-  return '<div class="gs-ritem'+(on?' on':'')+'" onclick="gsAttToggle_(\''+gsId_(x['慕道者ID'])+'\')"><div class="gs-box">'+(on?'✓':'')+'</div>'
-    +'<div style="flex:1;min-width:0"><div class="gs-rname">'+gsH_(x['姓名'])+'</div><div class="gs-rmeta">'+gsH_(meta)+'</div></div>'+gsClsBadge_(x['分類'])+'</div>';
-}
+function gsAttKw_(v){ gsFindX_('gsa_q', v); if(_imeComposing_) return; S._gsA.kw=String(v||''); gsAttPaintList_(); }
+function gsAttKwClear_(){ S._gsA.kw=''; var i=el('gsa_q'); if(i){ i.value=''; if(i.focus) i.focus(); } gsFindX_('gsa_q',''); gsAttPaintList_(); }
+function gsAttToggle_(id){ var A=S._gsA; if(!A||A.busy) return; A.checked[id]=!A.checked[id]; A.confirmEmpty=false;
+  if(String(A.kw||'').trim()){   // 搜尋中勾人→自動清空，接著找下一位
+    var nm=''; ((gsCache_('all')||{}).rows||[]).forEach(function(x){ if(gsId_(x['慕道者ID'])===id) nm=x['姓名']; });
+    toast((A.checked[id]?'已勾 ':'取消 ')+nm); gsAttKwClear_();
+  } else gsAttPaintList_();
+  gsAttPaintSave_(); }
+function gsAttNew_(){ var k=String(S._gsA.kw||'').trim(); S._gsA.kw=''; gsNew_(k, 'gospelAtt'); }
+// 點名途中新增／找到同名 → 回點名頁並打勾（已勾的都保留）
+function gsAttCheckBack_(id, msg){ if(!S._gsA) S._gsA=gsAttNewState_(); S._gsA.checked[id]=true; S._gsA.kw=''; toast(msg); nav('gospelAtt'); }
+function gsAttIsAct_(x){ return x['狀態']==='慕道中' && !gsIsAway_(x); }
 function gsAttPaintList_(){
-  var b=el('gsa_list'); if(!b) return;
-  var rows=((gsCache_('all')||{}).rows)||[], k=String(S._gsA.kw||'').trim();
-  var f=function(x){ return !k || String(x['姓名']).indexOf(k)>=0; };
-  var act=rows.filter(function(x){ return x['狀態']==='慕道中' && !gsIsStray_(x) && f(x); });
-  var oth=rows.filter(function(x){ return !(x['狀態']==='慕道中' && !gsIsStray_(x)) && f(x); });
-  var cmp=function(a,c){ return String(a['姓名']).localeCompare(String(c['姓名']),'zh-Hant'); };
-  act.sort(cmp); oth.sort(cmp);
-  var h=act.map(gsAttRowHtml_).join('')||'<div class="gs-hint">找不到符合的人。</div>';
-  if(oth.length) h+='<button type="button" class="btn ghost block" style="margin:6px 0 12px;min-height:46px;font-size:16px" onclick="S._gsA.showOther=!S._gsA.showOther;gsAttPaintList_()">'+(S._gsA.showOther?'收起':'顯示')+'已受洗、迷羊區的人（'+oth.length+'）</button>'+(S._gsA.showOther?oth.map(gsAttRowHtml_).join(''):'');
+  var b=el('gsa_list'); if(!b || !gsCache_('all')) return;
+  var A=S._gsA, rows=gsCache_('all').rows||[], k=String(A.kw||'').trim();
+  var cmp=function(a,c){ return gsStroke_(a['姓名'],c['姓名']); }, same={};
+  rows.forEach(function(x){ var n=String(x['姓名']||''); same[n]=(same[n]||0)+1; });
+  var grid=function(list){ return '<div class="gs-ng">'+list.slice().sort(cmp).map(function(x){
+    var sub=!gsAttIsAct_(x)?(gsIsAway_(x)?gsClsText_(x['分類']):x['狀態']):(same[String(x['姓名']||'')]>1?(x['負責小組長姓名']||'未指派'):'');   // 同名→標出小組長
+    return gsNameBtnHtml_(x,'gsAttToggle_',!!A.checked[x['慕道者ID']],sub); }).join('')+'</div>'; };
+  if(k){
+    var f=gsByName_(rows, k);
+    b.innerHTML=f.length?(grid(f)+'<div class="gs-hint">點名字就勾好，搜尋會自動清空，可以接著找下一位。</div>')
+      :('<div class="empty" style="padding:18px 4px">名單裡沒有「'+gsH_(k)+'」</div>'+gsNearHtml_(rows, k, 'gsAttToggle_')+'<button type="button" class="btn primary block" onclick="gsAttNew_()">＋ 新增「'+gsH_(k)+'」並勾選</button>');
+    return;
+  }
+  var act=rows.filter(gsAttIsAct_), oth=rows.filter(function(x){ return !gsAttIsAct_(x); }), h='';
+  var sec=function(t, list){ return list.length?('<div class="gs-sec">'+gsH_(t)+'（'+list.length+' 位）</div>'+grid(list)):''; };
+  if(A.by==='lead'){
+    var me=gsMeId_(), ls=gsLeaderList_(rows).sort(function(a,c){ return (c.id===me)-(a.id===me) || gsStroke_(a.name,c.name); });
+    ls.forEach(function(u){ h+=sec(u.name+'的小羊', act.filter(function(x){ return String(x['負責小組長ID']||'')===u.id; })); });
+    h+=sec('還沒指派的小羊', act.filter(function(x){ return !String(x['負責小組長ID']||''); }));
+  } else {
+    var often=act.filter(function(x){ return ((x.att&&x.att.y)||0)>=2; }), rest=act.filter(function(x){ return ((x.att&&x.att.y)||0)<2; });
+    h=sec('最近常來', often)+sec(often.length?'其他人':'全部', rest);
+  }
+  if(!act.length) h='<div class="gs-hint">目前沒有慕道中的朋友。</div>';
+  var othOn=oth.filter(function(x){ return A.checked[x['慕道者ID']]; });
+  if(oth.length) h+='<button type="button" class="gs-plain" onclick="S._gsA.showOther=!S._gsA.showOther;gsAttPaintList_()">'+(A.showOther?'收起':'顯示')+'已受洗、迷羊區、移出區的人（'+oth.length+'）</button>'+(A.showOther?grid(oth):(othOn.length?grid(othOn):''));
   b.innerHTML=h;
 }
-function gsAttCount_(){ var c=S._gsA.checked; return Object.keys(c).filter(function(k){ return c[k]; }).length; }
+function gsAttIds_(){ var c=(S._gsA||{}).checked||{}; return Object.keys(c).filter(function(k){ return c[k]; }); }
+function gsAttCount_(){ return gsAttIds_().length; }
+function gsAttDirty_(){ var A=S._gsA; return !!A && gsAttIds_().sort().join(',')!==(A.base||[]).slice().sort().join(','); }
 function gsAttPaintSave_(){
   var b=el('gsa_save'); if(!b) return;
   var A=S._gsA, n=gsAttCount_();
-  var label=!A.loaded?'讀取中…':(A.busy?'儲存中…':(A.confirmEmpty?'確定沒人來，儲存':(A.editing?'儲存修改':'儲存')));
-  b.innerHTML='<div class="cnt">已勾 '+n+' 位<small>'+gsH_(gsMd_(A.date)+' '+(A.occ==='其他活動'?(A.title||'（請填活動名稱）'):A.occ))+'</small></div>'
+  var label=!A.loaded?'讀取中…':(A.busy?'儲存中…':(A.confirmEmpty?'確定沒人來':(A.editing?'儲存修改':'儲存')));
+  b.innerHTML='<button type="button" class="btn ghost" onclick="gsAttSeen_()">已勾 '+n+' 位 ▴</button>'
     +'<button type="button" class="btn '+(A.confirmEmpty?'warnbtn':'primary')+'" '+((!A.loaded||A.busy)?'disabled':'')+' onclick="gsAttSave_()">'+label+'</button>';
+}
+function gsAttSeen_(){
+  var A=S._gsA, on=(((gsCache_('all')||{}).rows)||[]).filter(function(x){ return A.checked[x['慕道者ID']]; }).sort(function(a,c){ return gsStroke_(a['姓名'],c['姓名']); });
+  gsSheet_('已勾 '+on.length+' 位', on.length?('<p class="gs-cap">勾錯了，點名字就可以拿掉。</p><div class="gs-ng">'+on.map(function(x){ return gsNameBtnHtml_(x,'gsAttUncheck_',undefined,'✕ 拿掉'); }).join('')+'</div>'):'<p class="gs-cap">還沒有勾任何人。</p>');
+}
+function gsAttUncheck_(id){ if(!S._gsA||S._gsA.busy) return; S._gsA.checked[id]=false; gsAttPaintList_(); gsAttPaintSave_(); gsAttSeen_(); }
+function gsAttBack_(){
+  var A=S._gsA, to=S._gsAttBack||'gospel';
+  if(A && A.busy) return;
+  if(!gsAttDirty_()){ S._gsA=null; nav(to); return; }
+  gsConfirm_({ title:'點名還沒儲存', msg:'現在離開，剛剛勾的不會記下來。', yes:'繼續點名', no:'不儲存，離開' }, function(){});
+  var no=document.getElementById('gs_cf_no'); if(no) no.onclick=function(){ gsConfirmClose_(false); S._gsA=null; nav(to); };
 }
 function gsAttSave_(){
   var A=S._gsA; if(!A||A.busy||!A.loaded) return;
-  if(A.occ==='其他活動' && !A.title){ toast('請先填「活動名稱」'); var e=el('gsa_title'); if(e) e.focus(); return; }
   if(A.date>todayIso_()){ toast('日期不能晚於今天'); return; }
-  var ids=Object.keys(A.checked).filter(function(k){ return A.checked[k]; });
+  var ids=gsAttIds_();
   if(!ids.length && !A.confirmEmpty){ A.confirmEmpty=true; gsAttPaintSave_(); toast('你沒有勾任何人。如果這次真的沒有慕道朋友來，請再按一次。'); return; }
   A.busy=true; gsAttPaintSave_();
-  var rows=((gsCache_('all')||{}).rows)||[], nameOf={}; rows.forEach(function(x){ nameOf[x['慕道者ID']]=x['姓名']; });
-  var date=A.date, occ=A.occ, title=A.title, gen=S._navGen;
-  run('saveGospelAttendance', S.token, { 日期:date, 場合:occ, 活動名稱:title, 慕道者IDs:ids }, _uuid_()).then(function(r){
-    if(S._gsA) S._gsA.busy=false;
+  var rows=((gsCache_('all')||{}).rows)||[], nameOf={}, zoneOf={}; rows.forEach(function(x){ nameOf[x['慕道者ID']]=x['姓名']; if(gsIsAway_(x)) zoneOf[x['慕道者ID']]=gsClsText_(x['分類']); });
+  var gen=S._navGen;
+  run('saveGospelAttendance', S.token, { 日期:A.date, 場合:A.occ, 活動名稱:A.title, 慕道者IDs:ids, 原本IDs:A.base||[] }, _uuid_()).then(function(r){
+    A.busy=false;
     if(!r||!r.ok){ toast((r&&r.error)||'儲存失敗'); if(stillHere_(gen)) gsAttPaintSave_(); return; }
     gsInvalidate_();
-    var nm=ids.map(function(id){ return nameOf[id]||''; }).filter(String);
-    var strays=((r.data&&r.data.strayIds)||[]).slice();
-    S._gsTab='feed'; S._gsDays=Math.max(S._gsDays||30,30); S._gsFlash=true; S._gsFeedMore=false; S._gsA=null;
-    nav('gospel');
-    toast('已記錄 '+gsMd_(date)+' '+gsOccName_(occ,title)+'：'+(nm.length?(nm.join('、')+'（共 '+nm.length+' 位）'):'沒有人來'));
-    if(strays.length) gsStrayBackAsk_(strays, nameOf);
-  }).catch(function(e){ if(S._gsA) S._gsA.busy=false; toast(e.message); if(stillHere_(gen)) gsAttPaintSave_(); });
+    var d=r.data||{}, n=d['人數']===undefined?ids.length:d['人數'], strays=(d.strayIds||[]).slice();
+    toast('已記錄 '+gsAttDayText_(A)+'，'+(n?('共 '+n+' 位'):'沒有人來')+(d['合併']?'（已和其他人點的合在一起）':''));
+    if(!stillHere_(gen)) return;
+    S._gsA=null; nav('gospel');
+    if(strays.length) gsStrayBackAsk_(strays, nameOf, zoneOf);
+  }).catch(function(e){ A.busy=false; toast(e.message); if(stillHere_(gen)) gsAttPaintSave_(); });
 }
 // 點名勾到迷羊區的人：逐位問「要不要移回追蹤」
-function gsStrayBackAsk_(ids, nameOf){
+function gsStrayBackAsk_(ids, nameOf, zoneOf){
   if(!ids.length) return;
   var id=ids.shift(), nm=nameOf[id]||'這位朋友';
-  gsConfirm_({ title:nm+' 回來聚會了', msg:'他目前在迷羊區。要移回追蹤嗎？移回後會再出現在「需要關心」和點名名單。', yes:'移回追蹤', no:'先不要' }, function(){
+  gsConfirm_({ title:nm+' 回來聚會了', msg:'他目前在'+((zoneOf||{})[id]||'迷羊區')+'。要移回追蹤嗎？移回後會再出現在「需要關心」和點名名單。', yes:'移回追蹤', no:'先不要' }, function(){
     runSilent('restoreGospelStray', S.token, id).then(function(r){
       if(r&&r.ok){ gsInvalidate_(); toast(nm+' 已移回追蹤'); if(S.screen==='gospel') gsListFetch_(S._navGen,false); } else toast((r&&r.error)||'設定失敗');
-      if(ids.length) gsStrayBackAsk_(ids, nameOf);
+      if(ids.length) gsStrayBackAsk_(ids, nameOf, zoneOf);
     }).catch(function(e){ toast(e.message); });
   });
-  var no=el('gs_cf_no'); if(no && ids.length){ var old=no.onclick; no.onclick=function(){ gsConfirmClose_(false); gsStrayBackAsk_(ids, nameOf); }; }
+  var no=el('gs_cf_no'); if(no && ids.length){ var old=no.onclick; no.onclick=function(){ gsConfirmClose_(false); gsStrayBackAsk_(ids, nameOf, zoneOf); }; }
 }
 
 /* ---------- 詳情：戳記／受聖靈／迷羊 ---------- */
@@ -5370,7 +5641,7 @@ function gsHsSave_(){
     var s=gsSeeker_(); s['受聖靈']=yes?'是':''; s['受聖靈日期']=date; gsDetailPaint_();
   }).catch(function(e){ if(b) b.disabled=false; toast(e.message); });
 }
-function gsStrayOpen_(){ S._gsStrayForm={ reason:String(gsSeeker_()['迷羊原因']||'') }; gsDetailPaint_(); }
+function gsStrayOpen_(){ S._gsMovedForm=null; S._gsStrayForm={ reason:String(gsSeeker_()['迷羊原因']||'') }; gsDetailPaint_(); }
 function gsStrayPick_(r){ if(S._gsStrayForm){ S._gsStrayForm.reason=r; gsDetailPaint_(); } }
 function gsStrayConfirm_(){
   var f=S._gsStrayForm; if(!f||!f.reason){ toast('請先選一個原因'); return; }
@@ -5404,6 +5675,33 @@ function gsStrayFormHtml_(){
     +GS_STRAY_REASONS_.map(function(r){ return '<div class="gs-rad'+(f.reason===r?' on':'')+'" onclick="gsStrayPick_(\''+r+'\')"><span class="rb"></span>'+r+'</div>'; }).join('')
     +'<div style="display:flex;gap:10px;margin-top:6px"><button type="button" class="btn ghost" style="flex:1" onclick="S._gsStrayForm=null;gsDetailPaint_()">取消</button><button type="button" class="btn primary" style="flex:1" id="gsst_save" onclick="gsStrayConfirm_()">確定移入</button></div>'
     +'<div class="gs-hint">移入後不會被提醒、不在點名名單；原本的分類會記起來，移回追蹤時自動還原。</div></div>';
+}
+
+/* ---------- v1.19.0 移出區（改到本會其他教會聚會） ---------- */
+function gsMovedOpen_(){ S._gsStrayForm=null; S._gsMovedForm={ church:String(gsSeeker_()['移出教會']||'') }; gsDetailPaint_(); var i=el('gsmv_church'); if(i){ if(i.scrollIntoView) i.scrollIntoView({ block:'center' }); if(i.focus) i.focus(); } }
+function gsMovedConfirm_(){
+  var f=S._gsMovedForm; if(!f) return;
+  var c=String(f.church||'').trim(); if(!c){ toast('請填去了哪一間教會'); var i=el('gsmv_church'); if(i&&i.focus) i.focus(); return; }
+  var id=S._gsId, gen=S._navGen, b=el('gsmv_save'); if(b) b.disabled=true;
+  run('setGospelMoved', S.token, id, c).then(function(r){
+    if(b) b.disabled=false;
+    if(!r||!r.ok){ toast((r&&r.error)||'設定失敗'); return; }
+    gsInvalidate_(); S._gsMovedForm=null; toast('已放到移出區，資料都保留；不會再提醒追蹤。');
+    if(stillHere_(gen)&&S._gsId===id) gsDetailFetch_(gen);
+  }).catch(function(e){ if(b) b.disabled=false; toast(e.message); });
+}
+function gsMovedBannerHtml_(s,p){
+  var d=String(s['移出日期']||'').slice(0,10), back=GS_CLASSES_.indexOf(s['原分類'])>=0?('（還原為 '+s['原分類']+'）'):'';
+  return '<div class="banner gray"><b>移出區</b>：到 '+gsH_(s['移出教會']||'其他教會')+' 聚會'+(d?('（'+gsMd_(d)+' 移出）'):'')
+    +'<br><span style="font-size:15px">資料都保留，不再提醒追蹤，也不在點名名單。</span>'
+    +(p.canStray?('<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn ghost" style="min-height:46px;font-size:16px" onclick="gsStrayRestore_()">移回追蹤'+back+'</button>'
+      +'<button type="button" class="btn ghost" style="min-height:46px;font-size:16px" onclick="gsMovedOpen_()">修改教會</button></div>'):'')+'</div>';
+}
+function gsMovedFormHtml_(){
+  var f=S._gsMovedForm; if(!f) return '';
+  return '<div style="margin-top:14px;border-top:1.5px dashed var(--line);padding-top:14px"><div class="field" style="margin-bottom:12px"><label>改到哪一間教會聚會？（必填）</label><input id="gsmv_church" type="text" maxlength="30" placeholder="例：台中教會" value="'+gsH_(f.church)+'" oninput="if(S._gsMovedForm) S._gsMovedForm.church=this.value"></div>'
+    +'<div style="display:flex;gap:10px"><button type="button" class="btn ghost" style="flex:1" onclick="S._gsMovedForm=null;gsDetailPaint_()">取消</button><button type="button" class="btn primary" style="flex:1" id="gsmv_save" onclick="gsMovedConfirm_()">'+(gsIsMoved_(gsSeeker_())?'儲存':'確定移出')+'</button></div>'
+    +'<div class="gs-hint">日期會自動記今天。移出後不會被提醒、不在點名名單；原本的分類會記起來，移回追蹤時自動還原。</div></div>';
 }
 
 </script>

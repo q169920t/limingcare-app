@@ -552,7 +552,7 @@
  *   #3 樂觀 UI：核准/駁回（S._apList 移除即時、徽章±，失敗還原；駁回改 App 內建 promptModal_ 取代原生 prompt）、
  *      行程取消/完成（ITIN_ALL 移桶即時、失敗還原）。建立類（關懷紀錄/新行程/送審）維持真實等待，不樂觀。
  *   搭配 Code v1.12.25（bootstrapHome 加 regions/dirTabsRaw）；#1/#2/#3 純前端、後端不需動。 */
-var FRONT_VERSION = 'v1.21.0';   /* v1.21.0：福音組成員寫關懷紀錄時只勾慕道者→帶著已打的內容轉去寫福音紀錄（gsDivert_）。 */ /* v1.20.0：福音組精簡說明、加大字體、操作失敗改跳出訊息說明原因（gsFail_）。 */ /* v1.19.0：福音組改版——首頁只留 搜尋／聚會點名・新增慕道者・最近動態／「○○○的小羊」名單，其餘收進「更多」；點名改三欄姓名（最近常來在前、姓氏筆畫排序、可依小組長）＋多人點名不互蓋；福音組整區藍色、＋鈕在福音組內只寫福音紀錄；首頁＋一次搜尋兩邊；建戶前比對福音組同名；新增「移出區」｜v1.18.0：福音組——①首頁改三分頁〔需要關心（紅色數字：超過 30 天沒聯絡或連續 3 週沒來聚會）／最近動態（7／14／30 天，聚會點名、追蹤紀錄、分類狀態負責人變更；隱私紀錄只顯示「隱私紀錄」）／全部名單〕，小組長預設進需要關心②新增「聚會點名」頁（選日期、場合、勾選、同場可修改；勾到迷羊區的人問要不要移回追蹤）③詳情加「來聚會戳記」近 8 週、「受聖靈」紀錄、分類新增「迷羊區」（原因：長期失聯／無意願／轉往其他教派，可移回追蹤）④狀態移除「暫停」⑤統計加連續 3 週沒來、受聖靈、迷羊區、各場出席。配後端 v1.18.0 ｜ v1.17.1：代禱新增／編輯——顯示名稱＋稱謂＋（事由）合計上限 15 字元（含括號），表單即時顯示「N / 15 字」、超過變紅並擋送出（prLabelLen_／prCount_）；配後端 v1.17.1 ｜ v1.17.0：前後端分離第二階段——同一份畫面兩用：GAS 舊網址照舊用 google.script.run；GitHub Pages 新網址改 fetch 後端資料 API（apiCall_；路徑含 /test/ 接測試部署、否則正式部署），run／runSilent 改走 inGas_ 分流，逾時／慢速／登入逾時處理不變；新網址啟動改讀網址列 ?setup／?reset 並清除參數；head 加 manifest／主畫面圖示（名稱「黎明關懷」）。配後端 v1.17.0 ｜ v1.16.0：福音組追蹤紀錄可修改／補照片／刪除、隱私上鎖、角色加教牧股／宣道股。配後端 v1.16.0 ｜ v1.15.7：電腦版日期欄可打字／點月曆／按今天 ｜ v1.15.6：防重複送出——同內容傳送中忽略再按、按鈕鎖定；DUP 回覆提示並導向既有資料 ｜ v1.15.5：顯示漏洞全面修正——esc 改完整跳脫（& < > " '）、新增 jsq_（onclick 字串參數）、原本直接插入的使用者文字補跳脫（首頁／找信徒／信徒詳情／行程／紀錄／待核准／使用者／稽核／通訊錄等）；退回原因保留換行。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.4：v1.15.4：多行文字顯示修正——紀錄詳情（內容摘要／代禱／補註）、追蹤詳情（追蹤內容／處理歷程）保留換行（.ml-pre）；上述欄位與追蹤清單摘要、處理內容回填框改用 dirEsc_ 原樣顯示（修文字被當 HTML 執行）。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.3：寫紀錄防誤觸——①⊕寫紀錄／戶詳情寫紀錄／福音組新增追蹤紀錄三畫面，游標在輸入框時底部列整排收起（fg-typing）②表單有填內容時按底部任何一顆先跳自製確認框（大鈕「繼續寫紀錄」／小字「放棄內容，離開」；FORM_GUARD_／fgMark_／tabGo_／fgAsk_）③已在 ⊕寫紀錄頁再按＋不重開。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.2：福音組分類改四類——A 受洗猶豫／B 探索型／C 好奇型／D 接觸型（說明文字照使用者定義）；詳情分類選擇器改 4 顆兩欄（窄於 340px 自動單欄）；名單第二排頁籤加〔D類〕（全部/A/B/C/D/未分類 共 6 顆，改為自動換行不需橫向捲動）；D 徽章新色紫（#ECE3F5／#5B2D82）；統計 byClass 與 byLeader 加 D；卡片依後端 noContact 顯示「尚無聯絡紀錄（建檔 N 天）」（逾期時以 warn 標籤顯示、不重複）。配後端 v1.15.2（counts／byClass／byLeader 多 D、列多 noContact）。承 v1.15.1：福音組介面調整——①首頁「福音組／我介紹的慕道者」磁貼置頂（放在所有延遲載入的橫幅與卡片之前；權限未回來前以 localStorage 記住的上次身分先畫出同高磁貼，避免晚出現推動版面）②名單頁籤改兩排可同時選（AND）：第一排小組長（全部／各小組長與組長依姓名／未指派，可橫向捲動、顯示人數；福音組角色＝小組長者預設選自己，其餘預設全部；introducer 不顯示）、第二排分類（全部／A／B／C／未分類，人數依第一排選擇計算）；移除「逾期」「我負責的」chips（逾期仍以卡片 warn 色標示、排序不變）③新增追蹤紀錄「加入照片」圖示與文字在虛線框內水平垂直置中④長輩友善字級：時間軸日期 17px 粗體、內容 17px／行高 1.7、方式與記錄者 15px、每筆間距加大；新增表單標籤 17px、內容 18px、方式 chips 17px、placeholder 加深（輸入框皆 ≥16px，iOS 不自動放大）。純前端，後端無異動。承 v1.15.0：福音組模組（前端）——依《福音組模組_介面契約_v1_0》§4：①登入後靜默 getGospelAccess 存 S.gospel，「我的」與首頁依 level 顯示磁貼「福音組」（all）／「我介紹的慕道者」（introducer），none 不顯示；系統管理員「系統維護」加「福音組成員」磁貼（只設角色、看不到慕道者）②新畫面 scGospel（名單＋chips 全部/A/B/C/未分類/逾期/我負責的＋搜尋，_imeComposing_ 守衛；逾期卡 warn「N 天未聯絡」）、scGospelDetail（基本資料、A/B/C 選擇器附說明〔限 perms.canClassify〕、指派負責小組長〔listGospelTeam 下拉〕、介紹人帳號〔listGospelCandidates 搜尋〕、狀態〔已受洗兩段式確認〕、紀錄時間軸〔空日期顯示「日期不詳」排最後〕、照片縮圖點開全螢幕 getGospelPhoto 延遲載入）、scGospelEdit、scGospelNote（聯絡日期必填最晚今天；照片 canvas 長邊 1280／JPEG 0.7、單張逾 600000 字元逐步降品質／尺寸、最多 3 張可移除；有照片→自製確認框「是否已取得本人同意？」按是才 addGospelNote(consent=true)）、scGospelTeam、scGospelSummary③svgIc 加 sprout／camera／chart④詳情基本資料加「關懷組名冊」（名冊戶名（名冊成員姓名）／未連結，只顯示文字）⑤新增慕道者儲存前 findGospelRosterMatches 查同名：同名慕道者→〔回去查看該筆〕〔仍要新增〕；同名名冊→每筆〔是這位，連結後新增〕（帶 連結信徒ID）＋〔不是，直接新增〕，會籍非空白／未信／慕道加註「此人已有會籍」；查詢失敗照常新增（gsDupNext_／gsDupLink_／gsSubmitSeeker_）。配後端 v1.15.0（M_gospel.gs）。承 v1.14.11：帳號設定——①登入頁新增「忘記密碼」（淡紅）與「申請帳號」（淡綠）同大小並排移到下方，移除「忘記 PIN 請聯絡組長」提示；忘記密碼頁（scForgotPin）輸入姓名＋手機→LINE 收重設連結，?reset=<token> 開啟 scResetPin 設新密碼並直接登入；未 LINE 驗證／停用／任期無效顯示說明框②「我的 → 設定」新增 LINE 驗證磁貼（紅「未驗證」／綠「已驗證」），未驗證者點選取得驗證碼深連結（requestLineRelink，只記 LINE、不改密碼），進「我的」時靜默以 getMyLineStatus 更新狀態；startSession 接 lineBound。配後端 v1.14.6。承 v1.14.10：近期訪問行程卡片改版——比照其他分頁 .card：第一行戶名粗體（.nm）、第二行灰字日期時間（.meta），移除綠底日期長條 .itin-date；狀態標籤＋▼展開保留；卡片間距同通訊錄（.list gap）；已取消整卡淡化（.is-cancel）；卡內含按鈕→整卡不縮放、改標頭按壓回饋。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.9：v1.14.9：新增訪問行程——①選戶改比照通訊錄信徒頁籤：區域＋信仰狀態 chips、戶卡片（最久沒關懷在前）、關鍵字可併用篩選，選戶後清單收合為「已選擇探訪的戶」卡＋改選（itinPickRender_／itinPickList_／itinFilterRows_／itinSortRows_／itinHhCard_／itinPickRow_／itinUnpick_）②訪問日期／時間預設空白、顯示「選訪問日期／選訪問時間」、皆必填，未選→紅框＋捲回（先日期後時間；itinNewDateChange_／itinNewDtCheck_／itinNeed_／itinNowMin_）③日期／時間欄固定同高 .itdt（新增與編輯行程皆套用，修 iOS 空白 time input 撐高）。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.8：v1.14.8：防重複建戶——⊕寫紀錄移除上方「＋新增慕道者／初信者」大鈕，改為搜尋後才在結果下方出現小字連結「＋ 建立新慕道者／初信者資料」（wProspectLink_／wGoProspect_，搜尋字帶入姓名欄）；建檔頁標題改「新增慕道者／初信者」、提醒「這裡是為慕道者／初信者建立一個新戶號」；送出前以 searchHouseholds 查同名，有則顯示同名警告（prospectDupScreen_：大鈕幫既有戶寫紀錄／小鈕仍要建立，查詢失敗照常建立）；saveProspect_ 拆出 prospectSubmit_。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.7：v1.14.7：①PIN 畫面長輩版（✓ 改為鍵盤下方整排大「登入／確認」鈕，未滿 6 碼灰色、滿 6 碼變綠閃動；返回改頂欄左上「‹ 返回」，已輸滿 6 碼按返回需兩段式；鍵與圓點放大、加「已輸入 N / 6」、⌫ 加「刪除」、新增「全部清除」；登入時顯示手機號碼；不自動登入）②寫關懷紀錄兩入口「關懷日期」預設空白、顯示「選關懷日期」、必填、最晚今天，未選→紅框＋捲回該欄（careDateField_/careDateChange_/careDateCheck_）③紀錄詳情補註欄高度加倍。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.6：v1.14.6：代禱名單「待檢視」徽章與排序改為僅「近期∧代禱中」才成立（新增 prIsStale_，與後端 countMyStalePrayers 同條件），長期項不顯示到期日；防殘留旗標。配後端 v1.14.5。承 v1.14.5：日期區間欄位改固定高度 48px（修 iOS 未選日期時欄位被空白 date input 撐高）；未選文字「不限」改「選填」。純前端，配後端 v1.14.4。承 v1.14.4：①日期區間元件 dateRangeHtml_（全體關懷紀錄／我的關懷紀錄／已完成行程三處共用）：「開始日期／結束日期」標籤、民國年顯示、未選顯示「不限」、說明「選一段日期查詢歷史紀錄」、清除日期鈕；防呆＝互設 min/max＋drChange_ 退回反向日期＋drValid_ 查詢前把關「結束日不能早於開始日」。②寫紀錄兩入口（⊕寫紀錄 wRenderForm_／戶詳情 scWriteLog）新增「本次關懷同工」選填文字欄（預設本人；來自訪問行程則預帶參與同工），送出帶 data.關懷同工，紀錄詳情顯示。③PIN 敏感操作鎖頭改等後端回覆才解鎖：pinDone 設 S._pinGate，run() 第一支呼叫成功→解鎖動畫播完才交回、BADPIN→搖晃、其他錯→收起；登入流程不變。配後端 v1.14.4（createVisitLog 寫 關懷同工、listPendingVisitLogs 加回 參與成員）。承 v1.14.3：代禱長期區塊也帶稱謂——prCard_ 稱謂改為不分區塊皆顯示（長期也帶）、事由維持近期才帶；配後端 _buildPrayerGroups_ 長期補帶稱謂，一併修正首頁完整名單／送出預覽抽屜／公開名單試算表「長期關懷代禱」分頁／投影簡報之長期漏帶稱謂。純前端＋後端協同，公開簽章／Schema 不變，配後端 v1.14.3。承 v1.14.2：代禱「教會事工」區塊改版——原「更新代禱名單」＋「儲存事工文字」兩按鈕合併為單顆主色「送出代禱事項」（1B：先 setMinistryText 自動存事工文字→開底部預覽抽屜→按「確認寫入名單」才 syncPrayerListToSheet）；面板標題「牧養工具（…）」改「教會事工」、移除「教會事工區塊文字」欄位標籤與卡內說明、送出按鈕移至卡片外下方；抽屜標題改「送出後可更新代禱事項ppt及時時禱告團契禱告板」；移除抽屜內「事工文字尚未儲存」警告（送出前已自動存、且原文引用已刪按鈕）；新增 send（紙飛機）圖示；移除 prSaveMinistry（唯一入口已併入 prSend）。純前端，後端 syncPrayerListToSheet／setMinistryText／listPrayerBoard 簽章與 Schema 不變，配後端 v1.14.1（後端無異動）。承 v1.14.0：外來同靈開關改為「按儲存才寫入」（faithToggle_ 僅更新畫面、saveEdit 偵測變更後直寫免審，未儲存離開不寫入，移除切換即時提示）；代禱表單「顯示名稱／稱謂／事由」標籤移除掛號備註。【權限修正】外來同靈開關與「＋新增慕道者／初信者」按鈕放寬顯示條件為「僅系統管理員不可」（職務人員＋傳道 可見可用）；代禱新增「顯示名稱」placeholder 改「如：陳ＯＯ 或 林ＯＯ的母親」；事工備註字精簡。代禱牧養工具「更新代禱簡報」改為「更新代禱名單」（改呼叫 syncPrayerListToSheet，寫入公開名單試算表；預覽抽屜與提示字改「名單」），簡報通道保留於後端。首頁代禱卡新增「待確認 N」徽章（bootstrapHome.prayerStale／countMyStalePrayers）。配後端 v1.14.0。承 v1.13.6：§需求1 戶編輯加「本會同靈／外來同靈」單列開關(直接寫、切換底色轉場)＋§需求2 寫紀錄找對象加「＋新增慕道者／初信者」快速建檔並直落寫紀錄；順手：移除代禱頁小字備註、關懷紀錄「本次(重點)關懷成員」改「關懷對象」。配後端 v1.13.6 setHouseholdFaithFlag／submitCreateProspect */
+var FRONT_VERSION = 'v2.0.0';   /* v2.0.0：受洗交接——改「已受洗」時填受洗日期；關懷組組長首頁橫幅＋「待接手」清單（加入家人的戶／建立新戶／就是這位）；信徒詳情「由福音組轉入」；修正 addDaysIso_ 在台灣時區少一天（首頁「明天有訪問」橫幅、本週行程）。 */   /* v1.21.0：福音組成員寫關懷紀錄時只勾慕道者→帶著已打的內容轉去寫福音紀錄（gsDivert_）。 */ /* v1.20.0：福音組精簡說明、加大字體、操作失敗改跳出訊息說明原因（gsFail_）。 */ /* v1.19.0：福音組改版——首頁只留 搜尋／聚會點名・新增慕道者・最近動態／「○○○的小羊」名單，其餘收進「更多」；點名改三欄姓名（最近常來在前、姓氏筆畫排序、可依小組長）＋多人點名不互蓋；福音組整區藍色、＋鈕在福音組內只寫福音紀錄；首頁＋一次搜尋兩邊；建戶前比對福音組同名；新增「移出區」｜v1.18.0：福音組——①首頁改三分頁〔需要關心（紅色數字：超過 30 天沒聯絡或連續 3 週沒來聚會）／最近動態（7／14／30 天，聚會點名、追蹤紀錄、分類狀態負責人變更；隱私紀錄只顯示「隱私紀錄」）／全部名單〕，小組長預設進需要關心②新增「聚會點名」頁（選日期、場合、勾選、同場可修改；勾到迷羊區的人問要不要移回追蹤）③詳情加「來聚會戳記」近 8 週、「受聖靈」紀錄、分類新增「迷羊區」（原因：長期失聯／無意願／轉往其他教派，可移回追蹤）④狀態移除「暫停」⑤統計加連續 3 週沒來、受聖靈、迷羊區、各場出席。配後端 v1.18.0 ｜ v1.17.1：代禱新增／編輯——顯示名稱＋稱謂＋（事由）合計上限 15 字元（含括號），表單即時顯示「N / 15 字」、超過變紅並擋送出（prLabelLen_／prCount_）；配後端 v1.17.1 ｜ v1.17.0：前後端分離第二階段——同一份畫面兩用：GAS 舊網址照舊用 google.script.run；GitHub Pages 新網址改 fetch 後端資料 API（apiCall_；路徑含 /test/ 接測試部署、否則正式部署），run／runSilent 改走 inGas_ 分流，逾時／慢速／登入逾時處理不變；新網址啟動改讀網址列 ?setup／?reset 並清除參數；head 加 manifest／主畫面圖示（名稱「黎明關懷」）。配後端 v1.17.0 ｜ v1.16.0：福音組追蹤紀錄可修改／補照片／刪除、隱私上鎖、角色加教牧股／宣道股。配後端 v1.16.0 ｜ v1.15.7：電腦版日期欄可打字／點月曆／按今天 ｜ v1.15.6：防重複送出——同內容傳送中忽略再按、按鈕鎖定；DUP 回覆提示並導向既有資料 ｜ v1.15.5：顯示漏洞全面修正——esc 改完整跳脫（& < > " '）、新增 jsq_（onclick 字串參數）、原本直接插入的使用者文字補跳脫（首頁／找信徒／信徒詳情／行程／紀錄／待核准／使用者／稽核／通訊錄等）；退回原因保留換行。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.4：v1.15.4：多行文字顯示修正——紀錄詳情（內容摘要／代禱／補註）、追蹤詳情（追蹤內容／處理歷程）保留換行（.ml-pre）；上述欄位與追蹤清單摘要、處理內容回填框改用 dirEsc_ 原樣顯示（修文字被當 HTML 執行）。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.3：寫紀錄防誤觸——①⊕寫紀錄／戶詳情寫紀錄／福音組新增追蹤紀錄三畫面，游標在輸入框時底部列整排收起（fg-typing）②表單有填內容時按底部任何一顆先跳自製確認框（大鈕「繼續寫紀錄」／小字「放棄內容，離開」；FORM_GUARD_／fgMark_／tabGo_／fgAsk_）③已在 ⊕寫紀錄頁再按＋不重開。純前端，配後端 v1.15.2（後端無異動）。承 v1.15.2：福音組分類改四類——A 受洗猶豫／B 探索型／C 好奇型／D 接觸型（說明文字照使用者定義）；詳情分類選擇器改 4 顆兩欄（窄於 340px 自動單欄）；名單第二排頁籤加〔D類〕（全部/A/B/C/D/未分類 共 6 顆，改為自動換行不需橫向捲動）；D 徽章新色紫（#ECE3F5／#5B2D82）；統計 byClass 與 byLeader 加 D；卡片依後端 noContact 顯示「尚無聯絡紀錄（建檔 N 天）」（逾期時以 warn 標籤顯示、不重複）。配後端 v1.15.2（counts／byClass／byLeader 多 D、列多 noContact）。承 v1.15.1：福音組介面調整——①首頁「福音組／我介紹的慕道者」磁貼置頂（放在所有延遲載入的橫幅與卡片之前；權限未回來前以 localStorage 記住的上次身分先畫出同高磁貼，避免晚出現推動版面）②名單頁籤改兩排可同時選（AND）：第一排小組長（全部／各小組長與組長依姓名／未指派，可橫向捲動、顯示人數；福音組角色＝小組長者預設選自己，其餘預設全部；introducer 不顯示）、第二排分類（全部／A／B／C／未分類，人數依第一排選擇計算）；移除「逾期」「我負責的」chips（逾期仍以卡片 warn 色標示、排序不變）③新增追蹤紀錄「加入照片」圖示與文字在虛線框內水平垂直置中④長輩友善字級：時間軸日期 17px 粗體、內容 17px／行高 1.7、方式與記錄者 15px、每筆間距加大；新增表單標籤 17px、內容 18px、方式 chips 17px、placeholder 加深（輸入框皆 ≥16px，iOS 不自動放大）。純前端，後端無異動。承 v1.15.0：福音組模組（前端）——依《福音組模組_介面契約_v1_0》§4：①登入後靜默 getGospelAccess 存 S.gospel，「我的」與首頁依 level 顯示磁貼「福音組」（all）／「我介紹的慕道者」（introducer），none 不顯示；系統管理員「系統維護」加「福音組成員」磁貼（只設角色、看不到慕道者）②新畫面 scGospel（名單＋chips 全部/A/B/C/未分類/逾期/我負責的＋搜尋，_imeComposing_ 守衛；逾期卡 warn「N 天未聯絡」）、scGospelDetail（基本資料、A/B/C 選擇器附說明〔限 perms.canClassify〕、指派負責小組長〔listGospelTeam 下拉〕、介紹人帳號〔listGospelCandidates 搜尋〕、狀態〔已受洗兩段式確認〕、紀錄時間軸〔空日期顯示「日期不詳」排最後〕、照片縮圖點開全螢幕 getGospelPhoto 延遲載入）、scGospelEdit、scGospelNote（聯絡日期必填最晚今天；照片 canvas 長邊 1280／JPEG 0.7、單張逾 600000 字元逐步降品質／尺寸、最多 3 張可移除；有照片→自製確認框「是否已取得本人同意？」按是才 addGospelNote(consent=true)）、scGospelTeam、scGospelSummary③svgIc 加 sprout／camera／chart④詳情基本資料加「關懷組名冊」（名冊戶名（名冊成員姓名）／未連結，只顯示文字）⑤新增慕道者儲存前 findGospelRosterMatches 查同名：同名慕道者→〔回去查看該筆〕〔仍要新增〕；同名名冊→每筆〔是這位，連結後新增〕（帶 連結信徒ID）＋〔不是，直接新增〕，會籍非空白／未信／慕道加註「此人已有會籍」；查詢失敗照常新增（gsDupNext_／gsDupLink_／gsSubmitSeeker_）。配後端 v1.15.0（M_gospel.gs）。承 v1.14.11：帳號設定——①登入頁新增「忘記密碼」（淡紅）與「申請帳號」（淡綠）同大小並排移到下方，移除「忘記 PIN 請聯絡組長」提示；忘記密碼頁（scForgotPin）輸入姓名＋手機→LINE 收重設連結，?reset=<token> 開啟 scResetPin 設新密碼並直接登入；未 LINE 驗證／停用／任期無效顯示說明框②「我的 → 設定」新增 LINE 驗證磁貼（紅「未驗證」／綠「已驗證」），未驗證者點選取得驗證碼深連結（requestLineRelink，只記 LINE、不改密碼），進「我的」時靜默以 getMyLineStatus 更新狀態；startSession 接 lineBound。配後端 v1.14.6。承 v1.14.10：近期訪問行程卡片改版——比照其他分頁 .card：第一行戶名粗體（.nm）、第二行灰字日期時間（.meta），移除綠底日期長條 .itin-date；狀態標籤＋▼展開保留；卡片間距同通訊錄（.list gap）；已取消整卡淡化（.is-cancel）；卡內含按鈕→整卡不縮放、改標頭按壓回饋。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.9：v1.14.9：新增訪問行程——①選戶改比照通訊錄信徒頁籤：區域＋信仰狀態 chips、戶卡片（最久沒關懷在前）、關鍵字可併用篩選，選戶後清單收合為「已選擇探訪的戶」卡＋改選（itinPickRender_／itinPickList_／itinFilterRows_／itinSortRows_／itinHhCard_／itinPickRow_／itinUnpick_）②訪問日期／時間預設空白、顯示「選訪問日期／選訪問時間」、皆必填，未選→紅框＋捲回（先日期後時間；itinNewDateChange_／itinNewDtCheck_／itinNeed_／itinNowMin_）③日期／時間欄固定同高 .itdt（新增與編輯行程皆套用，修 iOS 空白 time input 撐高）。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.8：v1.14.8：防重複建戶——⊕寫紀錄移除上方「＋新增慕道者／初信者」大鈕，改為搜尋後才在結果下方出現小字連結「＋ 建立新慕道者／初信者資料」（wProspectLink_／wGoProspect_，搜尋字帶入姓名欄）；建檔頁標題改「新增慕道者／初信者」、提醒「這裡是為慕道者／初信者建立一個新戶號」；送出前以 searchHouseholds 查同名，有則顯示同名警告（prospectDupScreen_：大鈕幫既有戶寫紀錄／小鈕仍要建立，查詢失敗照常建立）；saveProspect_ 拆出 prospectSubmit_。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.7：v1.14.7：①PIN 畫面長輩版（✓ 改為鍵盤下方整排大「登入／確認」鈕，未滿 6 碼灰色、滿 6 碼變綠閃動；返回改頂欄左上「‹ 返回」，已輸滿 6 碼按返回需兩段式；鍵與圓點放大、加「已輸入 N / 6」、⌫ 加「刪除」、新增「全部清除」；登入時顯示手機號碼；不自動登入）②寫關懷紀錄兩入口「關懷日期」預設空白、顯示「選關懷日期」、必填、最晚今天，未選→紅框＋捲回該欄（careDateField_/careDateChange_/careDateCheck_）③紀錄詳情補註欄高度加倍。純前端，配後端 v1.14.5（後端無異動）。承 v1.14.6：v1.14.6：代禱名單「待檢視」徽章與排序改為僅「近期∧代禱中」才成立（新增 prIsStale_，與後端 countMyStalePrayers 同條件），長期項不顯示到期日；防殘留旗標。配後端 v1.14.5。承 v1.14.5：日期區間欄位改固定高度 48px（修 iOS 未選日期時欄位被空白 date input 撐高）；未選文字「不限」改「選填」。純前端，配後端 v1.14.4。承 v1.14.4：①日期區間元件 dateRangeHtml_（全體關懷紀錄／我的關懷紀錄／已完成行程三處共用）：「開始日期／結束日期」標籤、民國年顯示、未選顯示「不限」、說明「選一段日期查詢歷史紀錄」、清除日期鈕；防呆＝互設 min/max＋drChange_ 退回反向日期＋drValid_ 查詢前把關「結束日不能早於開始日」。②寫紀錄兩入口（⊕寫紀錄 wRenderForm_／戶詳情 scWriteLog）新增「本次關懷同工」選填文字欄（預設本人；來自訪問行程則預帶參與同工），送出帶 data.關懷同工，紀錄詳情顯示。③PIN 敏感操作鎖頭改等後端回覆才解鎖：pinDone 設 S._pinGate，run() 第一支呼叫成功→解鎖動畫播完才交回、BADPIN→搖晃、其他錯→收起；登入流程不變。配後端 v1.14.4（createVisitLog 寫 關懷同工、listPendingVisitLogs 加回 參與成員）。承 v1.14.3：代禱長期區塊也帶稱謂——prCard_ 稱謂改為不分區塊皆顯示（長期也帶）、事由維持近期才帶；配後端 _buildPrayerGroups_ 長期補帶稱謂，一併修正首頁完整名單／送出預覽抽屜／公開名單試算表「長期關懷代禱」分頁／投影簡報之長期漏帶稱謂。純前端＋後端協同，公開簽章／Schema 不變，配後端 v1.14.3。承 v1.14.2：代禱「教會事工」區塊改版——原「更新代禱名單」＋「儲存事工文字」兩按鈕合併為單顆主色「送出代禱事項」（1B：先 setMinistryText 自動存事工文字→開底部預覽抽屜→按「確認寫入名單」才 syncPrayerListToSheet）；面板標題「牧養工具（…）」改「教會事工」、移除「教會事工區塊文字」欄位標籤與卡內說明、送出按鈕移至卡片外下方；抽屜標題改「送出後可更新代禱事項ppt及時時禱告團契禱告板」；移除抽屜內「事工文字尚未儲存」警告（送出前已自動存、且原文引用已刪按鈕）；新增 send（紙飛機）圖示；移除 prSaveMinistry（唯一入口已併入 prSend）。純前端，後端 syncPrayerListToSheet／setMinistryText／listPrayerBoard 簽章與 Schema 不變，配後端 v1.14.1（後端無異動）。承 v1.14.0：外來同靈開關改為「按儲存才寫入」（faithToggle_ 僅更新畫面、saveEdit 偵測變更後直寫免審，未儲存離開不寫入，移除切換即時提示）；代禱表單「顯示名稱／稱謂／事由」標籤移除掛號備註。【權限修正】外來同靈開關與「＋新增慕道者／初信者」按鈕放寬顯示條件為「僅系統管理員不可」（職務人員＋傳道 可見可用）；代禱新增「顯示名稱」placeholder 改「如：陳ＯＯ 或 林ＯＯ的母親」；事工備註字精簡。代禱牧養工具「更新代禱簡報」改為「更新代禱名單」（改呼叫 syncPrayerListToSheet，寫入公開名單試算表；預覽抽屜與提示字改「名單」），簡報通道保留於後端。首頁代禱卡新增「待確認 N」徽章（bootstrapHome.prayerStale／countMyStalePrayers）。配後端 v1.14.0。承 v1.13.6：§需求1 戶編輯加「本會同靈／外來同靈」單列開關(直接寫、切換底色轉場)＋§需求2 寫紀錄找對象加「＋新增慕道者／初信者」快速建檔並直落寫紀錄；順手：移除代禱頁小字備註、關懷紀錄「本次(重點)關懷成員」改「關懷對象」。配後端 v1.13.6 setHouseholdFaithFlag／submitCreateProspect */
 /* v1.12.1 §3.2 情境橫幅「未關懷天數」門檻（前端常數；Schema 不變、易調） */
 var CARE_STALE_DAYS = 90;
 var S = { token:null, role:null, name:null, screen:'login', memberId:null, hhId:null, detail:null,
@@ -590,7 +590,7 @@ var RUN_TIMEOUT_MS_ = 30000;  // 逾此毫秒放棄等待、彈重新載入
 var WRITE_FNS_={ createItinerary:1, createVisitLog:1, appendLogNote:1, openTrackItem:1, addTrackNote:1, createPrayer:1,
   submitMemberEdit:1, submitHouseholdEdit:1, setHouseholdFaithFlag:1, submitAddMember:1, submitArchiveMember:1,
   splitMemberToNewHousehold:1, archiveHousehold:1, submitCreateHousehold:1, submitCreateProspect:1,
-  approveRequest:1, rejectRequest:1, createTerm:1, createDirectoryEntry:1, upsertCareWorker:1, saveGospelSeeker:1, addGospelNote:1, updateGospelNote:1, deleteGospelNote:1 };
+  approveRequest:1, rejectRequest:1, createTerm:1, createDirectoryEntry:1, upsertCareWorker:1, saveGospelSeeker:1, addGospelNote:1, updateGospelNote:1, deleteGospelNote:1, setGospelStatus:1, completeGospelHandover:1 };
 var _inFlight_={}, _tapBtn_=null, _tapAt_=0;
 if(document.addEventListener) document.addEventListener('click', function(e){
   var b=(e.target&&e.target.closest)?e.target.closest('button,.btn'):null;
@@ -1027,15 +1027,15 @@ function startSession(r){
   S.token=r.data.token; S.role=r.data.role; S.name=r.data.name; S.canViewAll=!!r.data.canViewAll;
   S.lineBound=!!r.data.lineBound;   /* v1.14.11 */
   S.mustChangePin=!!(r.data.mustChangePin); S.pendingPhone='';
-  S.gospel=null; S._gsLists={}; S._gsList=null; S._gsTeam=null; S._gsDetail=null; S._gsA=null; S._gsLeader=null; S._gsPhotoCache={}; gsAccessFetch_();   /* v1.15.0 福音組權限（靜默） */
+  S._hoCount=0; S._hoRows=null; S.gospel=null; S._gsLists={}; S._gsList=null; S._gsTeam=null; S._gsDetail=null; S._gsA=null; S._gsLeader=null; S._gsPhotoCache={}; gsAccessFetch_();   /* v1.15.0 福音組權限（靜默） */
   if(S.mustChangePin){ toast('請立即設定您的 PIN'); nav('changepin'); }
   else { nav('home'); }
 }
-function relogin(){ S.token=null; S.role=null; S.name=null; S.mustChangePin=false; S.lineBound=false; S.gospel=null; S._gsLists={}; S._gsList=null; S._gsTeam=null; S._gsDetail=null; S._gsPhotoCache={}; scLogin(); }
+function relogin(){ S.token=null; S.role=null; S.name=null; S.mustChangePin=false; S.lineBound=false; S._hoCount=0; S._hoRows=null; S.gospel=null; S._gsLists={}; S._gsList=null; S._gsTeam=null; S._gsDetail=null; S._gsPhotoCache={}; scLogin(); }
 
 /* ===== 導覽 ===== */
 function nav(screen, arg){ gsSheetClose_(); S.screen=screen; S._navGen=(S._navGen||0)+1; S._formDirty=false; fgTyping_(false);   /* v1.15.3：換頁即清除「有未送出內容」旗標與打字狀態 */   /* v1.13.5：世代 +1，使前一頁在途的非同步 callback 失效，避免快速往返時內容蓋錯頁 */
-  var map={home:scHome,search:scSearch,detail:scDetail,itinerary:scItinerary,writelog:scWriteLog,loglist:scLogList,approvals:scApprovals,terms:scTerms,termnew:scTermNew,termbuild:scTermBuild,users:scUsers,audit:scAudit,mine:scMineHub,mylogs:scMine,myvisits:scMyVisits,editmember:scEditMember,addmember:scAddMember,newitin:scNewItin,activation:scActivation,forgotpin:scForgotPin,changepin:scChangePin,directory:scDirectory,dirAdmin:scDirAdmin,dirEdit:scDirEntryEdit,write:scWrite,maint:scMaint,prayer:scPrayer,prayerEdit:scPrayerEdit,prayerboard:scPrayerBoard,itinnew:scItinCreate,hhnew:scHouseholdCreate,pendinglogs:scPendingLogs,alllogs:scAllLogs,minehh:scMineHousehold,allhh:scAllHousehold,rosterchanges:scRosterChanges,trackList:scTrackList,trackDetail:scTrackDetail,prospect:scNewProspect,gospel:scGospel,gospelDetail:scGospelDetail,gospelEdit:scGospelEdit,gospelNote:scGospelNote,gospelTeam:scGospelTeam,gospelSummary:scGospelSummary,gospelAtt:scGospelAtt,gospelCare:scGospelCare,gospelFeed:scGospelFeed,gospelWrite:scGospelWrite};
+  var map={handover:scHandover,handoverOne:scHandoverOne,handoverJoin:scHandoverJoin,handoverNew:scHandoverNew,home:scHome,search:scSearch,detail:scDetail,itinerary:scItinerary,writelog:scWriteLog,loglist:scLogList,approvals:scApprovals,terms:scTerms,termnew:scTermNew,termbuild:scTermBuild,users:scUsers,audit:scAudit,mine:scMineHub,mylogs:scMine,myvisits:scMyVisits,editmember:scEditMember,addmember:scAddMember,newitin:scNewItin,activation:scActivation,forgotpin:scForgotPin,changepin:scChangePin,directory:scDirectory,dirAdmin:scDirAdmin,dirEdit:scDirEntryEdit,write:scWrite,maint:scMaint,prayer:scPrayer,prayerEdit:scPrayerEdit,prayerboard:scPrayerBoard,itinnew:scItinCreate,hhnew:scHouseholdCreate,pendinglogs:scPendingLogs,alllogs:scAllLogs,minehh:scMineHousehold,allhh:scAllHousehold,rosterchanges:scRosterChanges,trackList:scTrackList,trackDetail:scTrackDetail,prospect:scNewProspect,gospel:scGospel,gospelDetail:scGospelDetail,gospelEdit:scGospelEdit,gospelNote:scGospelNote,gospelTeam:scGospelTeam,gospelSummary:scGospelSummary,gospelAtt:scGospelAtt,gospelCare:scGospelCare,gospelFeed:scGospelFeed,gospelWrite:scGospelWrite};
   (map[screen]||scHome)(arg);
   renderTabbar_();
 }
@@ -1051,7 +1051,7 @@ function tabsForRole_(role){
 // 目前畫面對應的 tab（下層子頁高亮其所屬 tab）
 function activeTab_(){
   var s=S.screen;
-  if(s==='home'||s==='prayerboard'||s==='pendinglogs'||s==='itinnew'||s==='rosterchanges') return 'home';
+  if(s==='home'||/^handover/.test(s)||s==='prayerboard'||s==='pendinglogs'||s==='itinnew'||s==='rosterchanges') return 'home';
   if(s==='directory'||s==='dirAdmin'||s==='dirEdit'||s==='hhnew') return 'directory';
   if(s==='write') return 'write';
   if(s==='prayer'||s==='prayerEdit') return 'prayer';
@@ -1202,7 +1202,7 @@ function svgInline_(n, sz){ return '<span style="display:inline-flex;vertical-al
 
 /* ===== 首頁儀表板（v1.12.1：情境橫幅＋代禱／行程／最久未關懷三卡；服務導向非 KPI）===== */
 function todayIso_(){ return new Date(new Date().getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10); }
-function addDaysIso_(iso, n){ var d=new Date(iso+'T00:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+function addDaysIso_(iso, n){ var d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }   // v2.0.0：全程用 UTC 計算，修正台灣時區少一天
 function daysBetween_(fromIso, toIso){ if(!fromIso) return null; var a=new Date(fromIso+'T00:00:00'), b=new Date(toIso+'T00:00:00'); return Math.round((b-a)/864e5); }
 // v1.12.2 K1：優先吃伺服器旗標「我參與」（ID 精準）；缺旗標時退回姓名模糊比對（相容）
 function iParticipate_(it){
@@ -1220,7 +1220,7 @@ function scHome(){ var _g=S._navGen;
       +'<div id="'+id+'_body"><div class="cempty">載入中…</div></div></button>';
   };
   setBody('<div id="homeGospel">'+gsEntryHomeHtml_()+'</div>'   /* v1.15.1：福音組置頂，放在所有延遲載入的橫幅／卡片之前，不會被往下推 */
-    +'<div id="rosterBanner"></div><div id="homeBanner"></div>'
+    +'<div id="homeHandover">'+hoBannerHtml_()+'</div><div id="rosterBanner"></div><div id="homeBanner"></div>'
     +'<h2 class="screen" style="margin-bottom:4px">首頁</h2><p class="sub">歡迎，'+esc(S.name||'')+'（'+esc(S.role||'')+'）</p>'
     +'<div class="hero">'
     + card('heroPray','k-pray','heart','代禱名單')
@@ -1257,6 +1257,7 @@ function scHome(){ var _g=S._navGen;
         if(!r2||!r2.ok){ var b=el('heroStale_body'); if(b) b.innerHTML='<div class="cempty">'+esc((r2&&r2.error)||'讀取失敗')+'</div>'; return; }
         var H2=r2.data||{};
         renderHeroStale_(H2.stale);
+        if(H2.handover&&H2.handover.ok) hoSetCount_((H2.handover.data||{}).count);   // v2.0.0
         S._homePending=(H2.pending&&H2.pending.ok&&H2.pending.data)||[]; renderBanner_();
       }).catch(function(e){ if(!stillHere_(_g)) return; var b=el('heroStale_body'); if(b) b.innerHTML='<div class="cempty">'+esc((e&&e.message)||'讀取失敗')+'</div>'; });
     }
@@ -1471,6 +1472,8 @@ function scDetail(memberId){ var _g=S._navGen;
     var family='<div class="panel"><h3>家庭成員（'+esc(h['區域']||'')+' 第'+esc(h['戶號']||'')+'戶）</h3>'
       +kv('戶信仰',esc(h['戶信仰狀態']||''))
       +fam.map(function(f){return '<div class="famrow" onclick="nav(\'detail\',\''+f['信徒ID']+'\')"><span class="rel">'+esc(f['關係'])+'</span><b>'+esc(f['姓名'])+'</b>'+careBadge_(f['關懷狀態'])+'<span style="margin-left:auto;color:var(--ink-soft)">'+esc(f['歲數']||'')+'歲'+(f['團契']&&f['團契']!=='未分團契'?'・'+esc(f['團契'].replace('團契','')):'')+' ›</span></div>';}).join('')+'</div>';
+    var og=r.data.origin;   // v2.0.0：由福音組轉入
+    if(og) info+='<div class="panel"><h3>由福音組轉入</h3>'+kv('受洗日期',hoDate_(og['受洗日期']))+kv('陪伴同工',esc(og['陪伴同工']))+'</div>';
     var editRow = '<div class="actions" style="margin-top:10px"><button class="btn ghost" onclick="nav(\'editmember\')">編輯資料</button><button class="btn ghost" onclick="itinFromDetail_()">排訪問行程</button><button class="btn ghost" onclick="nav(\'addmember\')">新增成員</button></div>';
     var canCare=(S.role!=='系統管理員' && CARE_STATUS_ROLES_.indexOf(S.role)>=0);
     setBody('<div class="detailwrap">'+info+family
@@ -3083,6 +3086,7 @@ function scMineHub(){
     t+=tile("nav('mylogs')",'list','我的關懷紀錄','我寫過的');
     t+=tile("nav('myvisits')",'calendar','我的訪問行程','只顯示我參與的探訪','',vsBadge||'');
     t+=tile("nav('trackList')",'clock','我的追蹤','我建立的＋轉知給我的','',trkBadge||'');  // v1.13.0-track-dev
+    if(role==='組長') t+=tile("nav('handover')",'users','受洗待接手','福音組轉來的新同靈','',S._hoCount||'');   // v2.0.0
     if(role==='組長') t+=tile("nav('approvals')",'check','待核准','待我核准組員送審','warnable',apBadge||'');
     else t+=tile("nav('approvals')",'check','待核准','我送出、等待核准的變更','',apBadge||'');
   } else {
@@ -4847,7 +4851,7 @@ function gsDetailPaint_(){
   h+='<div class="panel"><h3>狀態</h3><div class="filters" style="margin:0">'+GS_STATUS_.map(function(st){
       var on=(s['狀態']||'慕道中')===st;
       return '<button type="button" class="chip'+(on?' on':'')+'" '+('onclick="gsSetStatus_(\''+st+'\')"')+'>'+st+'</button>';
-    }).join('')+'</div>'+'</div>';
+    }).join('')+'</div>'+gsBapInfoHtml_(s,p,isMoved)+'</div>';
 
   // 時間軸
   h+='<div class="panel"><h3>追蹤紀錄</h3>'+(notes.length?('<div class="tl gs-tl">'+notes.map(gsNoteNodeHtml_).join('')+'</div>'):'<div class="gs-hint" style="margin:0">還沒有追蹤紀錄。</div>')+'</div>';
@@ -4904,19 +4908,141 @@ function gsSetClass_(c){
 function gsSetStatus_(st){
   if(!gsDetailCan_('canStatus')){ gsFail_('只有負責的小組長、組長、傳道、教牧股、宣道股可以改狀態。'); return; }
   var s=gsSeeker_(); if((s['狀態']||'慕道中')===st) return;
-  var go=function(){
-    var id=S._gsId, gen=S._navGen;
-    run('setGospelStatus', S.token, id, st).then(function(r){
-      if(!r||!r.ok){ gsFail_((r&&r.error)||'設定失敗'); return; }
-      gsInvalidate_(); toast(st==='已受洗'?(gsIsMoved_(gsSeeker_())?'已改為已受洗':'已改為已受洗，並通知關懷組'):'狀態已改為「'+st+'」');
-      if(!stillHere_(gen)||S._gsId!==id) return;
-      var wasStray=gsIsStray_(gsSeeker_());
-      gsSeeker_()['狀態']=st; gsDetailPaint_();
-      if(wasStray) gsDetailFetch_(gen);   // v1.18.0：已受洗者自動離開迷羊區
-    }).catch(function(e){ gsFail_(e.message); });
-  };
-  if(st==='已受洗') gsConfirm_({ title:'確定改為「已受洗」？', msg:gsIsMoved_(s)?'他在移出區，不會通知關懷組。':'會用 LINE 通知關懷組組長接手。', yes:'是，已受洗', no:'取消' }, go);
-  else go();
+  if(st==='已受洗'){ gsBapOpen_('new'); return; }
+  var ho=s['交接狀態']||'';
+  gsConfirm_({ title:'改回「慕道中」？', msg:ho==='待接手'?'會從關懷組的「待接手」移除。':(ho?'關懷組名冊也會改回受洗前的資料。':''), yes:'是，改回慕道中', no:'取消' }, function(){ gsStatusSend_('慕道中', {}); });
+}
+/* ---------- v2.0.0 受洗交接（福音組這邊） ----------
+ * mode：new＝改為已受洗／date＝只改受洗日期／hand＝補做交接（v2.0.0 以前受洗、或從移出區移回） */
+function gsBapOpen_(mode){
+  if(!gsDetailCan_('canStatus')){ gsFail_('只有負責的小組長、組長、傳道、教牧股、宣道股可以改狀態。'); return; }
+  var s=gsSeeker_(), d=String(s['受洗日期']||'').slice(0,10);
+  S._gsBap={ mode:mode, date:d, unknown:mode==='date'&&!d, mem:'黎明' }; gsBapPaint_();
+}
+function gsBapPaint_(){
+  var s=gsSeeker_(), f=S._gsBap; if(!f) return;
+  var hand=f.mode!=='date' && !gsIsMoved_(s), link=hand && s['名冊戶名'];
+  gsOverlayOpen_('gsBapOv','<div class="modalbox"><div class="modalttl" style="font-size:22px">'+(f.mode==='date'?'修改受洗日期':gsH_(s['姓名'])+' 已受洗')+'</div>'
+    +'<div class="field"><label>受洗日期</label><div class="picker-field cdate" style="'+(f.unknown?'opacity:.45':'')+'"><span class="pf-disp'+(f.date?'':' empty')+'" id="gsbap_disp">'+(f.date?gsH_(formatDateDisplay(f.date)):'選日期')+'</span>'
+    +'<input id="gsbap_date" type="date" aria-label="受洗日期" max="'+todayIso_()+'" value="'+gsH_(f.date)+'" '+(f.unknown?'disabled':'')+' onchange="gsBapDate_(this)"></div>'
+    +'<label style="display:flex;align-items:center;gap:10px;font-weight:600;margin-top:12px;cursor:pointer;font-size:19px"><input type="checkbox" id="gsbap_unk" style="width:24px;height:24px;accent-color:var(--primary)" '+(f.unknown?'checked':'')+' onchange="S._gsBap.unknown=this.checked;gsBapPaint_()">日期不詳</label></div>'
+    +(link?('<div class="field"><label>會籍</label><input id="gsbap_mem" maxlength="20" value="'+gsH_(f.mem)+'" oninput="S._gsBap.mem=this.value"></div><div class="gs-cfmsg">關懷組名冊（'+gsH_(s['名冊戶名'])+'）會一起更新。</div>')
+      :(hand?'<div class="gs-cfmsg">會用 LINE 通知關懷組組長接手。</div>':(f.mode==='date'?'':'<div class="gs-cfmsg">他在移出區，不會通知關懷組。</div>')))
+    +'<div class="gs-cfact"><button type="button" class="btn ghost" onclick="gsOverlayClose_(\'gsBapOv\')">取消</button><button type="button" class="btn primary" id="gsbap_ok" onclick="gsBapOk_()">確定</button></div></div>','modalov gs-gos');
+}
+function gsBapDate_(inp){   // 只換文字、不重畫：iOS 轉日期滾輪時重畫會把選擇器關掉
+  if(!S._gsBap) return;
+  if(inp.value && inp.value>todayIso_()){ gsFail_('日期不能晚於今天'); inp.value=S._gsBap.date||''; return; }
+  S._gsBap.date=inp.value||''; var d=el('gsbap_disp'); if(d){ d.textContent=inp.value?formatDateDisplay(inp.value):'選日期'; d.className='pf-disp'+(inp.value?'':' empty'); }
+}
+function gsBapOk_(){
+  var f=S._gsBap; if(!f) return;
+  if(!f.unknown && !f.date){ gsFail_('請選受洗日期，或勾「日期不詳」'); return; }
+  var o={ '受洗日期':f.unknown?'':f.date };
+  if(f.mode!=='date'){ if(el('gsbap_mem')){ if(!String(f.mem||'').trim()){ gsFail_('請填會籍'); return; } o['會籍']=String(f.mem).trim(); } if(f.mode==='hand') o['交接']=true; }
+  gsStatusSend_('已受洗', o);
+}
+function gsStatusSend_(st, opt){
+  var id=S._gsId, gen=S._navGen, b=el('gsbap_ok'); if(b) b.disabled=true;
+  run('setGospelStatus', S.token, id, st, opt).then(function(r){
+    if(b) b.disabled=false;
+    if(!r||!r.ok){ gsFail_((r&&r.error)||'設定失敗'); return; }
+    var d=r.data||{}; gsOverlayClose_('gsBapOv'); S._gsBap=null; gsInvalidate_();
+    toast(st==='慕道中'?(d['名冊']==='restored'?'已改回慕道中，名冊也還原了':'已改回慕道中'):(d['交接']==='sync'?'已儲存，名冊已更新':(d['交接']==='wait'?'已儲存，並通知關懷組':'已儲存')));
+    if(stillHere_(gen)&&S._gsId===id){ gsSeeker_()['狀態']=st; gsDetailFetch_(gen); }
+    if(d['名冊']==='kept') gsConfirm_({ title:'名冊沒有還原', msg:'關懷組名冊的會籍不是這次受洗填的，或之後有人改過，所以沒有動。需要修改請找關懷組組長。', yes:'知道了', no:'關閉' });
+  }).catch(function(e){ if(b) b.disabled=false; gsFail_(e.message); });
+}
+function gsBapInfoHtml_(s, p, moved){
+  if(s['狀態']!=='已受洗') return '';
+  var ho=s['交接狀態']||'';
+  var tx=ho==='待接手'?'<span style="color:var(--warn-ink)">等候接手</span>':(ho?('已接手'+(s['名冊戶名']?('（'+gsH_(s['名冊戶名'])+'）'):'')):'<span style="color:var(--ink-soft)">還沒交接</span>');
+  var lk=function(m,t){ return p.canStatus?'<button type="button" class="gs-linkbtn" onclick="gsBapOpen_(\''+m+'\')">'+t+'</button>':''; };
+  return '<div style="margin-top:14px">'+kv('受洗日期',gsH_(hoDate_(s['受洗日期'])))+(moved?'':kv('關懷組',tx))+'</div>'
+    +lk('date','修改受洗日期')+((!ho&&!moved&&p.canStatus)?'<button type="button" class="btn ghost block" style="margin-top:10px" onclick="gsBapOpen_(\'hand\')">交給關懷組接手</button>':'');
+}
+
+/* ---------- v2.0.0 受洗交接（關懷組組長這邊） ---------- */
+function hoDate_(d){ d=String(d||'').slice(0,10); return d?formatDateDisplay(d):'日期不詳'; }
+function hoSetCount_(n){ S._hoCount=Number(n)||0; var b=el('homeHandover'); if(b) b.innerHTML=hoBannerHtml_(); }
+function hoBannerHtml_(){
+  var n=S.role==='組長'?(S._hoCount||0):0; if(!n) return '';
+  return '<div class="cbanner" style="background:#E1EFE6;border-color:#A9CDB8;color:#2E5D4B" onclick="nav(\'handover\')"><span class="bic" style="color:#2E5D4B">'+svgIc('users',26)+'</span><span class="btx">有 '+n+' 位受洗同靈待接手，點我處理</span><span style="font-size:22px">›</span></div>';
+}
+function hoCur_(){ return (S._hoRows||[]).filter(function(x){ return x['慕道者ID']===S._hoId; })[0]||null; }
+function hoOpen_(id){ S._hoId=id; S._hoReq=_uuid_(); S._hoHh=null; S._hoKw=''; nav('handoverOne'); }
+function scHandover(){ var _g=S._navGen;
+  bar('待接手',"nav('home')");
+  var head='<h2 class="screen">待接手</h2><p class="sub">福音組受洗後，還沒列入名冊的同靈</p>';
+  setBody(head+'<div class="note">載入中…</div>');
+  run('listGospelHandovers', S.token).then(function(r){ if(!stillHere_(_g)) return;
+    if(!r||!r.ok){ setBody(head+'<div class="note">'+esc((r&&r.error)||'讀取失敗')+'</div>'); return; }
+    var L=S._hoRows=(r.data&&r.data.rows)||[]; S._hoCount=L.length;
+    setBody(head+(L.length?'<div class="list">'+L.map(function(x){
+      return '<div class="card" onclick="hoOpen_(\''+gsId_(x['慕道者ID'])+'\')"><div style="flex:1"><div class="nm">'+esc(x['姓名'])+'</div><div class="meta">受洗 '+esc(hoDate_(x['受洗日期']))+'</div>'
+        +(x['陪伴同工']?'<div class="meta">原陪伴同工：'+esc(x['陪伴同工'])+'</div>':'')+(x.days>=7?'<div style="margin-top:6px"><span class="statuschip s-over">已等 '+x.days+' 天</span></div>':'')+'</div><span class="go">›</span></div>'; }).join('')+'</div>':'<div class="note">目前沒有待接手的同靈。</div>'));
+  }).catch(function(e){ if(stillHere_(_g)) setBody(head+'<div class="note">'+esc(e.message)+'</div>'); });
+}
+function scHandoverOne(){
+  bar('待接手',"nav('handover')"); var x=hoCur_(); if(!x){ nav('handover'); return; }
+  var same=x.same||[];
+  var opt=function(go,ic,t,d){ return '<div class="card" onclick="'+go+'"><span style="color:var(--primary);display:flex">'+svgIc(ic,30)+'</span><div style="flex:1"><div class="nm">'+t+'</div><div class="meta">'+d+'</div></div><span class="go">›</span></div>'; };
+  setBody('<div class="panel"><h3>'+esc(x['姓名'])+'</h3>'+kv('受洗日期',esc(hoDate_(x['受洗日期'])))+kv('性別',esc(x['性別']))+kv('年次',esc(x['年次']))+kv('電話',esc(x['電話']))+kv('地址',esc(x['地址']))+kv('陪伴同工',esc(x['陪伴同工']))+'</div>'
+    +(same.length?'<div class="dupwarn"><b class="t">名冊裡已有同名的人</b>'+same.map(function(m){ return '<div style="margin-top:10px">'+esc([m['戶名'],m['關係'],'會籍'+(m['會籍']?'：'+m['會籍']:'空白')].filter(Boolean).join('・'))+'<button type="button" class="btn primary block" style="margin-top:8px" onclick="hoSend_({mode:\'link\',\'信徒ID\':\''+jsq_(m['信徒ID'])+'\'})">就是這位，更新他的資料</button></div>'; }).join('')+'</div>':'')
+    +'<h2 class="screen" style="font-size:20px">'+(same.length?'不是同一人，請選':'請選接手方式')+'</h2><div class="list">'
+    +opt("nav('handoverJoin')",'users','加入家人的戶','家人已經在名冊裡')+opt("nav('handoverNew')",'home','建立新戶','名冊裡沒有他的家人')+'</div>');
+}
+function scHandoverJoin(){
+  var x=hoCur_(); if(!x){ nav('handover'); return; }
+  if(!S._hoHh){
+    bar('加入家人的戶',"nav('handoverOne')");
+    setBody('<h2 class="screen">'+esc(x['姓名'])+' 的家人是誰？</h2><div class="searchbar"><input id="ho_kw" placeholder="輸入家人姓名" value="'+esc(S._hoKw||'')+'" oninput="S._hoKw=this.value;hoFindSoon_()"></div><div class="list" id="ho_list"></div>');
+    if(S._hoKw) hoFind_(); return;
+  }
+  bar('加入家人的戶',"S._hoHh=null;nav('handoverJoin')");
+  setBody('<div class="note">加入：<b>'+esc(S._hoHh.name)+'一家</b></div><div class="panel"><h3>基本資料</h3>'
+    +ef('姓名','姓名',x['姓名'])+'<div class="field"><label>關係（和戶長）</label><select id="f_關係"><option value="">（請選擇）</option>'+['妻','夫','子','女','父','母','媳','婿','孫','其他'].map(function(o){ return '<option>'+o+'</option>'; }).join('')+'</select></div>'
+    +ef('會籍','會籍','黎明')+ef('年次','年次（民國，例：70）',x['年次'])+ef('手機','手機',x['電話'])+'</div><button type="button" class="btn primary block" id="ho_go" onclick="hoJoinGo_()">完成接手</button>');
+}
+var _hoT=null;
+function hoFindSoon_(){ if(_imeComposing_) return; clearTimeout(_hoT); _hoT=setTimeout(hoFind_, 300); }
+function hoFind_(){
+  var kw=String(S._hoKw||'').trim(), b=el('ho_list'), g=S._navGen; if(!b) return; if(!kw){ b.innerHTML=''; return; }
+  run('searchHouseholds', S.token, { keyword:kw }).then(function(r){
+    var box=el('ho_list'); if(!stillHere_(g)||!box||kw!==String(S._hoKw||'').trim()) return;   // 遲到的舊查詢不蓋掉新結果
+    if(!r||!r.ok){ box.innerHTML='<div class="note">'+esc((r&&r.error)||'查詢失敗')+'</div>'; return; }
+    var L=r.data.list||[];
+    box.innerHTML=L.length?L.map(function(h){ return '<div class="card" onclick="S._hoHh={id:\''+jsq_(h['戶ID'])+'\',name:\''+jsq_(h['戶長姓名'])+'\'};nav(\'handoverJoin\')"><div><div class="nm">'+esc(h['戶長姓名'])+'一家</div><div class="meta">'+esc(h['區域']||'')+'・'+h['人數']+'人</div></div><span class="go">›</span></div>'; }).join(''):'<div class="note">查無符合資料。</div>';
+  }).catch(function(e){ var box=el('ho_list'); if(stillHere_(g)&&box) box.innerHTML='<div class="note">'+esc(e.message)+'</div>'; });
+}
+function hoVal_(k){ return String((el('f_'+k)&&el('f_'+k).value)||'').trim(); }
+function hoJoinGo_(){
+  if(!hoVal_('姓名')){ toast('請填姓名'); return; } if(!hoVal_('關係')){ toast('請選關係'); return; } if(!hoVal_('會籍')){ toast('請填會籍'); return; }
+  hoSend_({ mode:'join', '戶ID':S._hoHh.id, '姓名':hoVal_('姓名'), '關係':hoVal_('關係'), '會籍':hoVal_('會籍'), '年次':hoVal_('年次'), '手機':hoVal_('手機') });
+}
+function scHandoverNew(){ var _g=S._navGen;
+  bar('建立新戶',"nav('handoverOne')"); var x=hoCur_(); if(!x){ nav('handover'); return; }
+  function render(){
+    setBody('<h2 class="screen">建立新戶</h2><div class="note">福音組的資料已帶入，請選區域。</div><div class="panel"><h3>戶長基本資料</h3>'+ef('姓名','姓名',x['姓名'])
+      +'<div class="field"><label>性別</label><select id="f_性別"><option value="">（未填）</option>'+['男','女'].map(function(o){ return '<option'+(x['性別']===o?' selected':'')+'>'+o+'</option>'; }).join('')+'</select></div>'
+      +ef('年次','年次（民國，例：70）',x['年次'])+ef('手機','手機',x['電話'])+ef('會籍','會籍','黎明')+'</div><div class="panel"><h3>戶資料</h3><div class="field"><label>區域</label><select id="f_區域"><option value="">（請選擇）</option>'
+      +(S.regions||[]).map(function(g){ return '<option value="'+esc(g['區域名'])+'">'+esc(g['區域名'])+'</option>'; }).join('')+'</select></div>'+ef('住址','住址',x['地址'])+'</div><button type="button" class="btn primary block" id="ho_go" onclick="hoNewGo_()">建立並完成接手</button>');
+  }
+  if(S.regions&&S.regions.length){ render(); return; }
+  setBody('<div class="note">載入中…</div>');
+  run('listRegions', S.token).then(function(r){ if(!stillHere_(_g)) return; S.regions=(r&&r.ok)?r.data||[]:[]; render(); }).catch(function(e){ toast(e.message); });
+}
+function hoNewGo_(){
+  if(!hoVal_('姓名')){ toast('請填姓名'); return; } if(!hoVal_('會籍')){ toast('請填會籍'); return; } if(!hoVal_('區域')){ toast('請選區域'); return; }
+  hoSend_({ mode:'new', '姓名':hoVal_('姓名'), '性別':hoVal_('性別'), '年次':hoVal_('年次'), '手機':hoVal_('手機'), '會籍':hoVal_('會籍'), '區域':hoVal_('區域'), '住址':hoVal_('住址') });
+}
+function hoSend_(data){
+  var gen=S._navGen;
+  run('completeGospelHandover', S.token, S._hoId, data, S._hoReq).then(function(r){
+    if(!r||!r.ok){ gsFail_((r&&r.error)||'沒有成功，請再試一次。'); if(r&&r.code==='DONE'&&stillHere_(gen)) nav('handover'); return; }
+    S._hoRows=null; S._hoCount=Math.max(0,(S._hoCount||0)-1); toast('接手完成');
+    if(stillHere_(gen)){ S.detailReturn='handover'; nav('detail', r.data.memberId); }
+  }).catch(function(e){ gsFail_(e.message); });
 }
 function gsLoadTeamSelect_(cur, curName){ var gen=S._navGen;
   var fill=function(rows){ var sel=el('gs_leader'); if(!sel) return;
